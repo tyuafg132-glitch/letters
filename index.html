@@ -353,6 +353,8 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="birthday"] .lt-cover.lt-gift .lc-eyebrow{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:3px;color:#D1264F}
   body[data-lt="birthday"] .lt-cover.lt-gift .lc-name{font:600 30px/1.2 Inter,system-ui,sans-serif;color:#2B2230;margin:6px 0 10px}
   body[data-lt="birthday"] .lt-cover.lt-gift .lc-hint{margin:10px 0 18px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#9A6B78}
+  body[data-lt="birthday"] .lt-cover.lt-gift .lc-logo{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 10px;opacity:.96;filter:drop-shadow(0 8px 18px rgba(43,34,48,.18))}
+  body[data-lt="birthday"] .lt-cover.lt-gift .lc-eyebrow{font:600 13px/1 Cairo,system-ui,sans-serif;letter-spacing:0;color:#B98D9B;margin:0 0 6px}
 
   /* ---- Birthday party: soft #FCEFE5 stage, no photo, no dark veil ---- */
   body[data-lt="birthdayparty"] .cine{background:#FCEFE5}
@@ -1138,7 +1140,7 @@ function initReader(id){
         (def && (def.entry === 'gift' || def.entry === 'door')
           ? '<div class="lt-cover lt-' + def.entry + '" id="ltCover">' +
               (def.entry === 'gift'
-                ? '<div class="lc-eyebrow">A LITTLE GIFT</div><h1 class="lc-name">' + esc(d.to || '') + '</h1>' +
+                ? '<img class="lc-logo" src="logo/logo-transparent.webp" width="1080" height="1080" alt="AM">' + '<div class="lc-eyebrow">رسالة لـ</div>' +
                   '<div class="lc-box"><div class="lc-lid"></div><div class="lc-body"></div><div class="lc-ribv"></div><div class="lc-ribh"></div><div class="lc-bow">🎀</div></div>' +
                   '<div class="lc-hint">دوس على العلبة</div>'
                 : '<div class="lc-door"><div class="lc-left"></div><div class="lc-right"></div><div class="lc-tag">Reserved for you</div></div>' +
