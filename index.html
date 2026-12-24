@@ -357,7 +357,7 @@ var CFG = {id:'', base:'https://script.google.com/macros/s/AKfycbw4jemzmK0ny4XCv
 var LETTER_DATA = null;
 var pageUrl = CFG.base || location.href.split('?')[0].split('#')[0];
 var MID = CFG.id || new URLSearchParams(location.search).get('m') || '';
-var MODE = MID ? 'read' : 'build';
+var MODE = (MID || /^#d=/.test(location.hash)) ? 'read' : 'build';
 function $(id){ return document.getElementById(id); }
 var state = { photos: [], audio: null, theme: 'warm' };
 var pending = null;
@@ -639,6 +639,16 @@ function initReader(id){
   $('builder').style.display = 'none';
   var reader = $('reader');
   if (window.LETTER_DATA && window.LETTER_DATA.ok){ render(window.LETTER_DATA); return; }
+  var hp = location.hash || '';
+  if (hp.indexOf('#d=') === 0){
+    try {
+      var b64 = hp.slice(3).replace(/-/g,'+').replace(/_/g,'/');
+      var d0 = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      d0.ok = true;
+      render(d0);
+      return;
+    } catch(e0){ showError('اللينك مش مظبوط.'); return; }
+  }
   fetchLetter(id, function(d){
     if (!d || !d.ok){ showError('الرسالة مش موجودة أو اللينك ناقص.'); return; }
     render(d);
