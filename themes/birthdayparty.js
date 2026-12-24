@@ -36,7 +36,7 @@ window.LT_THEMES.birthdayparty = {
   body[data-lt="birthdayparty"] .cover h1,body[data-lt="birthdayparty"] .cover .ttl{color:#3A2340}
   body[data-lt="birthdayparty"] .gold-btn{background:linear-gradient(135deg,#E8517A,#D6335A)!important;color:#fff!important;border:0!important}
   body[data-lt="birthdayparty"] .party-cake{display:block!important}
-  .party-cake{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(50vw,180px);height:min(34vh,240px);pointer-events:none;animation:cakeFloat 5s ease-in-out infinite}
+  .party-cake{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);width:min(46vw,168px);height:min(26vh,190px);pointer-events:none;animation:cakeFloat 5s ease-in-out infinite}
   .party-cake i{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px;display:block}
   .party-cake .t3{width:100%;height:34%;bottom:0;background:linear-gradient(180deg,#FFB2BE,#F29292);box-shadow:0 14px 24px -14px rgba(58,35,64,.45)}
   .party-cake .t2{width:78%;height:26%;bottom:33%;background:linear-gradient(180deg,#D2B4D3,#C3A2BD)}
