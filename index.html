@@ -990,6 +990,7 @@ function initReader(id){
       if (k === 'photos'){ if (photos.length) avail.push(k); }
       else if (S[k] && String(S[k]).trim()) avail.push(k);
     }
+    if (def && def.sections && def.sections.length) avail = def.sections.slice();
     var spots = sc.spots, hots = '', dashes = '';
     for (var j=0;j<avail.length;j++){
       var kk = avail[j], p = spots[kk] || [50,50];
