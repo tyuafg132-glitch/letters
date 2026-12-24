@@ -648,7 +648,7 @@ function initReader(id){
       d0 = JSON.parse(decodeURIComponent(escape(atob(b64))));
     } catch(e0){ showError('اللينك مش مظبوط: ' + (e0 && e0.message)); return; }
     d0.ok = true;
-    try { render(d0); } catch(e1){ showError('مشكلة في العرض: ' + (e1 && e1.message)); }
+    try { render(d0); } catch(e1){ showError('مشكلة في العرض: ' + (e1 && e1.stack ? e1.stack.slice(0,260) : e1)); }
     return;
   }
   fetchLetter(id, function(d){
