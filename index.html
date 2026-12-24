@@ -643,6 +643,7 @@ function initReader(id){
   if (hp.indexOf('#d=') === 0){
     try {
       var b64 = hp.slice(3).replace(/-/g,'+').replace(/_/g,'/');
+      while (b64.length % 4) b64 += '=';
       var d0 = JSON.parse(decodeURIComponent(escape(atob(b64))));
       d0.ok = true;
       render(d0);
