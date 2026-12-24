@@ -14,7 +14,6 @@ window.LT_THEMES.halloween = {
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
   css: `
-  body[data-lt="halloween"] .cine-bg{display:none}
   body[data-lt="halloween"] .bgwrap{background:
      radial-gradient(38% 26% at 76% 14%,rgba(255,200,140,.28),transparent 72%),
      radial-gradient(55% 45% at 20% 80%,rgba(122,45,138,.32),transparent 74%),
