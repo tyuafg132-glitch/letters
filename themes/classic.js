@@ -21,8 +21,8 @@ window.LT_THEMES.classic = {
   .clwrap.gone{opacity:0;pointer-events:none}
   .cl-eyebrow{font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8E2433;margin-bottom:14px}
   .cl-name{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(40px,7.2vmin,76px);line-height:1.02;color:#3B2A23;text-align:center;margin:0}
-  .cl-with{font-family:"Great Vibes",cursive;font-size:20px;color:#8E2433;margin:10px 0 0}
-  .cl-env{position:relative;width:min(64cqw,440px);max-width:312px;aspect-ratio:1.56;margin:26px 0 22px;perspective:1300px;filter:drop-shadow(0 22px 26px rgba(59,31,20,.2)) drop-shadow(0 3px 5px rgba(59,31,20,.15));transition:transform .72s ease}
+  .cl-with{font-family:"Great Vibes",cursive;font-size:20px;color:#8E2433;margin:10px 0 0;direction:ltr;unicode-bidi:isolate}
+  .cl-env{position:relative;width:min(80vw,312px);aspect-ratio:1.56;margin:26px 0 22px;perspective:1300px;filter:drop-shadow(0 22px 26px rgba(59,31,20,.2)) drop-shadow(0 3px 5px rgba(59,31,20,.15));transition:transform .72s ease}
   .cl-env .cl-back{position:absolute;inset:0;border-radius:8px;background:#FBF6EC;border:1px solid rgba(191,165,141,.4)}
   .cl-env .cl-paper{position:absolute;left:8%;right:8%;top:12%;height:76%;border-radius:4px;background:#FFFCF5;box-shadow:0 -6px 18px -12px rgba(59,31,20,.5);transform:translateY(0);transition:transform .72s cubic-bezier(.2,.8,.2,1)}
   .cl-env .cl-front{position:absolute;inset:0;border-radius:8px;background:linear-gradient(200deg,#FDF7EC,#F3E7D4);clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);z-index:3;border:1px solid rgba(191,165,141,.35)}
