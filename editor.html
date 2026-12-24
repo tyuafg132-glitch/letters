@@ -80,15 +80,6 @@ textarea{min-height:86px;resize:vertical;line-height:1.8}
   </div>
 
   <div class="card">
-    <h2>المشهد</h2>
-    <div class="scenes" id="scenes">
-      <button type="button" data-t="warm" aria-pressed="true" style="background-image:url('m/scene-reception.jpg')"><small>أوضة الاستقبال</small></button>
-      <button type="button" data-t="birthday" aria-pressed="false" style="background-image:url('m/scene-xmas.jpg')"><small>كريسماس</small></button>
-      <button type="button" data-t="winter" aria-pressed="false" style="background-image:url('m/scene-winter.jpg')"><small>بيت الشتا</small></button>
-    </div>
-  </div>
-
-  <div class="card">
     <h2>إعدادات الأقسام</h2>
     <label class="f"><span>تاريخ البداية (لعداد الأيام)</span><input id="start" type="date"></label>
     <label class="f"><span>اسم المكان (لخريطة «أماكننا»)</span><input id="place" type="text" maxlength="40" placeholder="مثال: القاهرة"></label>
@@ -149,10 +140,21 @@ for (var i=0;i<SECS.length;i++){
 }
 $('secs').innerHTML = html;
 
-var saved = null;
+var saved = null, hashData = null;
 try { saved = JSON.parse(localStorage.getItem('letter_draft') || 'null'); } catch(e){}
-if (saved){
-  state = saved;
+try {
+  var hm = (location.hash || '').match(/^#d=(.+)$/);
+  if (hm){
+    var hb = hm[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (hb.length % 4) hb += '=';
+    hashData = JSON.parse(decodeURIComponent(escape(atob(hb))));
+  }
+} catch(e){ hashData = null; }
+var prefill = hashData || saved;
+if (prefill){
+  state = prefill;
+  state.theme = 'warm';
+  saved = prefill;
   $('from').value = saved.from || '';
   $('to').value = saved.to || '';
   $('start').value = saved.start || '';
@@ -198,7 +200,8 @@ function setScene(k){
   save();
 }
 
-$('scenes').addEventListener('click', function(e){
+var scenesEl = $('scenes');
+if (scenesEl) scenesEl.addEventListener('click', function(e){
   var b = e.target.closest('button'); if (b) setScene(b.getAttribute('data-t'));
 });
 $('start').addEventListener('input', save);
@@ -216,7 +219,7 @@ function encode(obj){
 }
 function buildLink(){
   save();
-  var payload = {from:state.from, to:state.to, theme:state.theme, sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng};
+  var payload = {from:state.from, to:state.to, theme:'warm', sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng};
   return location.href.split('#')[0].replace(/editor\.html$/,'') + 'index.html#d=' + encode(payload);
 }
 
