@@ -38,7 +38,7 @@ window.LT_THEMES.modern = {
   .md-sec h2{font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4617A;margin:0 0 10px}
   .md-sec p{margin:0;font:400 16px/1.75 Inter,system-ui,sans-serif;color:#2B2230;white-space:pre-wrap}
   .md-foot{font-family:"Great Vibes",cursive;font-size:22px;color:#C4617A;text-align:center;margin:12px 0 40px;direction:ltr;unicode-bidi:isolate}
-  body[data-lt="modern"] .md-rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:6}
+  body[data-lt="modern"] .md-rail{display:flex;position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:6}
   body[data-lt="modern"] .md-rail i{width:6px;height:6px;border-radius:50%;background:rgba(196,97,122,.3)}
   body[data-lt="modern"] .md-rail i:first-child{height:16px;border-radius:99px;background:#E8536F}
   body[data-lt="modern"] .cine-top .scene-pill,body[data-lt="modern"] .scene-pill{background:rgba(255,255,255,.92);color:#2B2230;border-color:#F0DDE2}
