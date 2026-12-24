@@ -13,9 +13,13 @@ window.LT_THEMES.birthday = {
     flames: [],
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
-  entry: 'gift',
   sections: ['msg','love','story','photos','time','places','dreams','music'],
   css: `
+  body[data-lt="birthday"] .cover{background:radial-gradient(70% 46% at 50% 14%,#FFF6EE,#FCEFE5 60%,#F6DCCB)}
+  body[data-lt="birthday"] .cover .doors{opacity:.18;filter:saturate(.4) brightness(1.5)}
+  body[data-lt="birthday"] .cover h1,body[data-lt="birthday"] .cover .ttl{color:#3A2340}
+  body[data-lt="birthday"] .gold-btn{background:linear-gradient(135deg,#E8517A,#D6335A)!important;color:#fff!important}
+
   body[data-lt="birthday"] .envwrap{display:none!important}
   body[data-lt="birthday"] .gift{display:none!important}
   body[data-lt="birthday"] .cbar{display:none!important}
