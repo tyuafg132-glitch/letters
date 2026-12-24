@@ -34,7 +34,7 @@ window.LT_THEMES.modern = {
   body[data-lt="modern"] .rbtn{background:rgba(255,255,255,.92);border-color:#F0DDE2;color:#C4617A}
 
   body[data-lt="modern"] .cine-veil{background:linear-gradient(180deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,.72) 45%,rgba(10,8,6,.90) 100%)}
-  body[data-lt="modern"] .cine-bg{filter:saturate(.82) contrast(1.02) blur(1.5px);transform:scale(1.06)}
+  body[data-lt="modern"] .cine-bg{filter:saturate(.92) contrast(1.02) brightness(1.02)}
   body[data-lt="modern"] .sheet .panel{background:#12100e;color:#f6efe3;box-shadow:0 -30px 60px rgba(0,0,0,.65)}
   body[data-lt="modern"] .sheet h3{color:#f8f1e4}
   body[data-lt="modern"] .sheet .lead{color:#a89a86}
