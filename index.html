@@ -1478,7 +1478,11 @@ function initReader(id){
     });
     var Q = new URLSearchParams(location.search);
     if (Q.get('nomotion') === '1') document.body.classList.add('nomotion');
-    if (Q.get('enter') === '1') openScene();
+    if (Q.get('enter') === '1'){
+      var eE = $('envwrap'); if (eE){ eE.style.display = 'none'; }
+      var gE = $('gift'); if (gE){ gE.style.display = 'none'; }
+      openScene();
+    }
     if (Q.get('sheet')) setTimeout(function(){ if (avail.indexOf(Q.get('sheet')) >= 0) openSec(Q.get('sheet')); }, 1400);
     if (Q.get('menu') === '1') setTimeout(function(){ $('menuSheet').classList.add('on'); }, 1400);
   }
