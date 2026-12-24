@@ -13,6 +13,22 @@ window.LT_THEMES.halloween = {
     flames: [],
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
+  entry: 'door',
+  sections: ['msg','love','story','photos','time','places','dreams','music'],
+  css: `
+  body[data-lt="halloween"] .envwrap{display:none!important}
+  body[data-lt="halloween"] .gift{display:none!important}
+  body[data-lt="halloween"] .cbar{display:none!important}
+  .lt-halloween{background:#0d0806;perspective:1200px;gap:0}
+  .lc-door{position:absolute;inset:0;transform-style:preserve-3d}
+  .lc-left,.lc-right{position:absolute;top:0;bottom:0;width:50%;background-image:url('m/room-door.jpg');background-size:200% 100%;transition:transform .9s cubic-bezier(.4,.05,.2,1);box-shadow:inset 0 0 60px rgba(0,0,0,.55)}
+  .lc-left{left:0;background-position:left center;transform-origin:left center}
+  .lc-right{right:0;background-position:right center;transform-origin:right center}
+  .lc-tag{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);background:#FFF8EC;color:#4A2C2A;font:600 12px/1 Inter,sans-serif;padding:14px 18px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:opacity .3s}
+  .lt-cover .lc-hint{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:#E9C9A8;z-index:2}
+  .lt-cover.op .lc-left{transform:rotateY(-75deg)}
+  .lt-cover.op .lc-right{transform:rotateY(75deg)}
+  .lt-cover.op .lc-tag{opacity:0}
   css: `
   body[data-lt="halloween"] .bgwrap{background:
      radial-gradient(38% 26% at 76% 14%,rgba(255,200,140,.28),transparent 72%),
