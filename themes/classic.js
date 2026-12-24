@@ -46,7 +46,6 @@ window.LT_THEMES.classic = {
   body[data-lt="classic"] .cb-back{color:#8E2433!important}
   body[data-lt="classic"] .cb-next{background:#8E2433!important;color:#FFF9F4!important}
 
-  body[data-lt="classic"] .cine-bg{display:none}
   body[data-lt="classic"] .bgwrap{background:
      radial-gradient(60% 40% at 82% 12%,rgba(214,120,120,.18),transparent 70%),
      radial-gradient(50% 40% at 12% 78%,rgba(214,120,120,.14),transparent 72%),
