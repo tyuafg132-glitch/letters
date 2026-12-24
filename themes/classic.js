@@ -6,7 +6,8 @@ window.LT_THEMES.classic = {
   palette: { gold: '#b8892f', ink: '#3b2a1c', paper: '#fffaf0', wine: '#8e2433' },
   scene: {
     n: 'الرسالة',
-    img: 'm/scene-reception.jpg',
+    img: '',
+    bgCss: 'background:radial-gradient(120% 80% at 50% 0%,#FFFBF2 0%,#F6EADA 42%,#E7D6BE 78%,#D9C4A6 100%);box-shadow:inset 0 0 160px 40px rgba(120,86,50,.18)',
     h: 'ورقة<br>وقلب',
     s: 'ورق كريمي، ورد، وحبر أسود.\nدوس على أي علامة تفتح لحظة.',
     sl: 'صوت خفيف.',
