@@ -596,6 +596,9 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 <iframe name="sink" id="sink" style="display:none" title="sink"></iframe>
 <script src="themes/christmas.js"></script>
 <script src="themes/modern.js"></script>
+<script src="themes/classic.js"></script>
+<script src="themes/birthday.js"></script>
+<script src="themes/halloween.js"></script>
 <script>
 (function(){
 'use strict';
@@ -948,7 +951,7 @@ function initReader(id){
   }
   function render(d){
     var qth = new URLSearchParams(location.search).get('t');
-    var THEMES = { christmas:'warm', modern:'warm', classic:'warm', birthday:'birthday', halloween:'winter' };
+    var THEMES = { christmas:'warm', modern:'warm', classic:'warm', birthday:'warm', halloween:'warm' };
     var wantTheme = String(d.theme || '').trim();
     var key = SCENES[qth] ? qth : (SCENES[wantTheme] ? wantTheme : (THEMES[wantTheme] || 'warm'));
     if (!SCENES[key]) key = 'warm';
