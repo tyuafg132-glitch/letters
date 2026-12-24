@@ -120,8 +120,8 @@ body[data-theme="warm"],body[data-theme="winter"],body[data-theme="birthday"]{
 .hots{position:absolute;inset:0;z-index:5;opacity:0;transition:opacity .9s ease}
 .hots.on{opacity:1}
 .hot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;color:#fff;opacity:1;animation:hotIn .55s cubic-bezier(.2,.9,.2,1) forwards}
-.hot .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:rgba(20,15,10,.6);border:1px solid rgba(242,215,159,.55);backdrop-filter:blur(8px);animation:pulse 2.8s infinite}
-.hot .lbl{font-size:10.5px;color:#f4e7cf;background:rgba(10,8,5,.62);padding:2px 9px;border-radius:999px;backdrop-filter:blur(6px);white-space:nowrap;font-weight:600}
+.hot .dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(14,10,7,.5);border:2px solid rgba(242,215,159,.92);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 12px rgba(242,215,159,.18);backdrop-filter:blur(8px);animation:pulse 2.8s infinite}
+.hot .lbl{font-size:11px;color:#FFF6E4;background:rgba(10,8,5,.72);padding:3px 10px;border-radius:999px;border:1px solid rgba(242,215,159,.35);backdrop-filter:blur(6px);white-space:nowrap;font-weight:600}
 .hot.seen .dot{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#241708;border-color:#f7e3ba}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,215,159,.45)}70%{box-shadow:0 0 0 15px rgba(242,215,159,0)}100%{box-shadow:0 0 0 0 rgba(242,215,159,0)}}
 @keyframes hotIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
