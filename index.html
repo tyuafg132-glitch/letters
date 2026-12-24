@@ -1014,6 +1014,17 @@ function initReader(id){
           '<div class="env" id="env"><div class="back"></div><div class="paper"></div><div class="front"></div>' +
             '<div class="flap"></div><button class="seal" id="sealBtn" type="button" aria-label="افتح الظرف">♥</button></div>' +
           '<div class="envhint">دوس على الخاتم عشان تفتح</div></div>' +
+        (def && def.entry === 'classic'
+          ? '<div class="clwrap" id="clwrap">' +
+              '<div class="cl-eyebrow">A LETTER FOR</div>' +
+              '<h1 class="cl-name">' + esc(d.to || '') + '</h1>' +
+              '<div class="cl-with">with love, ' + esc(d.from || 'someone special') + '</div>' +
+              '<div class="cl-env" id="clEnv"><div class="cl-back"></div><div class="cl-paper"></div>' +
+                '<div class="cl-front"></div><div class="cl-flap"></div>' +
+                '<button class="cl-seal" id="clSeal" type="button" aria-label="افتح الرسالة">♥</button></div>' +
+              '<button class="cl-open" id="clOpen" type="button">Open the letter</button>' +
+            '</div>'
+          : '') +
         '<div class="gift" id="gift"><div class="gbox"><div class="gbody"><div class="grib"></div></div><div class="glid"></div></div>' +
           '<div class="gfor">For <b>' + esc(d.to || '') + '</b></div>' +
           '<button class="gold-btn" id="giftOpen" type="button">افتح هديتي</button>' +
@@ -1170,6 +1181,19 @@ function initReader(id){
     }
     $('enterBtn').addEventListener('click', openScene);
     $('straightBtn').addEventListener('click', openScene);
+    var clWrap = $('clwrap');
+    if (def && def.entry === 'classic'){
+      var gH = $('gift'); if (gH){ gH.style.display = 'none'; }
+      var eH = $('envwrap'); if (eH){ eH.style.display = 'none'; }
+      var doOpen = function(){
+        var env2 = $('clEnv');
+        if (env2 && !env2.classList.contains('opening')){ env2.classList.add('opening'); sfxDoor(); }
+        setTimeout(function(){ if (clWrap) clWrap.classList.add('gone'); openScene(); }, 1450);
+        setTimeout(function(){ if (clWrap) clWrap.style.display = 'none'; }, 2000);
+      };
+      var seal2 = $('clSeal'); if (seal2) seal2.addEventListener('click', doOpen);
+      var openBtn2 = $('clOpen'); if (openBtn2) openBtn2.addEventListener('click', doOpen);
+    }
     var giftEl = $('gift');
     function hideGift(fast){
       if (!giftEl) return;
