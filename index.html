@@ -375,6 +375,8 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="christmas"] .entry .eyebrow{color:#CFC9C2!important;background:transparent!important;text-shadow:none!important;letter-spacing:3px}
   body[data-lt="christmas"] .entry .gold-btn{background:transparent!important;border:1px solid rgba(240,209,158,.72)!important;color:#F0D19E!important;box-shadow:none!important}
   body[data-lt="christmas"] .entry .ghost-btn,body[data-lt="christmas"] .entry .sndline{color:#B9B3AC!important}
+
+  body[data-lt="christmas"] .hots:not(.on){display:none!important}
 </style>
 </head>
 <style>
@@ -1142,6 +1144,7 @@ function initReader(id){
       (d.audio ? '<audio id="song" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '');
     reader.classList.add('on');
 
+    if (def && def.id === 'christmas'){ var sn0 = $('sceneName'); if (sn0) sn0.textContent = sc.n; }
     if (def && def.id === 'birthdayparty'){
       var eb = $('enterBtn');
       if (eb && eb.parentNode && !eb.parentNode.querySelector('.bp-cake-slot')){
