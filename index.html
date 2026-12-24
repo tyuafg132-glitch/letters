@@ -323,6 +323,9 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .sheet.dark .card .arrow{color:#d9b47c}
 .sheet.dark .card.done .ico{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#241708}
 
+
+  body[data-lt="modern"] #envwrap,body[data-lt="modern"] #ltCover,body[data-lt="modern"] #gift{display:none!important}
+  body[data-lt="modern"] #clwrap{display:flex!important;opacity:1!important;visibility:visible!important}
 </style>
 </head>
 <style>
@@ -1090,6 +1093,44 @@ function initReader(id){
       (d.audio ? '<audio id="song" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '');
     reader.classList.add('on');
 
+    function mountModernDoc(){
+      if (!def || def.id !== 'modern') return;
+      try{
+        var bgo = $('bgwrap'), ho = $('hots'), cbo = $('cbar'), vo = document.querySelector('.cine-veil');
+        if (bgo) bgo.style.display = 'none';
+        if (ho) ho.style.display = 'none';
+        if (vo) vo.style.display = 'none';
+        if (cbo) cbo.style.display = 'none';
+        var MDK = ['msg','love','story','photos','moments','time','places','dreams','music'];
+        var doc = document.createElement('div');
+        doc.id = 'mdDocLive';
+        doc.setAttribute('style', 'position:fixed;inset:0;z-index:25;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:92px 30px 80px 54px;direction:rtl;text-align:right;font-family:Inter,system-ui,sans-serif');
+        var dh = '';
+        for (var mi=0; mi<MDK.length; mi++){
+          var mk = MDK[mi], mv = (mk==='photos') ? (photos.length ? photos.length + ' صور' : '') : (d[mk]||'');
+          if (!mv) continue;
+          dh += '<section style="margin:0 0 40px">' +
+                '<h2 style="margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:#C4617A">' + esc(META[mk].t) + '</h2>' +
+                '<p style="margin:0;font-size:16px;line-height:1.85;font-weight:400;color:#2B2230;white-space:pre-wrap">' + esc(String(mv)).replace(/\n/g,'<br>') + '</p></section>';
+        }
+        dh += '<div style="margin:26px 0 30px;text-align:center;font-family:\'Great Vibes\',cursive;font-size:24px;color:#C4617A;direction:ltr;unicode-bidi:isolate">with love, ' + esc(d.from||'') + '</div>';
+        doc.innerHTML = dh;
+        document.body.appendChild(doc);
+        var ct = document.querySelector('.cine-top');
+        if (ct) ct.style.zIndex = '46';
+        var rails = document.querySelectorAll('.md-rail');
+        for (var rr=0; rr<rails.length; rr++){ rails[rr].style.display = 'none'; }
+        var rl = document.createElement('div');
+        rl.setAttribute('style','position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:10px;pointer-events:none');
+        var rh = '';
+        for (var ri=0; ri<9; ri++){
+          rh += '<i style="display:block;width:6px;height:' + (ri===0 ? 16 : 6) + 'px;border-radius:99px;background:' + (ri===0 ? '#E8536F' : 'rgba(196,97,122,.34)') + '"></i>';
+        }
+        rl.innerHTML = rh;
+        document.body.appendChild(rl);
+      } catch(eM){}
+    }
+    if (new URLSearchParams(location.search).get('enter')) mountModernDoc();
     fx(sc); parallax(sc); particles();
     var song = $('song'), sndBtn = $('sndBtn'), opened = false, seen = {}, count = 0;
 
@@ -1196,6 +1237,7 @@ function initReader(id){
       $('entry').classList.add('gone');
       $('hots').classList.add('on');
       $('cbar').classList.add('on');
+      if (typeof mountModernDoc === 'function') mountModernDoc();
       setTimeout(function(){ var e = $('entry'); if (e) e.style.display = 'none'; }, 800);
     }
     $('enterBtn').addEventListener('click', openScene);
