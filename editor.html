@@ -2585,7 +2585,10 @@ function buildLink(){
   var payload = {from:state.from, to:state.to, theme:(state.theme || 'christmas'), sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng, song:state.song, bg:state.bg};
   var base = location.origin + location.pathname.replace(/[^/]*$/, '');
   var link = base + 'index.html#d=' + encode(payload);
-  if (link.length > 1800){ link = base + 'index.html#d=z.' + lzwEncode(JSON.stringify(payload)); }
+  if (link.length > 1500){
+    var zl = base + 'index.html#d=z.' + lzwEncode(JSON.stringify(payload));
+    if (zl.length < link.length) link = zl;
+  }
   return link;
 }
 
