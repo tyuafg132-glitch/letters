@@ -192,6 +192,11 @@ body[data-theme="warm"],body[data-theme="winter"],body[data-theme="birthday"]{
 .drift{position:absolute;width:2px;height:2px;border-radius:50%;background:#f4c98a;animation:drift 8s ease-in-out infinite;pointer-events:none}
 @keyframes drift{0%,100%{opacity:.12;transform:translate(0,12px)}50%{opacity:.6;transform:translate(10px,-15px)}}
 body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!important;transition:none!important}
+.mute-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,180,124,.34);background:rgba(18,14,10,.55);backdrop-filter:blur(10px);color:#f6d9a6;display:grid;place-items:center;flex:0 0 auto;margin-right:8px}
+.mute-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mute-btn svg path:first-child{fill:currentColor;stroke:none}
+.mute-btn.off{color:#8d7a62;border-color:rgba(217,180,124,.16)}
+.mute-btn.off #muteWave,.mute-btn.off #muteWave2{opacity:.15}
 .pause-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,180,124,.34);background:rgba(18,14,10,.55);backdrop-filter:blur(10px);color:#f6d9a6;font-size:13px;display:grid;place-items:center;flex:0 0 auto;margin-right:8px}
 @media (prefers-reduced-motion: reduce){
   .cine-bg,.cine-bg.zooming,.flame,.flameglow,.hot,.hot .dot,.hot .dot::after,.entry h1,.entry p,.entry .gold-btn,.entry .ghost-btn,.entry .sndline{animation:none!important}
@@ -965,7 +970,9 @@ function initReader(id){
           '<button id="chgBtn" type="button">تبديل</button></div>' +
           '<div style="display:flex;align-items:center">' +
           '<button class="pause-btn" id="pauseBtn" type="button" aria-label="وقف الحركة">⏸</button>' +
-          '<button class="snd-btn" id="sndBtn" type="button" aria-label="الصوت">♪</button></div></div>' +
+          '<button class="snd-btn" id="sndBtn" type="button" aria-label="الصوت">♪</button>' +
+          '<button class="mute-btn" id="muteBtn" type="button" aria-label="كتم الصوت">' +
+          '<svg viewBox="0 0 24 24"><path d="M4 9.4v5.2h3.4l4.6 3.6V5.8L7.4 9.4z"/><path id="muteWave" d="M16.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path id="muteWave2" d="M18.9 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button></div></div>' +
         '<div class="hots" id="hots">' + hots + '</div>' +
         '<div class="entry" id="entry">' +
           '<div class="eyebrow">رسالة لـ ' + esc(d.to || '') + '</div>' +
@@ -987,6 +994,28 @@ function initReader(id){
     fx(sc); parallax(sc); particles();
     var song = $('song'), sndBtn = $('sndBtn'), opened = false, seen = {}, count = 0;
 
+    var AC = null, muted = false;
+    function actx(){
+      if (!AC){ var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C(); } catch(e){ return null; } }
+      if (AC.state === 'suspended'){ try { AC.resume(); } catch(e){} }
+      return AC;
+    }
+    function tone(f, delay, dur, gain){
+      if (muted) return;
+      var c = actx(); if (!c) return;
+      var t0 = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + 0.06);
+    }
+    function sfxTap(){ tone(520 + Math.random() * 140, 0, 0.8, 0.08); }
+    function sfxDoor(){ tone(196, 0, 1.05, 0.09); tone(246, 0.17, 1.0, 0.07); }
+    function sfxDone(){ tone(660, 0, 0.9, 0.075); }
+    document.addEventListener('pointerdown', function(){ actx(); }, true);
     function play(){ if (!song) return; song.volume = 0; var pr = song.play(); if (pr && pr.catch) pr.catch(function(){}); var v = 0; var iv = setInterval(function(){ v = Math.min(.42, v + .028); song.volume = v; if (v >= .42) clearInterval(iv); }, 100); sndBtn.classList.remove('off'); }
     function fx(scene){
       var host = $('fx'); if (!host) return;
@@ -1057,6 +1086,7 @@ function initReader(id){
       if (typeof hideGift === 'function') hideGift(true);
       var bgEl = $('cineBg'); if (bgEl) bgEl.classList.add('zooming');
       setTimeout(function(){ var b = $('cineBg'); if (b){ b.classList.remove('zooming'); b.classList.add('kb'); } }, 1250);
+      sfxDoor();
       var sn = $('sceneName'); if (sn) sn.textContent = sc.n;
       var cov = $('cover');
       if (cov){
@@ -1085,6 +1115,15 @@ function initReader(id){
     });
     var giftSkipBtn = $('giftSkip');
     if (giftSkipBtn) giftSkipBtn.addEventListener('click', function(){ hideGift(true); openScene(); });
+    if (!d.audio) sndBtn.style.display = 'none';
+    var muteBtn = $('muteBtn');
+    if (muteBtn) muteBtn.addEventListener('click', function(){
+      muted = !muted;
+      muteBtn.classList.toggle('off', muted);
+      muteBtn.setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت');
+      if (muted){ if (song) song.pause(); sndBtn.classList.add('off'); }
+      else { sfxTap(); }
+    });
     sndBtn.addEventListener('click', function(){
       if (!song){ sndBtn.classList.add('off'); return; }
       if (song.paused){ play(); } else { song.pause(); sndBtn.classList.add('off'); }
@@ -1208,14 +1247,17 @@ function initReader(id){
       if (!body && !(k === 'photos' && photos.length)) html += '<div class="paper"><p>لسه فاضي.</p></div>';
       var idx = avail.indexOf(k), nxt = avail[(idx + 1) % avail.length];
       if (idx + 1 >= avail.length){
-        html += '<button class="gold-solid" id="blowOpen" type="button" style="margin-top:6px">اطفي الشمع 🎂</button>';
+        html += '<button class="gold-solid" id="blowOpen" type="button" style="margin-top:6px">اطفي الشمع</button>';
       }
-      html += '<div class="sheet-foot"><button class="next" id="nextBtn" type="button" data-k="' + nxt + '">' +
-        (idx + 1 < avail.length ? 'التالي: ' + META[nxt].t : 'ارجع للترابيزة') + '</button>' +
-        '<button class="back" data-close="1" type="button">ارجع للترابيزة</button></div>';
+      html += '<div class="sheet-foot">' +
+        (idx + 1 < avail.length
+          ? '<button class="next" id="nextBtn" type="button" data-k="' + nxt + '">التالي: ' + META[nxt].t + '</button>' +
+            '<button class="back" data-close="1" type="button">اقفل</button>'
+          : '<button class="back" data-close="1" type="button">ارجع للترابيزة</button>') + '</div>';
       var cineEl = $('cine'); if (cineEl) cineEl.classList.add('opening');
       $('secPanel').innerHTML = html;
       $('secSheet').classList.add('on');
+      sfxDone();
       if (!document.getElementById('candles')){
         var cvEl = document.createElement('div');
         cvEl.className = 'candles'; cvEl.id = 'candles';
@@ -1232,6 +1274,7 @@ function initReader(id){
         });
         document.getElementById('blowBtn').addEventListener('click', function(){
           var cnds = cvEl.querySelectorAll('.cnd'), j = 0;
+          sfxTap();
           (function nextC(){
             if (j >= cnds.length) return;
             cnds[j].classList.add('out'); j++;
@@ -1239,7 +1282,8 @@ function initReader(id){
             else setTimeout(function(){
               confettiBurst();
               cvEl.querySelector('.ct').textContent = 'كل سنة وانتي طيبة';
-              document.getElementById('blowBtn').textContent = 'تاني 🎉';
+              document.getElementById('blowBtn').textContent = 'تاني';
+              sfxDone();
             }, 520);
           })();
         });
@@ -1262,6 +1306,7 @@ function initReader(id){
         var wp = 0, wt = null, sent = false;
         function wTick(){ wp = Math.min(100, wp + 2.4); wf.style.width = wp + '%';
           if (wp >= 100){ clearInterval(wt); wt = null; sent = true;
+            sfxDone();
             wb.classList.add('sent'); wb.textContent = 'أمنيتك طلعت للسما ✨';
             ws.textContent = 'اتمنّيت، ووصلت.'; ws.classList.add('sent'); } }
         function wStart(e){ if (sent) return; e.preventDefault(); if (wt) return; wt = setInterval(wTick, 32); }
@@ -1318,13 +1363,15 @@ function initReader(id){
             clIdx++;
             cntEl.textContent = Math.min(clIdx, clReasons.length) + ' من ' + clReasons.length;
             pzEl.classList.remove('on'); pzEl.style.bottom = '16px';
-            if (clIdx >= clReasons.length){ capEl.textContent = clReasons[clReasons.length - 1] + ' — ودي كل الأسباب.'; clG.textContent = 'خلصنا'; }
+            sfxTap();
+            if (clIdx >= clReasons.length){ capEl.textContent = clReasons[clReasons.length - 1] + ' — ودي كل الأسباب.'; clG.textContent = 'خلصنا'; sfxDone(); }
             clBusy = false;
           }, 1180);
         });
       }
       var pbEl = $('playBtn'), vnEl = $('vinyl'), trkEl = $('trk');
       if (pbEl && vnEl) pbEl.addEventListener('click', function(){
+        sfxTap();
         var nowPaused = vnEl.classList.toggle('paused');
         if (trkEl){ if (nowPaused){ trkEl.pause(); } else { trkEl.volume = 0.42; var pr = trkEl.play(); if (pr && pr.catch) pr.catch(function(){}); } }
         pbEl.textContent = nowPaused ? 'شغّل الموسيقى' : 'وقّف الموسيقى';
@@ -1343,6 +1390,7 @@ function initReader(id){
     }
     $('hots').addEventListener('click', function(e){
       var b = e.target.closest('.hot'); if (!b) return;
+      sfxTap();
       var kk = b.getAttribute('data-k');
       b.classList.add('showlbl','tapped');
       setTimeout(function(){ b.classList.remove('showlbl','tapped'); openSec(kk); }, 380);
