@@ -816,6 +816,18 @@ function initReader(id){
   stars();
   $('builder').style.display = 'none';
   var reader = $('reader');
+  var hp = location.hash || '';
+  if (hp.indexOf('#d=') === 0){
+    var d0 = null;
+    try {
+      var b64 = hp.slice(3).replace(/-/g,'+').replace(/_/g,'/');
+      while (b64.length % 4) b64 += '=';
+      d0 = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    } catch(e0){ showError('اللينك مش مظبوط: ' + (e0 && e0.message)); return; }
+    d0.ok = true;
+    try { render(d0); } catch(e1){ showError('مشكلة في العرض: ' + (e1 && e1.stack ? e1.stack.slice(0,260) : e1)); }
+    return;
+  }
   if (window.LETTER_DATA && window.LETTER_DATA.ok){ render(window.LETTER_DATA); return; }
   fetchLetter(id, function(d){
     if (!d || !d.ok){ showError('الرسالة مش موجودة أو اللينك ناقص.'); return; }
@@ -862,18 +874,6 @@ function initReader(id){
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n); }
 
-  var hp = location.hash || '';
-  if (hp.indexOf('#d=') === 0){
-    var d0 = null;
-    try {
-      var b64 = hp.slice(3).replace(/-/g,'+').replace(/_/g,'/');
-      while (b64.length % 4) b64 += '=';
-      d0 = JSON.parse(decodeURIComponent(escape(atob(b64))));
-    } catch(e0){ showError('اللينك مش مظبوط: ' + (e0 && e0.message)); return; }
-    d0.ok = true;
-    try { render(d0); } catch(e1){ showError('مشكلة في العرض: ' + (e1 && e1.stack ? e1.stack.slice(0,260) : e1)); }
-    return;
-  }
   function render(d){
     var qth = new URLSearchParams(location.search).get('t');
     var key = SCENES[qth] ? qth : (SCENES[d.theme] ? d.theme : 'warm');
