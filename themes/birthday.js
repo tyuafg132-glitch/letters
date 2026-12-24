@@ -11,9 +11,9 @@ window.LT_THEMES.birthday = {
     s: 'بالونات، شمع، وكونفيتي.\nدوس على أي حاجة تفتح لحظة.',
     sl: 'صوت خفيف.',
     flames: [],
-    spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
+    spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], moments: [24, 33], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
-  sections: ['msg','love','story','photos','time','places','dreams','music'],
+  sections: ['msg','love','story','photos','moments','time','places','dreams','music'],
   css: `
   body[data-lt="birthday"] .cover{background:radial-gradient(70% 46% at 50% 14%,#FFF6EE,#FCEFE5 60%,#F6DCCB)}
   body[data-lt="birthday"] .cover .doors{opacity:.18;filter:saturate(.4) brightness(1.5)}
