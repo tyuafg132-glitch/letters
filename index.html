@@ -274,6 +274,21 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .card .arrow{margin-right:auto;color:#b8892f;font-size:18px;line-height:1}
 .gold-solid{display:block;width:100%;border:0;border-radius:999px;padding:15px;font:inherit;font-size:15.5px;font-weight:700;color:#22160a;background:linear-gradient(135deg,#f2d79f,#d9b47c);box-shadow:0 18px 40px -22px rgba(217,180,124,.9);margin-top:10px}
 
+
+.card .tt{display:block;margin-bottom:3px}
+.card .dd{display:block}
+.sheet.dark .panel{background:#0d0b09;color:#f2e6d2;border-top:1px solid rgba(217,180,124,.22)}
+.sheet.dark .grab{background:rgba(255,255,255,.18)}
+.sheet.dark .kick{color:#d9b47c}
+.sheet.dark h3{color:#fdf4e4}
+.sheet.dark .lead{color:#b6a58d}
+.sheet.dark .card{background:#171310;border:1px solid rgba(217,180,124,.16)}
+.sheet.dark .card .tt{color:#f6ecd8}
+.sheet.dark .card .dd{color:#b6a58d}
+.sheet.dark .card .ico{background:rgba(217,180,124,.13);color:#f2d79f}
+.sheet.dark .card .arrow{color:#d9b47c}
+.sheet.dark .card.done .ico{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#241708}
+
 </style>
 </head>
 <style>
@@ -882,7 +897,7 @@ function initReader(id){
           '</span><span class="dashes">' + dashes + '</span><button id="contBtn" type="button">كمّل</button></div>' +
       '</div>' +
       '<div class="sheet" id="secSheet"><div class="scrim" data-close="1"></div><div class="panel" id="secPanel"></div></div>' +
-      '<div class="sheet" id="menuSheet"><div class="scrim" data-close="1"></div><div class="panel">' + menu + '</div></div>' +
+      '<div class="sheet dark" id="menuSheet"><div class="scrim" data-close="1"></div><div class="panel">' + menu + '</div></div>' +
       (d.audio ? '<audio id="song" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '');
     reader.classList.add('on');
 
