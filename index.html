@@ -12,9 +12,17 @@
   <meta name="theme-color" content="#0a0705">
   <meta property="og:image" content="logo/logo-full.png">
   <meta property="og:title" content="رسالة حب رقمية">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/cairo-400.woff2") format("woff2")}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/cairo-700.woff2") format("woff2")}
+@font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/amiri-400.woff2") format("woff2")}
+@font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/amiri-700.woff2") format("woff2")}
+</style>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/amiri-400.woff2" crossorigin>
+<script>(function(){var t='christmas';try{var m=(location.hash||'').match(/d=([A-Za-z0-9_-]+)/);if(m){var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var j=JSON.parse(decodeURIComponent(escape(atob(b))));if(j&&j.theme)t=j.theme;}}catch(e){}
+var map={christmas:'m/room-christmas.webp',halloween:'m/room-door.webp',classic:'m/scene-reception.webp',modern:'m/scene-reception.webp',birthday:'m/scene-reception.webp',birthdayparty:'m/scene-reception.webp'};
+var l=document.createElement('link');l.rel='preload';l.as='image';l.href=map[t]||'m/scene-reception.webp';document.head.appendChild(l);})();</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -27,11 +35,11 @@ body{
   transition:background .6s ease,color .6s ease;
 }
 [data-theme="night"]{--bg:#080d22;--bg2:#171238;--ink:#f7f1e3;--dim:#b6b0c6;--accent:#f3c778;--accent2:#ffe6b0;--paper:#141a35;--paper2:#1d2547;--line:rgba(243,199,120,.28);--shadow:0 30px 70px rgba(0,0,0,.55);--font:"Cairo",system-ui,sans-serif;--display:"Amiri",serif;--radius:24px}
-[data-theme="classic"]{--bg:#f3ead6;--bg2:#e6d8ba;--ink:#2f2417;--dim:#7a6a52;--accent:#8a6a2f;--accent2:#c8a24a;--paper:#fffdf6;--paper2:#f8f1df;--line:rgba(138,106,47,.30);--shadow:0 26px 60px rgba(90,70,35,.22);--font:"Tajawal",system-ui,sans-serif;--display:"Amiri",serif;--radius:10px}
-[data-theme="rose"]{--bg:#fdeef2;--bg2:#f8d3de;--ink:#3a1b26;--dim:#8b6373;--accent:#c2185b;--accent2:#e05580;--paper:#fffbfc;--paper2:#fff1f4;--line:rgba(194,24,91,.22);--shadow:0 26px 60px rgba(120,30,60,.20);--font:"Tajawal",system-ui,sans-serif;--display:"Tajawal",system-ui,sans-serif;--radius:28px}
-[data-theme="olive"]{--bg:#eef2e4;--bg2:#d9e4c7;--ink:#22301b;--dim:#5f7052;--accent:#4b6b3c;--accent2:#82a366;--paper:#fdfcf5;--paper2:#f5f7ec;--line:rgba(75,107,60,.24);--shadow:0 26px 60px rgba(50,70,35,.20);--font:"IBM Plex Sans Arabic",system-ui,sans-serif;--display:"IBM Plex Sans Arabic",system-ui,sans-serif;--radius:16px}
+[data-theme="classic"]{--bg:#f3ead6;--bg2:#e6d8ba;--ink:#2f2417;--dim:#7a6a52;--accent:#8a6a2f;--accent2:#c8a24a;--paper:#fffdf6;--paper2:#f8f1df;--line:rgba(138,106,47,.30);--shadow:0 26px 60px rgba(90,70,35,.22);--font:"Cairo",system-ui,sans-serif;--display:"Amiri",serif;--radius:10px}
+[data-theme="rose"]{--bg:#fdeef2;--bg2:#f8d3de;--ink:#3a1b26;--dim:#8b6373;--accent:#c2185b;--accent2:#e05580;--paper:#fffbfc;--paper2:#fff1f4;--line:rgba(194,24,91,.22);--shadow:0 26px 60px rgba(120,30,60,.20);--font:"Cairo",system-ui,sans-serif;--display:"Cairo",system-ui,sans-serif;--radius:28px}
+[data-theme="olive"]{--bg:#eef2e4;--bg2:#d9e4c7;--ink:#22301b;--dim:#5f7052;--accent:#4b6b3c;--accent2:#82a366;--paper:#fdfcf5;--paper2:#f5f7ec;--line:rgba(75,107,60,.24);--shadow:0 26px 60px rgba(50,70,35,.20);--font:"Cairo",system-ui,sans-serif;--display:"Cairo",system-ui,sans-serif;--radius:16px}
 [data-theme="clean"]{--bg:#ffffff;--bg2:#f2f4f7;--ink:#111418;--dim:#6b7280;--accent:#1f6feb;--accent2:#5b9bff;--paper:#ffffff;--paper2:#f8fafc;--line:rgba(17,20,24,.12);--shadow:0 18px 44px rgba(17,20,24,.10);--font:"Cairo",system-ui,sans-serif;--display:"Cairo",system-ui,sans-serif;--radius:18px}
-[data-theme="noir"]{--bg:#050505;--bg2:#161616;--ink:#f4efe6;--dim:#9d9891;--accent:#d4af37;--accent2:#f2dd9a;--paper:#0d0d0d;--paper2:#151515;--line:rgba(212,175,55,.30);--shadow:0 30px 70px rgba(0,0,0,.75);--font:"Tajawal",system-ui,sans-serif;--display:"Amiri",serif;--radius:6px}
+[data-theme="noir"]{--bg:#050505;--bg2:#161616;--ink:#f4efe6;--dim:#9d9891;--accent:#d4af37;--accent2:#f2dd9a;--paper:#0d0d0d;--paper2:#151515;--line:rgba(212,175,55,.30);--shadow:0 30px 70px rgba(0,0,0,.75);--font:"Cairo",system-ui,sans-serif;--display:"Amiri",serif;--radius:6px}
 [data-theme="pastel"]{--bg:#f2f0ff;--bg2:#dff3f7;--ink:#2a2545;--dim:#6f6a8d;--accent:#7c6cf0;--accent2:#5fc8d8;--paper:#ffffff;--paper2:#f7f6ff;--line:rgba(124,108,240,.22);--shadow:0 26px 60px rgba(90,80,160,.18);--font:"Cairo",system-ui,sans-serif;--display:"Cairo",system-ui,sans-serif;--radius:26px}
 [data-theme="gradient"]{--bg:#120a2a;--bg2:#2b1152;--ink:#f8f5ff;--dim:#bdb3e0;--accent:#ff8ad4;--accent2:#8ee7ff;--paper:#1b1136;--paper2:#261749;--line:rgba(255,138,212,.32);--shadow:0 30px 70px rgba(40,10,70,.6);--font:"Cairo",system-ui,sans-serif;--display:"Cairo",system-ui,sans-serif;--radius:30px}
 [data-theme="rose"]{--bg:#fbe7ec;--bg2:#f7cfd9;--ink:#3a1b26;--dim:#8b6373;--accent:#c2185b;--accent2:#e05580;--paper:#fffbfa;--paper2:#fff2f4;--line:rgba(194,24,91,.22);--shadow:0 30px 60px rgba(120,30,60,.22)}
@@ -226,7 +234,7 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!im
 }
 
 
-.cover{position:absolute;inset:0;z-index:6;perspective:700px;overflow:hidden;pointer-events:none;--door:url('m/scene-door.jpg')}
+.cover{position:absolute;inset:0;z-index:6;perspective:700px;overflow:hidden;pointer-events:none;--door:url('m/scene-door.webp')}
 .doors{position:absolute;inset:0}
 .door-l,.door-r{position:absolute;top:0;bottom:0;width:50.5%;background-image:var(--door);background-size:200% 100%;background-repeat:no-repeat;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;backface-visibility:hidden}
 .door-l{left:0;background-position:left center;transform-origin:left center}
@@ -654,9 +662,9 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   <div class="f">
     <label>المشهد</label>
     <div class="sw" id="swatches">
-      <button type="button" data-t="warm" aria-pressed="true" style="background-image:url('m/scene-warm.jpg')"><small>أوضة دافية</small></button>
-      <button type="button" data-t="winter" aria-pressed="false" style="background-image:url('m/scene-winter.jpg')"><small>بيت الشتا</small></button>
-      <button type="button" data-t="birthday" aria-pressed="false" style="background-image:url('m/scene-birthday.jpg')"><small>عيد ميلاد</small></button>
+      <button type="button" data-t="warm" aria-pressed="true" style="background-image:url('m/scene-reception.webp')"><small>أوضة دافية</small></button>
+      <button type="button" data-t="winter" aria-pressed="false" style="background-image:url('m/room-christmas.webp')"><small>بيت الشتا</small></button>
+      <button type="button" data-t="birthday" aria-pressed="false" style="background-image:url('m/scene-reception.webp')"><small>عيد ميلاد</small></button>
     </div>
     <div class="preview" id="pv" data-theme="warm">
       <div class="pv-card">
@@ -1002,13 +1010,13 @@ function initReader(id){
 
   var TH = window.LT_THEMES || {};
   var SCENES = {
-    warm:(TH.christmas && TH.christmas.scene) || {n:'أوضة الاستقبال', img:'m/scene-reception.jpg', h:'كل حاجة هنا<br>مستنياك', s:'الأوضة مولّعة شمع، وعلى المكتب ثمان حاجات.\nكل حاجة فيهم بتفتح لحظة من حكايتنا.',
+    warm:(TH.christmas && TH.christmas.scene) || {n:'أوضة الاستقبال', img:'m/scene-reception.webp', h:'كل حاجة هنا<br>مستنياك', s:'الأوضة مولّعة شمع، وعلى المكتب ثمان حاجات.\nكل حاجة فيهم بتفتح لحظة من حكايتنا.',
       sl:'صوت خفيف: شمع بيقدح وموسيقى هادية.', flames:[[29,53],[71,52],[34,42]],
       spots:{msg:[46,55],photos:[33,57],story:[51,37],time:[68,43],dreams:[53,62],music:[65,57],love:[12,64],places:[5,40]}},
-    winter:{n:'بيت الشتا', img:'m/scene-winter.jpg', h:'الشتا برّه<br>والدفا جوّه', s:'نار في المدفأة وبرّه ثلج بيقع بهدوء.\nاتفضل ادخل، الدفا كله ليك.',
+    winter:{n:'بيت الشتا', img:'m/room-christmas.webp', h:'الشتا برّه<br>والدفا جوّه', s:'نار في المدفأة وبرّه ثلج بيقع بهدوء.\nاتفضل ادخل، الدفا كله ليك.',
       sl:'صوت خفيف: نار ورياح برّه.', flames:[[52,60],[30,44],[70,50]],
       spots:{msg:[27,31],love:[65,34],story:[46,49],dreams:[78,57],photos:[25,61],places:[56,66],time:[70,27],music:[38,72]}},
-    birthday:{n:'أوضة الكريسماس', img:'m/scene-xmas.jpg', h:'ليلتك<br>مولّعة نور', s:'شجرة منوّرة، ومدفأة بتدفّي، وبرّه تلج بيهدى.\nاتفضل ادخل، الهدوم كلها ليك.',
+    birthday:{n:'أوضة الكريسماس', img:'m/room-christmas.webp', h:'ليلتك<br>مولّعة نور', s:'شجرة منوّرة، ومدفأة بتدفّي، وبرّه تلج بيهدى.\nاتفضل ادخل، الهدوم كلها ليك.',
       sl:'صوت خفيف: نار ودفا.', flames:[[52,46,1],[43,36],[61,36]],
       spots:{story:[50,63],msg:[55,80],music:[88,73],love:[55,47],dreams:[85,40],places:[8,40],time:[18,75],photos:[22,52]}}
   };
@@ -1119,7 +1127,7 @@ function initReader(id){
           '<div class="gfor">For <b>' + esc(d.to || '') + '</b></div>' +
           '<button class="gold-btn" id="giftOpen" type="button">افتح هديتي</button>' +
           '<button class="ghost-btn" id="giftSkip" type="button">ادخل على الأوضة على طول</button></div>' +
-        '<div class="bgwrap" id="bgwrap">' + (sc.img ? '<img class="cine-bg" id="cineBg" src="' + sc.img + '" alt="">' : '<div class="cine-bg" id="cineBg" style="' + (sc.bgCss || 'background:#efe4d2') + '"></div>') + '</div>' +
+        '<div class="bgwrap" id="bgwrap">' + (sc.img ? '<img class="cine-bg" id="cineBg" src="' + sc.img + '" width="780" height="1733" alt="">' : '<div class="cine-bg" id="cineBg" style="' + (sc.bgCss || 'background:#efe4d2') + '"></div>') + '</div>' +
         '<div id="fx"></div>' +
         '<div id="dust"></div>' +
         '<canvas id="pcanvas"></canvas>' +
@@ -1145,7 +1153,7 @@ function initReader(id){
           '<button class="snd-btn" id="sndBtn" type="button" aria-label="الصوت" style="display:none">♪</button></div></div>' +
         '<div class="hots" id="hots">' + hots + '</div>' +
         '<div class="entry" id="entry">' +
-          '<img class="brandlogo" src="logo/logo-transparent.png" alt="">' +
+          '<img class="brandlogo" src="logo/logo-transparent.webp" width="1080" height="1080" alt="">' +
           '<div class="eyebrow">رسالة لـ ' + esc(d.to || '') + '</div>' +
           '<h1>' + sc.h + '</h1>' +
           '<p>' + sc.s.split('\n')[0] + '</p>' +
