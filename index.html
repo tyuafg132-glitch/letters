@@ -383,6 +383,9 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="christmas"] .entry h1{font-size:34px!important;line-height:1.3!important;margin:0 0 18px!important;padding:0 6px}
   body[data-lt="christmas"] .entry p{margin:0 0 26px!important;font-size:14px!important;line-height:1.7!important}
   .md-rail{display:none!important}
+  .sheet.dark .paper{background:#171310!important;border:1px solid rgba(217,180,124,.18)!important;color:#f2e6d2!important}
+  .sheet.dark .paper p,.sheet.dark .paper .body{color:#f2e6d2!important}
+  .sheet.dark .sheet-foot .back{background:#1b1613!important;color:#f2e6d2!important;border-color:rgba(217,180,124,.25)!important}
 </style>
 </head>
 <style>
@@ -1306,7 +1309,9 @@ function initReader(id){
       var bgEl = $('cineBg'); if (bgEl) bgEl.classList.add('zooming');
       setTimeout(function(){ var b = $('cineBg'); if (b){ b.classList.remove('zooming'); b.classList.add('kb'); } }, 1250);
       sfxDoor();
-      var sn = $('sceneName'); if (sn) sn.textContent = sc.n;
+      var sn = $('sceneName');
+      var PILL2 = {christmas:'كريسماس', halloween:'هالوين', birthdayparty:'عيد ميلاد'};
+      if (sn) sn.textContent = (def && PILL2[def.id]) ? PILL2[def.id] : sc.n;
       var cov = $('cover');
       if (cov){
         cov.classList.add('open');
