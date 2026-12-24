@@ -588,6 +588,7 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 <div class="reader" id="reader"></div>
 <iframe name="sink" id="sink" style="display:none" title="sink"></iframe>
 <script src="themes/christmas.js"></script>
+<script src="themes/modern.js"></script>
 <script>
 (function(){
 'use strict';
@@ -944,6 +945,14 @@ function initReader(id){
     var wantTheme = String(d.theme || '').trim();
     var key = SCENES[qth] ? qth : (SCENES[wantTheme] ? wantTheme : (THEMES[wantTheme] || 'warm'));
     if (!SCENES[key]) key = 'warm';
+    var def = TH[wantTheme] || TH.christmas || null;
+    document.body.setAttribute('data-lt', (def && def.id) || 'christmas');
+    if (def && def.css && !document.getElementById('themeCss')){
+      var stEl = document.createElement('style');
+      stEl.id = 'themeCss'; stEl.textContent = def.css;
+      document.head.appendChild(stEl);
+    }
+    if (def && def.id === 'modern' && d.bg && String(d.bg).trim()) sc.img = String(d.bg).trim();
     var sc = SCENES[key];
     document.body.setAttribute('data-theme', key);
     document.title = 'رسالة لـ ' + (d.to || '');
