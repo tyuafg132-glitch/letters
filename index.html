@@ -273,8 +273,9 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .onecard .art{height:120px;display:grid;place-items:center;background:linear-gradient(160deg,#f6ecd8,#efe1c7)}
 .onecard .art svg{width:64px;height:64px;stroke:#b8892f;fill:none;stroke-width:1.4}
 .onecard .txt{padding:16px 18px 18px;font-family:var(--display);font-size:17.5px;line-height:1.95;color:#3a2a21}
-.vinyl{width:132px;height:132px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#2b1d16 0 3px,#33231b 3px 6px),radial-gradient(circle,#241a14,#2b1d16);position:relative;animation:spin 6s linear infinite;box-shadow:0 0 0 7px rgba(0,0,0,.07),0 14px 26px -14px rgba(0,0,0,.5)}
-.vinyl::after{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,#d9b47c 30%,#f2d79f 60%,#b8892f 100%);box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.vinyl{width:176px;height:176px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#241a14 0 3px,#33231b 3px 7px),radial-gradient(circle,#241a14,#2b1d16);position:relative;animation:spin 7s linear infinite;margin:0 auto;box-shadow:0 0 0 8px rgba(0,0,0,.06),0 18px 30px -16px rgba(0,0,0,.55)}
+.vinyl::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,240,215,.18) 26deg,rgba(255,255,255,0) 60deg,rgba(255,255,255,0) 180deg,rgba(255,240,215,.12) 206deg,rgba(255,255,255,0) 240deg)}
+.vinyl::after{content:'';position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:radial-gradient(circle,#b8892f 26%,#f2d79f 62%,#d9b47c 100%);box-shadow:0 0 0 3px rgba(0,0,0,.4)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sheet-foot{display:flex;gap:9px;margin-top:6px}
 .sheet-foot button{flex:1;border-radius:999px;padding:14px;font:inherit;font-size:14.5px;font-weight:600;border:0}
@@ -480,13 +481,15 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .candles{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(120% 80% at 50% 40%,#1b1108,#080605 78%);text-align:center;padding:0 24px}
 .candles.on{display:flex}
 .candles .ct{font-family:var(--display);font-size:25px;color:#f4e6cd}
-.cset{display:flex;align-items:flex-end;gap:14px;height:172px}
-.cnd{position:relative;width:26px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#f7ecd8,#e3cfae);box-shadow:inset -4px 0 8px rgba(0,0,0,.08)}
+.cset{display:flex;align-items:flex-end;gap:22px;height:200px}
+.cnd{position:relative;width:16px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#e8d3ac,#fbf2df 45%,#e2cba4);box-shadow:inset -3px 0 6px rgba(120,90,50,.18),0 8px 16px -10px rgba(0,0,0,.6)}
+.cnd::before{content:'';position:absolute;left:50%;top:-7px;width:2px;height:8px;margin-left:-1px;background:#4a3a2c}
 .cnd:nth-child(1){height:96px}.cnd:nth-child(2){height:122px}.cnd:nth-child(3){height:144px}.cnd:nth-child(4){height:118px}.cnd:nth-child(5){height:90px}
-.cnd i{position:absolute;left:50%;top:-26px;width:14px;height:26px;margin-left:-7px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ffbe5c 55%,rgba(255,150,50,.2) 80%);box-shadow:0 0 18px 6px rgba(255,180,90,.45);transition:transform .35s ease,opacity .35s ease}
+.cnd i{position:absolute;left:50%;top:-30px;width:12px;height:24px;margin-left:-6px;border-radius:50% 50% 42% 42%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 74%,#fffbe0 8%,#ffd27a 38%,#ff9f38 70%,rgba(255,120,30,.15) 92%);box-shadow:0 0 20px 7px rgba(255,165,70,.45);animation:flick 1.6s ease-in-out infinite;transition:transform .35s ease,opacity .35s ease}
 .cnd.out i{transform:scale(.2) translateY(-14px);opacity:0}
 .cnd.out::after{content:"";position:absolute;left:50%;top:-36px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(210,210,210,.4);animation:smoke 1.7s ease-out forwards}
 @keyframes smoke{to{transform:translateY(-44px) scale(2.4);opacity:0}}
+@keyframes flick{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(.94,1.06) translateY(-1px)}}
 .candles .gold-btn{max-width:300px;width:100%}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
 .confetti i{position:absolute;top:-16px;width:7px;height:12px;border-radius:2px;opacity:.92;animation:confFall linear forwards}
@@ -1260,9 +1263,6 @@ function initReader(id){
       }
       if (!body && !(k === 'photos' && photos.length)) html += '<div class="paper"><p>لسه فاضي.</p></div>';
       var idx = avail.indexOf(k), nxt = avail[(idx + 1) % avail.length];
-      if (idx + 1 >= avail.length){
-        html += '<button class="gold-solid" id="blowOpen" type="button" style="margin-top:6px">اطفي الشمع</button>';
-      }
       html += '<div class="sheet-foot">' +
         (idx + 1 < avail.length
           ? '<button class="next" id="nextBtn" type="button" data-k="' + nxt + '">التالي: ' + META[nxt].t + '</button>' +
@@ -1332,6 +1332,14 @@ function initReader(id){
         wb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
       }
       if (!seen[k]){ seen[k] = 1; count++; }
+      if (count >= avail.length && !document.getElementById('blowOpen')){
+        var boB = document.createElement('button');
+        boB.className = 'gold-solid'; boB.id = 'blowOpen'; boB.type = 'button';
+        boB.textContent = 'اطفي الشمع';
+        boB.style.cssText = 'position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:auto;padding:12px 26px;z-index:31;box-shadow:0 14px 26px -14px rgba(0,0,0,.7)';
+        boB.addEventListener('click', function(){ var cE = document.getElementById('candles'); if (cE) cE.classList.add('on'); });
+        var cineBox = $('cine'); if (cineBox) cineBox.appendChild(boB);
+      }
       $('count').innerHTML = ar(count) + ' من ' + ar(avail.length);
       var hot = reader.querySelector('.hot[data-k="' + k + '"]');
       if (hot) hot.classList.add('seen');
