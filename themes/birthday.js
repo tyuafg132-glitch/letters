@@ -34,7 +34,7 @@ window.LT_THEMES.birthday = {
   .lt-cover.op .lc-lid{transform:translateY(-70px) rotate(-6deg)}
   .lt-cover.op .lc-box{transform:scale(.94)}
   .lt-cover.op .lc-ribh,.lt-cover.op .lc-ribv,.lt-cover.op .lc-bow{opacity:0;transition:opacity .2s}
-  css: `
+
   body[data-lt="birthday"] .bgwrap{background:
      radial-gradient(45% 32% at 78% 16%,rgba(255,214,102,.34),transparent 70%),
      radial-gradient(50% 40% at 18% 76%,rgba(216,27,96,.20),transparent 72%),
