@@ -365,6 +365,16 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="birthdayparty"] .entry p{color:#7A5A66!important;text-shadow:none!important}
   body[data-lt="birthdayparty"] .entry .eyebrow{color:#D1264F!important;background:rgba(255,255,255,.7)!important;text-shadow:none!important}
   body[data-lt="birthdayparty"] .entry .ghost-btn,body[data-lt="birthdayparty"] .entry .sndline{color:#7A5A66!important}
+
+  /* ---- Christmas cover: room photo + dark scrim, gold serif title ---- */
+  body[data-lt="christmas"] #envwrap,body[data-lt="christmas"] .cover,body[data-lt="christmas"] #gift{display:none!important}
+  body[data-lt="christmas"] .cine-veil{display:block!important;opacity:1;background-image:linear-gradient(180deg,rgba(6,10,8,.72),rgba(6,10,8,.45)),radial-gradient(circle at 50% 45%,rgba(6,10,8,0) 38%,rgba(6,10,8,.6) 100%);transition:opacity .57s cubic-bezier(.4,0,.2,1)}
+  body[data-lt="christmas"] .cine-veil.clear{opacity:0}
+  body[data-lt="christmas"] .entry h1{font-family:P052,"Iowan Old Style",Georgia,serif!important;color:#F0D19E!important;text-shadow:0 2px 18px rgba(0,0,0,.55)!important}
+  body[data-lt="christmas"] .entry p{color:#CFC9C2!important;font-family:P052,Georgia,serif!important;text-shadow:none!important}
+  body[data-lt="christmas"] .entry .eyebrow{color:#CFC9C2!important;background:transparent!important;text-shadow:none!important;letter-spacing:3px}
+  body[data-lt="christmas"] .entry .gold-btn{background:transparent!important;border:1px solid rgba(240,209,158,.72)!important;color:#F0D19E!important;box-shadow:none!important}
+  body[data-lt="christmas"] .entry .ghost-btn,body[data-lt="christmas"] .entry .sndline{color:#B9B3AC!important}
 </style>
 </head>
 <style>
@@ -1296,6 +1306,7 @@ function initReader(id){
       $('entry').classList.add('gone');
       $('hots').classList.add('on');
       $('cbar').classList.add('on');
+      if (def && def.id === 'christmas'){ var vl = document.querySelector('.cine-veil'); if (vl) vl.classList.add('clear'); }
 
       if (typeof mountModernDoc === 'function') mountModernDoc();
       setTimeout(function(){ var e = $('entry'); if (e) e.style.display = 'none'; }, 800);
