@@ -337,6 +337,8 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="modern"] .cl-env .cl-seal{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#FF8FA6,#E8536F 62%,#C93B58);color:#fff;font-size:20px;line-height:52px;text-align:center;box-shadow:0 6px 12px rgba(201,59,88,.3)}
   body[data-lt="modern"] #clwrap .cl-open{height:46px;padding:0 26px;border:0;border-radius:999px;background:#E8536F;color:#fff;font:600 15px/46px Inter,system-ui,sans-serif}
   body[data-lt="modern"] #clwrap .cl-hint{margin:12px 0 0;font:400 12px/1.4 Inter,system-ui,sans-serif;color:#B98D9B}
+
+  body.md-entered #clwrap,body.md-entered .cover,body.md-entered #entry,body.md-entered #envwrap{display:none!important}
 </style>
 </head>
 <style>
@@ -1127,6 +1129,7 @@ function initReader(id){
         dh += '<div style="margin:26px 0 30px;text-align:center;font-family:\'Great Vibes\',cursive;font-size:24px;color:#C4617A;direction:ltr;unicode-bidi:isolate">with love, ' + esc(d.from||'') + '</div>';
         doc.innerHTML = dh;
         (document.getElementById('cine') || document.body).appendChild(doc);
+        document.body.classList.add('md-entered');
         var cw = $('clwrap'); if (cw) cw.style.display = 'none';
         var cv0 = document.querySelector('.cover'); if (cv0) cv0.style.display = 'none';
         var en0 = $('envwrap'); if (en0) en0.style.display = 'none';
