@@ -717,7 +717,7 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 <script>
 (function(){
 'use strict';
-var CFG = {id:'', base:'https://script.google.com/macros/s/AKfycbw4jemzmK0ny4XCvfcE3jk7JhfM4d2oEcSHgbJc1oe095qm53HwkMYhX8V1FVAt1Cwq/exec', share:'https://tyuafg132-glitch.github.io/letters/'};
+var CFG = {id:'', base:'', share:'https://tyuafg132-glitch.github.io/letters/'};
 var LETTER_DATA = null;
 var pageUrl = CFG.base || location.href.split('?')[0].split('#')[0];
 var MID = CFG.id || new URLSearchParams(location.search).get('m') || '';
@@ -881,6 +881,8 @@ function readSections(){
 }
 
 function submit(){
+  location.href = 'editor.html';
+  return;
   var from = $('fFrom').value.trim(), to = $('fTo').value.trim();
   var sections = readSections();
   var any = false; for (var k in sections) any = true;
@@ -973,6 +975,24 @@ function initBuilder(){
   $('fFrom').addEventListener('input', syncPreview);
   syncPreview();
 }
+function lzwDecode(codes){
+  var dict = [], next = 256, out = [], prev = null, i, CLEAR = 8191;
+  for (i=0;i<256;i++) dict[i] = String.fromCharCode(i);
+  for (i=0;i<codes.length;i++){
+    var k = codes[i];
+    if (k === CLEAR){ dict = []; next = 256; prev = null; for (var j=0;j<256;j++) dict[j] = String.fromCharCode(j); continue; }
+    var entry;
+    if (dict[k] !== undefined) entry = dict[k];
+    else if (k === next && prev !== null) entry = prev + prev.charAt(0);
+    else throw new Error('bad code');
+    out.push(entry);
+    if (prev !== null && next < CLEAR) dict[next++] = prev + entry.charAt(0);
+    prev = entry;
+  }
+  var str = out.join(''), bytes = new Uint8Array(str.length);
+  for (i=0;i<str.length;i++) bytes[i] = str.charCodeAt(i) & 255;
+  try { return new TextDecoder().decode(bytes); } catch(e){ return str; }
+}
 function esc(s){
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -984,7 +1004,7 @@ function fetchLetter(id, ok, err){
   ];
   var i = 0;
   function next(){
-    if (i >= bases.length){ jsonp('letter', id, ok, err); return; }
+    if (i >= bases.length){ err(); return; }
     var u = bases[i++] + encodeURIComponent(id) + '.json?t=' + Date.now();
     fetch(u, { cache: 'no-store' }).then(function(r){
       if (!r.ok) throw new Error('nf');
@@ -1004,7 +1024,18 @@ function initReader(id){
   var reader = $('reader');
   var hashData = null;
   var hp = location.hash || '';
-  if (hp.indexOf('#d=') === 0){
+  if (hp.indexOf('#d=z.') === 0){
+    try {
+      var z64 = hp.slice(5).replace(/-/g,'+').replace(/_/g,'/');
+      while (z64.length % 4) z64 += '=';
+      var zraw = atob(z64), zcodes = [], zacc = 0, zbits = 0, zi;
+      for (zi=0; zi<zraw.length; zi++){
+        zacc |= (zraw.charCodeAt(zi) & 255) << zbits; zbits += 8;
+        while (zbits >= 13){ zcodes.push(zacc & 8191); zacc >>= 13; zbits -= 13; }
+      }
+      hashData = JSON.parse(lzwDecode(zcodes));
+    } catch(e){ hashData = null; }
+  } else if (hp.indexOf('#d=') === 0){
     try {
       var b64 = hp.slice(3).replace(/-/g,'+').replace(/_/g,'/');
       while (b64.length % 4) b64 += '=';
