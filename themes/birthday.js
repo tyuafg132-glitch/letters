@@ -14,7 +14,6 @@ window.LT_THEMES.birthday = {
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
   css: `
-  body[data-lt="birthday"] .cine-bg{display:none}
   body[data-lt="birthday"] .bgwrap{background:
      radial-gradient(45% 32% at 78% 16%,rgba(255,214,102,.34),transparent 70%),
      radial-gradient(50% 40% at 18% 76%,rgba(216,27,96,.20),transparent 72%),
