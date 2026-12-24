@@ -144,6 +144,7 @@ textarea{min-height:86px;resize:vertical;line-height:1.8}
   </div>
 </div>
 
+<script src="letter-default.js"></script>
 <script>
 /* qrcode-generator (c) Kazuhiko Arase, MIT */
 //---------------------------------------------------------------------
@@ -2471,6 +2472,7 @@ $('secs').innerHTML = html;
 
 var saved = null, hashData = null;
 try { saved = JSON.parse(localStorage.getItem('letter_draft') || 'null'); } catch(e){}
+if (!saved && window.LT_DEFAULT){ saved = {from:window.LT_DEFAULT.from||'', to:window.LT_DEFAULT.to||'', theme:window.LT_DEFAULT.theme||'birthday', sections:JSON.parse(JSON.stringify(window.LT_DEFAULT.sections||{}))}; }
 try {
   var hm = (location.hash || '').match(/^#d=(.+)$/);
   if (hm){
