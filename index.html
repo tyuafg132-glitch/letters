@@ -1229,7 +1229,7 @@ function initReader(id){
           '<div class="clawcount" id="clawCount">1 من ' + reasons.length + '</div></div>';
       } else if (k === 'music'){
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
-        html += '<div class="onecard"><div class="art"><div class="vinyl paused" id="vinyl"></div></div>' +
+        html += '<div class="onecard"><div class="art" style="height:210px"><div class="vinyl paused" id="vinyl"></div></div>' +
           '<div class="txt" style="padding:14px 14px 16px"><button class="musicbtn" id="playBtn" type="button">شغّل الموسيقى</button>' +
           (d.audio ? '<audio id="trk" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '') + '</div></div>';
       } else if (k === 'places'){
