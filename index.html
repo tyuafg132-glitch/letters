@@ -930,10 +930,10 @@ function initReader(id){
     }
     function particles(){
       var cv = $('pcanvas'); if (!cv || !cv.getContext) return;
-      var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), P = [], N = 48;
+      var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), P = [], N = 27;
       function size(){ W = cv.clientWidth || window.innerWidth; H = cv.clientHeight || window.innerHeight; cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
       size();
-      for (var i=0;i<N;i++) P.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*2.2,sp:.2+Math.random()*.5,a:.2+Math.random()*.65,ph:Math.random()*6.28,dr:(Math.random()-.5)*.3});
+      for (var i=0;i<N;i++) P.push({x:Math.random()*W,y:Math.random()*H,r:.35+Math.random()*1.45,sp:.2+Math.random()*.5,a:.12+Math.random()*.33,ph:Math.random()*6.28,dr:(Math.random()-.5)*.3});
       var last = 0;
       function frame(t){
         requestAnimationFrame(frame);
@@ -951,9 +951,9 @@ function initReader(id){
           if (q.x < -6) q.x = W+6; else if (q.x > W+6) q.x = -6;
           var al = Math.max(.05, q.a*(.65+.35*Math.sin(q.ph*1.6)));
           ctx.beginPath();
-          ctx.fillStyle = snow ? 'rgba(255,255,255,'+al.toFixed(3)+')' : 'rgba(255,213,150,'+al.toFixed(3)+')';
-          ctx.shadowBlur = snow ? 3 : 7;
-          ctx.shadowColor = snow ? 'rgba(255,255,255,.45)' : 'rgba(255,186,105,.55)';
+          ctx.fillStyle = snow ? 'rgba(240,244,250,'+al.toFixed(3)+')' : 'rgba(224,203,175,'+al.toFixed(3)+')';
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = 'transparent';
           ctx.arc(q.x, q.y, q.r, 0, 6.2832);
           ctx.fill();
         }
