@@ -31,12 +31,14 @@ window.LT_THEMES.birthdayparty = {
   body[data-lt="birthdayparty"] .cine-veil{background:linear-gradient(180deg,rgba(58,35,64,.04) 0%,rgba(58,35,64,.10) 50%,rgba(58,35,64,.42) 100%)}
   body[data-lt="birthdayparty"] .cover{background:radial-gradient(70% 46% at 50% 12%,#FFF6EE,#FCEFE5 58%,#F6DCCB)}
   body[data-lt="birthdayparty"] .cover .doors{opacity:0}
+  body[data-lt="birthdayparty"] .cover{padding-bottom:22vh}
+  body[data-lt="birthdayparty"] .cover .eyebrow,body[data-lt="birthdayparty"] .cover .reserved{color:#D1264F!important;opacity:1!important}
   body[data-lt="birthdayparty"] .cover .badge{background:rgba(255,255,255,.82);border-radius:999px;color:#3A2340;font-size:12px}
   body[data-lt="birthdayparty"] .cover .eyebrow{color:#D1264F;font-size:12px;font-weight:700;letter-spacing:2.4px}
   body[data-lt="birthdayparty"] .cover h1,body[data-lt="birthdayparty"] .cover .ttl{color:#3A2340}
   body[data-lt="birthdayparty"] .gold-btn{background:linear-gradient(135deg,#E8517A,#D6335A)!important;color:#fff!important;border:0!important}
   body[data-lt="birthdayparty"] .party-cake{display:block!important}
-  .party-cake{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);width:min(46vw,168px);height:min(26vh,190px);pointer-events:none;animation:cakeFloat 5s ease-in-out infinite}
+  .party-cake{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);width:min(42vw,150px);height:min(22vh,160px);pointer-events:none;animation:cakeFloat 5s ease-in-out infinite}
   .party-cake i{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px;display:block}
   .party-cake .t3{width:100%;height:34%;bottom:0;background:linear-gradient(180deg,#FFB2BE,#F29292);box-shadow:0 14px 24px -14px rgba(58,35,64,.45)}
   .party-cake .t2{width:78%;height:26%;bottom:33%;background:linear-gradient(180deg,#D2B4D3,#C3A2BD)}
