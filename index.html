@@ -1014,7 +1014,7 @@ function initReader(id){
           '<div class="env" id="env"><div class="back"></div><div class="paper"></div><div class="front"></div>' +
             '<div class="flap"></div><button class="seal" id="sealBtn" type="button" aria-label="افتح الظرف">♥</button></div>' +
           '<div class="envhint">دوس على الخاتم عشان تفتح</div></div>' +
-        (def && def.entry === 'classic'
+        (def && def.entry
           ? '<div class="clwrap" id="clwrap">' +
               '<div class="cl-eyebrow">A LETTER FOR</div>' +
               '<h1 class="cl-name">' + esc(d.to || '') + '</h1>' +
@@ -1023,6 +1023,7 @@ function initReader(id){
                 '<div class="cl-front"></div><div class="cl-flap"></div>' +
                 '<button class="cl-seal" id="clSeal" type="button" aria-label="افتح الرسالة">♥</button></div>' +
               '<button class="cl-open" id="clOpen" type="button">Open the letter</button>' +
+              (def.entry === 'modern' ? '<div class="md-rail">' + new Array(10).join('<i></i>') + '</div>' : '') +
             '</div>'
           : '') +
         '<div class="gift" id="gift"><div class="gbox"><div class="gbody"><div class="grib"></div></div><div class="glid"></div></div>' +
@@ -1182,7 +1183,7 @@ function initReader(id){
     $('enterBtn').addEventListener('click', openScene);
     $('straightBtn').addEventListener('click', openScene);
     var clWrap = $('clwrap');
-    if (def && def.entry === 'classic'){
+    if (def && def.entry){
       var gH = $('gift'); if (gH){ gH.style.display = 'none'; }
       var eH = $('envwrap'); if (eH){ eH.style.display = 'none'; }
       var doOpen = function(){
