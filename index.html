@@ -218,6 +218,62 @@ body[data-theme="warm"] .cine-veil,body[data-theme="birthday"] .cine-veil{backgr
  radial-gradient(120% 66% at 50% 10%,rgba(0,0,0,0),rgba(0,0,0,.22) 62%,rgba(0,0,0,.72) 100%),
  linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0) 22%,rgba(0,0,0,.04) 52%,rgba(0,0,0,.86))}
 body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:brightness(1.12) contrast(1.04) saturate(1.05)}
+
+/* ---- polish ---- */
+.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.55'/></svg>")}
+.vig{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 78% at 50% 42%,transparent 42%,rgba(0,0,0,.55) 86%,rgba(0,0,0,.82) 100%)}
+.cover .note{left:54.5%;top:54%;width:9.5%;height:6%;margin:-3% 0 0 -4.75%;font-size:7.5px}
+.entry h1{font-size:40px;line-height:1.03;letter-spacing:-1px;margin-bottom:14px}
+.entry p{font-size:15.5px;line-height:1.7;margin-bottom:26px;max-width:330px;margin-right:auto;margin-left:auto}
+.entry .gold-btn{width:auto;margin:0 24px 4px;padding:16px 26px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 16px 42px -18px rgba(240,205,140,.95),0 0 0 1px rgba(255,232,190,.35) inset}
+.entry .gold-btn i{font-style:normal;font-size:15px;opacity:.85;transform:translateY(1px)}
+.entry .ghost-btn{margin-top:12px;font-size:13px;text-decoration:none;opacity:.8}
+.entry .sndline{font-size:11px;opacity:.72;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.entry .sndline svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7}
+.hot .dot{width:28px;height:28px;font-size:0;border-width:1px}
+.hot .dot svg{width:14px;height:14px}
+.hot .lbl{display:none}
+.hot.showlbl .lbl{display:block;position:absolute;top:-26px;white-space:nowrap}
+.hot.tapped .dot{transform:scale(1.22);background:linear-gradient(135deg,#f7dfae,#d9b47c);color:#241708;border-color:#fbeecd}
+.hot .dot{transition:transform .2s ease,background .2s ease}
+.cbar{gap:8px}
+.cbar .dashes{display:flex;gap:5px;align-items:center;margin:0 auto 0 8px}
+.cbar .dashes i{display:block;width:16px;height:3px;border-radius:2px;background:rgba(242,215,159,.22);transition:background .3s ease,box-shadow .3s ease}
+.cbar .dashes i.on{background:linear-gradient(90deg,#f2d79f,#d9b47c);box-shadow:0 0 8px rgba(242,215,159,.6)}
+.cbar button{padding:10px 18px;font-size:13.5px}
+.sheet .panel{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.75);padding-top:8px}
+.sheet h3{font-size:31px;letter-spacing:-.6px;margin:6px 0 4px}
+.sheet .lead{margin-bottom:18px}
+.paper{background:#fffdf7;border:1px solid #e8d9bf;border-radius:18px;padding:20px 18px;box-shadow:0 18px 34px -22px rgba(43,29,22,.55);margin-bottom:14px}
+.paper p{font-family:var(--display);font-size:18.5px;line-height:2.05;color:#3a2a21;margin:0 0 10px}
+.polaroids{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.polaroid{background:#fff;padding:10px 10px 26px;border-radius:4px;box-shadow:0 16px 30px -18px rgba(43,29,22,.65);transform:rotate(-1.6deg)}
+.polaroid:nth-child(even){transform:rotate(1.8deg)}
+.polaroid img{width:100%;display:block;border-radius:2px}
+.polaroid span{display:block;font-size:11.5px;color:#7d685d;padding-top:8px;text-align:center;font-family:var(--ui)}
+.pages{position:relative;height:auto;margin-bottom:14px}
+.page{background:#fffdf7;border:1px solid #e8d9bf;border-radius:18px;padding:18px;box-shadow:0 16px 30px -22px rgba(43,29,22,.5);font-family:var(--display);font-size:18px;line-height:2;color:#3a2a21;animation:pageIn .5s ease both}
+@keyframes pageIn{from{opacity:0;transform:rotateY(-12deg) translateX(14px)}to{opacity:1;transform:none}}
+.counter{text-align:center;padding:10px 0 18px}
+.counter b{display:block;font-family:var(--display);font-size:58px;line-height:1;color:#b8892f;font-weight:700}
+.counter span{display:block;font-size:12.5px;color:#7d685d;margin-top:6px;letter-spacing:1px}
+.onecard{background:#fffdf7;border:1px solid #e8d9bf;border-radius:20px;overflow:hidden;box-shadow:0 18px 34px -24px rgba(43,29,22,.55);margin-bottom:14px}
+.onecard .art{height:120px;display:grid;place-items:center;background:linear-gradient(160deg,#f6ecd8,#efe1c7)}
+.onecard .art svg{width:64px;height:64px;stroke:#b8892f;fill:none;stroke-width:1.4}
+.onecard .txt{padding:16px 18px 18px;font-family:var(--display);font-size:17.5px;line-height:1.95;color:#3a2a21}
+.vinyl{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#2b1d16 32%,#3b2a20 34%,#241a14 100%);position:relative;animation:spin 6s linear infinite;box-shadow:0 0 0 6px rgba(0,0,0,.08)}
+.vinyl::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#d9b47c}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet-foot{display:flex;gap:9px;margin-top:6px}
+.sheet-foot button{flex:1;border-radius:999px;padding:14px;font:inherit;font-size:14.5px;font-weight:600;border:0}
+.sheet-foot .next{background:var(--wine);color:#fff}
+.sheet-foot .back{background:#fff;color:var(--ink);border:1px solid var(--line)!important}
+.card{gap:12px;align-items:center}
+.card .ico{width:44px;height:44px;border-radius:14px;background:#f3e8d8}
+.card .arrow{margin-right:auto;color:#b8892f;font-size:18px;line-height:1}
+.gold-solid{display:block;width:100%;border:0;border-radius:999px;padding:15px;font:inherit;font-size:15.5px;font-weight:700;color:#22160a;background:linear-gradient(135deg,#f2d79f,#d9b47c);box-shadow:0 18px 40px -22px rgba(217,180,124,.9);margin-top:10px}
+
 </style>
 </head>
 <style>
@@ -776,12 +832,13 @@ function initReader(id){
       if (k === 'photos'){ if (photos.length) avail.push(k); }
       else if (S[k] && String(S[k]).trim()) avail.push(k);
     }
-    var spots = sc.spots, hots = '';
+    var spots = sc.spots, hots = '', dashes = '';
     for (var j=0;j<avail.length;j++){
       var kk = avail[j], p = spots[kk] || [50,50];
       hots += '<button class="hot" type="button" data-k="' + kk + '" style="left:' + p[0] + '%;top:' + p[1] +
         '%;animation-delay:' + (1 + j*0.12).toFixed(2) + 's"><span class="dot">' + META[kk].ic +
         '</span><span class="lbl">' + META[kk].t + '</span></button>';
+      dashes += '<i data-d="' + kk + '"></i>';
     }
     var menu = '<div class="grab"></div><div class="kick">لحظات الرسالة</div><h3>' + sc.n + '</h3>' +
       '<p class="lead">' + (avail.length ? 'فيه ' + ar(avail.length) + ' لحظات مستنياك. دوس على أي واحدة تفتحها.' : 'الرسالة لسه فاضية.') + '</p>';
@@ -789,9 +846,9 @@ function initReader(id){
       var mk = avail[m2];
       menu += '<button class="card" type="button" data-k="' + mk + '"><span class="ico">' + META[mk].ic +
         '</span><span><span class="tt">' + META[mk].t + '</span><span class="dd">' + META[mk].d +
-        '</span></span><span class="tick" data-tick="' + mk + '">✓</span></button>';
+        '</span></span><span class="arrow" data-tick="' + mk + '">‹</span></button>';
     }
-    menu += '<button class="wine-btn" id="menuClose" type="button">كمّل من الأول</button>';
+    menu += '<button class="gold-solid" id="menuClose" type="button">استخدم الشكل ده</button>';
 
     reader.innerHTML =
       '<div class="cine" id="cine">' +
@@ -799,6 +856,7 @@ function initReader(id){
         '<div id="fx"></div>' +
         '<div id="dust"></div>' +
         '<div class="cine-veil"></div>' +
+        '<div class="vig"></div><div class="grain"></div>' +
         '<div class="cover" id="cover"><div class="doors"><div class="door-l"></div><div class="door-r"></div></div>' +
           '<div class="note">محجوز لك</div>' +
           '<div class="blade"></div><div class="fog"></div>' +
@@ -814,13 +872,14 @@ function initReader(id){
         '<div class="entry" id="entry">' +
           '<div class="eyebrow">رسالة لـ ' + esc(d.to || '') + '</div>' +
           '<h1>' + sc.h + '</h1>' +
-          '<p>' + sc.s.split('\n').join('<br>') + '</p>' +
-          '<button class="gold-btn" id="enterBtn" type="button">ادخل</button>' +
+          '<p>' + sc.s.split('\n')[0] + '</p>' +
+          '<button class="gold-btn" id="enterBtn" type="button"><i>←</i>ادخل</button>' +
           '<button class="ghost-btn" id="straightBtn" type="button">خش على طول</button>' +
-          '<div class="sndline">♪ ' + sc.sl + ' · بحب، ' + esc(d.from || '') + '</div>' +
+          '<div class="sndline"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>' +
+            'صوت خفيف · بحب، ' + esc(d.from || '') + '</div>' +
         '</div>' +
         '<div class="cbar" id="cbar"><span class="count" id="count">' + ar(0) + ' من ' + ar(avail.length) +
-          '</span><button id="contBtn" type="button">كمّل</button></div>' +
+          '</span><span class="dashes">' + dashes + '</span><button id="contBtn" type="button">كمّل</button></div>' +
       '</div>' +
       '<div class="sheet" id="secSheet"><div class="scrim" data-close="1"></div><div class="panel" id="secPanel"></div></div>' +
       '<div class="sheet" id="menuSheet"><div class="scrim" data-close="1"></div><div class="panel">' + menu + '</div></div>' +
@@ -902,24 +961,53 @@ function initReader(id){
       }
     });
 
+    function daysSince(txt){
+      var m = String(txt).match(/(\d{4})|([٠-٩]{4})/);
+      if (!m) return 0;
+      var y = m[1] || m[2].split('').map(function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).join('');
+      var d = new Date(+y, 0, 1), now = new Date();
+      var n = Math.floor((now - d) / 86400000);
+      return n > 0 ? n : 0;
+    }
+    function paras(body){
+      return body.split(/\n+/).filter(function(x){ return x.trim(); })
+        .map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('');
+    }
     function openSec(k){
       var body = String(S[k] || '').trim();
-      var html = '<div class="grab"></div><div class="kick">لحظة</div><h3>' + META[k].t + '</h3>' +
-        '<p class="lead">' + META[k].d + '</p>';
-      if (body){
-        html += '<div class="body">' + body.split(/\n+/).filter(function(x){ return x.trim(); })
-          .map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
-      }
-      if (k === 'photos' && photos.length){
-        html += '<div class="gallery">' + photos.map(function(ph){
-          return '<figure><img loading="lazy" src="' + esc(ph.u) + '" alt=""><figcaption>' + esc(ph.d || '') + '</figcaption></figure>';
+      var html = '<div class="grab"></div><div class="kick">لحظة ' + ar(avail.indexOf(k) + 1) + ' من ' + ar(avail.length) + '</div>' +
+        '<h3>' + META[k].t + '</h3><p class="lead">' + META[k].d + '</p>';
+      if (k === 'photos'){
+        if (body) html += '<div class="paper">' + paras(body) + '</div>';
+        if (photos.length) html += '<div class="polaroids">' + photos.map(function(ph){
+          return '<div class="polaroid"><img loading="lazy" src="' + esc(ph.u) + '" alt=""><span>' + esc(ph.d || '') + '</span></div>';
         }).join('') + '</div>';
+      } else if (k === 'time'){
+        var dd = daysSince(body);
+        if (dd) html += '<div class="counter"><b>' + ar(dd) + '</b><span>يوم بينا</span></div>';
+        if (body) html += '<div class="paper">' + paras(body) + '</div>';
+      } else if (k === 'music'){
+        if (body) html += '<div class="paper">' + paras(body) + '</div>';
+        html += '<div class="onecard"><div class="art"><div class="vinyl"></div></div>' +
+          (d.audio ? '<div class="txt" style="padding:0 14px 14px"><audio controls style="width:100%" src="' + esc(d.audio) + '"></audio></div>' : '') + '</div>';
+      } else if (k === 'places'){
+        if (body) html += '<div class="onecard"><div class="art"><svg viewBox="0 0 24 24"><path d="M12 21s6.8-6.2 6.8-11A6.8 6.8 0 0 0 5.2 10c0 4.8 6.8 11 6.8 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div class="txt">' + body.split(/\n+/).join('<br>') + '</div></div>';
+      } else if (k === 'dreams'){
+        if (body) html += '<div class="onecard"><div class="art"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c-2.6-2.6-5.4-3-8-2 1.4 3.4 4.4 4.6 8 2z"/><path d="M12 11c2.6-2.6 5.4-3 8-2-1.4 3.4-4.4 4.6-8 2z"/><path d="M12 7c-1.4-1.6-1.4-3.4 0-5 1.4 1.6 1.4 3.4 0 5z"/></svg></div><div class="txt">' + body.split(/\n+/).join('<br>') + '</div></div>';
+      } else if (k === 'story'){
+        var lines = body.split(/\n+/).filter(function(x){ return x.trim(); });
+        if (!lines.length) lines = [''];
+        html += '<div class="pages" id="pages"><div class="page">' + esc(lines[0]) + '</div></div>' +
+          '<div class="pages" style="text-align:center;font-size:12px;color:#7d685d">صفحة ' + ar(1) + ' من ' + ar(lines.length) + '</div>';
+        html += '<button class="gold-solid" id="flipBtn" type="button">اقلب الصفحة</button>';
+      } else {
+        if (body) html += '<div class="paper">' + paras(body) + '</div>';
       }
-      if (k === 'music' && d.audio){
-        html += '<audio controls style="width:100%;margin:6px 0 14px" src="' + esc(d.audio) + '"></audio>';
-      }
-      if (!body && !(k === 'photos' && photos.length)) html += '<p class="body">لسه فاضي.</p>';
-      html += '<button class="sec-close" data-close="1" type="button">اقفل</button>';
+      if (!body && !(k === 'photos' && photos.length)) html += '<div class="paper"><p>لسه فاضي.</p></div>';
+      var idx = avail.indexOf(k), nxt = avail[(idx + 1) % avail.length];
+      html += '<div class="sheet-foot"><button class="next" id="nextBtn" type="button" data-k="' + nxt + '">' +
+        (idx + 1 < avail.length ? 'التالي: ' + META[nxt].t : 'ارجع للترابيزة') + '</button>' +
+        '<button class="back" data-close="1" type="button">ارجع للترابيزة</button></div>';
       var cineEl = $('cine'); if (cineEl) cineEl.classList.add('opening');
       $('secPanel').innerHTML = html;
       $('secSheet').classList.add('on');
@@ -928,14 +1016,33 @@ function initReader(id){
       var hot = reader.querySelector('.hot[data-k="' + k + '"]');
       if (hot) hot.classList.add('seen');
       var tick = reader.querySelector('[data-tick="' + k + '"]');
-      if (tick){ tick.parentNode.classList.add('done'); }
+      if (tick){ tick.parentNode.classList.add('done'); tick.textContent = '✓'; }
+      var dsh = reader.querySelector('[data-d="' + k + '"]');
+      if (dsh) dsh.classList.add('on');
       var imgs = $('secPanel').querySelectorAll('img');
       for (var ii=0;ii<imgs.length;ii++){
         imgs[ii].onerror = function(){ var a = this.parentNode.getAttribute('data-alt'); if (a && this.src !== a) this.src = a; };
       }
+      var fb = $('flipBtn'), pages = body.split(/\n+/).filter(function(x){ return x.trim(); }), pi = 0;
+      if (fb){
+        fb.addEventListener('click', function(){
+          if (!pages.length) return;
+          pi = (pi + 1) % pages.length;
+          $('pages').innerHTML = '<div class="page">' + esc(pages[pi]) + '</div>';
+        });
+      }
+      var nb = $('nextBtn');
+      if (nb) nb.addEventListener('click', function(){
+        var nk = nb.getAttribute('data-k');
+        if (idx + 1 < avail.length) openSec(nk);
+        else { $('secSheet').classList.remove('on'); var c3 = $('cine'); if (c3) c3.classList.remove('opening'); }
+      });
     }
     $('hots').addEventListener('click', function(e){
-      var b = e.target.closest('.hot'); if (b) openSec(b.getAttribute('data-k'));
+      var b = e.target.closest('.hot'); if (!b) return;
+      var kk = b.getAttribute('data-k');
+      b.classList.add('showlbl','tapped');
+      setTimeout(function(){ b.classList.remove('showlbl','tapped'); openSec(kk); }, 380);
     });
     $('contBtn').addEventListener('click', function(){ $('menuSheet').classList.add('on'); });
     $('menuSheet').addEventListener('click', function(e){
@@ -948,7 +1055,10 @@ function initReader(id){
         var c2 = $('cine'); if (c2) c2.classList.remove('opening');
       }
     });
-    if (new URLSearchParams(location.search).get('enter') === '1') openScene();
+    var Q = new URLSearchParams(location.search);
+    if (Q.get('enter') === '1') openScene();
+    if (Q.get('sheet')) setTimeout(function(){ if (avail.indexOf(Q.get('sheet')) >= 0) openSec(Q.get('sheet')); }, 1400);
+    if (Q.get('menu') === '1') setTimeout(function(){ $('menuSheet').classList.add('on'); }, 1400);
   }
 }
 
