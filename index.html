@@ -449,7 +449,8 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 /* ===== GIFT SCREEN ===== */
 .envwrap{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 80% at 50% 34%,#22150a,#080605 76%);transition:opacity .7s ease;padding:0 24px}
 .envwrap.gone{opacity:0;pointer-events:none}
-.envfor{font-family:var(--display);font-size:21px;color:#f3e0bd;text-align:center}
+.envfor{font-family:var(--display);font-size:21px;color:#f3e0bd;text-align:center;direction:ltr;unicode-bidi:isolate}
+.envfor b{direction:rtl;unicode-bidi:isolate}
 .envfor b{color:#f2d79f}
 .env{position:relative;width:272px;height:182px;perspective:900px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.8))}
 .env .back{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#f6e7c8,#e8d3a9 60%,#d8bf8e)}
@@ -1014,7 +1015,7 @@ function initReader(id){
           '<div class="env" id="env"><div class="back"></div><div class="paper"></div><div class="front"></div>' +
             '<div class="flap"></div><button class="seal" id="sealBtn" type="button" aria-label="افتح الظرف">♥</button></div>' +
           '<div class="envhint">دوس على الخاتم عشان تفتح</div></div>' +
-        (def && def.entry
+        (def && (def.entry === 'classic' || def.entry === 'modern')
           ? '<div class="clwrap" id="clwrap">' +
               '<div class="cl-eyebrow">A LETTER FOR</div>' +
               '<h1 class="cl-name">' + esc(d.to || '') + '</h1>' +
@@ -1024,6 +1025,16 @@ function initReader(id){
                 '<button class="cl-seal" id="clSeal" type="button" aria-label="افتح الرسالة">♥</button></div>' +
               '<button class="cl-open" id="clOpen" type="button">Open the letter</button>' +
               (def.entry === 'modern' ? '<div class="md-rail">' + new Array(10).join('<i></i>') + '</div>' : '') +
+            '</div>'
+          : '') +
+        (def && (def.entry === 'gift' || def.entry === 'door')
+          ? '<div class="lt-cover lt-' + def.entry + '" id="ltCover">' +
+              (def.entry === 'gift'
+                ? '<div class="lc-eyebrow">A LITTLE GIFT</div><h1 class="lc-name">' + esc(d.to || '') + '</h1>' +
+                  '<div class="lc-box"><div class="lc-lid"></div><div class="lc-body"></div><div class="lc-ribv"></div><div class="lc-ribh"></div><div class="lc-bow">🎀</div></div>' +
+                  '<div class="lc-hint">دوس على العلبة</div>'
+                : '<div class="lc-door"><div class="lc-left"></div><div class="lc-right"></div><div class="lc-tag">Reserved for you</div></div>' +
+                  '<div class="lc-hint">دوس على الباب</div>') +
             '</div>'
           : '') +
         '<div class="gift" id="gift"><div class="gbox"><div class="gbody"><div class="grib"></div></div><div class="glid"></div></div>' +
@@ -1183,7 +1194,16 @@ function initReader(id){
     $('enterBtn').addEventListener('click', openScene);
     $('straightBtn').addEventListener('click', openScene);
     var clWrap = $('clwrap');
-    if (def && def.entry){
+    var ltCover = $('ltCover');
+    if (ltCover){
+      ltCover.addEventListener('click', function(){
+        if (ltCover.classList.contains('op')) return;
+        ltCover.classList.add('op'); sfxDoor();
+        setTimeout(function(){ openScene(); }, def.entry === 'door' ? 900 : 360);
+        setTimeout(function(){ ltCover.style.display = 'none'; }, def.entry === 'door' ? 1200 : 700);
+      });
+    }
+    if (def && (def.entry === 'classic' || def.entry === 'modern')){
       var gH = $('gift'); if (gH){ gH.style.display = 'none'; }
       var eH = $('envwrap'); if (eH){ eH.style.display = 'none'; }
       var doOpen = function(){
