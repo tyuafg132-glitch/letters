@@ -13,9 +13,11 @@ window.LT_THEMES.halloween = {
     flames: [],
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
-  entry: 'door',
   sections: ['msg','love','story','photos','time','places','dreams','music'],
   css: `
+  body[data-lt="halloween"] .cover{--door:url('m/room-door.jpg')}
+  body[data-lt="halloween"] .cover h1,body[data-lt="halloween"] .cover .ttl{color:#F3D9B0}
+
   body[data-lt="halloween"] .envwrap{display:none!important}
   body[data-lt="halloween"] .gift{display:none!important}
   body[data-lt="halloween"] .cbar{display:none!important}
