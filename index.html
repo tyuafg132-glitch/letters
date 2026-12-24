@@ -417,6 +417,41 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .linkbox button{border:0;border-radius:12px;padding:0 16px;background:var(--accent);color:#160f14;font-weight:800;font-family:inherit;cursor:pointer}
 .wa{display:block;text-align:center;margin-top:12px;background:#25d366;color:#08240f;border-radius:14px;padding:14px;font-weight:800;text-decoration:none}
 .again{display:block;width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:12px;font-family:inherit;cursor:pointer}
+
+/* ===== GIFT SCREEN ===== */
+.gift{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 26px;background:radial-gradient(120% 80% at 50% 32%,#1d1207,#0a0705 72%);transition:opacity .7s ease,transform .7s ease}
+.gift.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+.gift .gbox{position:relative;width:132px;height:120px;animation:gfloat 3.8s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.75))}
+.gift .gbody{position:absolute;left:0;right:0;bottom:0;height:88px;border-radius:8px;background:linear-gradient(160deg,#f3d9a2,#d3a457 52%,#8a5f23);box-shadow:inset 0 -10px 22px rgba(0,0,0,.35),0 20px 40px -18px rgba(0,0,0,.9)}
+.gift .grib{position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(180deg,#8e2433,#b3273c 45%,#6d1622)}
+.gift .grib::after{content:"";position:absolute;left:-58px;right:-58px;top:36px;height:18px;background:linear-gradient(180deg,#b3273c,#7d1622)}
+.gift .glid{position:absolute;left:-7px;right:-7px;top:0;height:36px;border-radius:9px 9px 5px 5px;background:linear-gradient(160deg,#fbe7bd,#d9b47c 55%,#9a6d2c);transform-origin:50% 100%;box-shadow:0 12px 22px -10px rgba(0,0,0,.85)}
+.gift .glid::after{content:"";position:absolute;left:50%;top:-16px;width:34px;height:26px;margin-left:-17px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;border:5px solid #b3273c;border-bottom:0}
+.gift.open .glid{animation:lidUp .8s cubic-bezier(.2,.8,.2,1) forwards}
+.gift.open .gbox{animation:boxShake .8s ease forwards}
+@keyframes gfloat{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-12px) rotate(1.4deg)}}
+@keyframes lidUp{to{transform:translate(-14px,-72px) rotate(-26deg);opacity:0}}
+@keyframes boxShake{0%{transform:none}30%{transform:scale(1.05)}60%{transform:scale(.98)}100%{transform:scale(1.12);opacity:0}}
+.gift .gfor{font-family:var(--display);font-size:21px;color:#f3e0bd;letter-spacing:.3px;text-align:center}
+.gift .gfor b{color:#f2d79f}
+.gift .gold-btn{width:100%;max-width:330px;margin:0}
+.gift .ghost-btn{width:auto;max-width:none;color:#b3a189;font-size:12.5px;margin-top:-10px}
+/* ===== DAY COUNTER ===== */
+.counter b{font-variant-numeric:tabular-nums}
+/* ===== WISH ===== */
+.wish{margin:12px 0 4px}
+.wish .meter{height:9px;border-radius:999px;background:rgba(43,29,22,.12);overflow:hidden}
+.wish .meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#e9c98e,#b8892f);transition:width .08s linear}
+.wish .st{font-size:12.5px;color:#7d685d;text-align:center;margin:8px 0 0;min-height:18px}
+.wish .st.sent{color:#b8892f;font-weight:700}
+.gold-solid.sent{background:linear-gradient(135deg,#f7e3ba,#d9b47c)}
+/* ===== DARK MAP ===== */
+.mapbox{position:relative;height:230px;border-radius:18px;overflow:hidden;margin:0 0 14px;background:#0e0c0a;border:1px solid rgba(43,29,22,.18)}
+.mapbox img{position:absolute;width:256px;height:256px;max-width:none;opacity:.9;filter:saturate(.7) brightness(.95)}
+.mapbox .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#d9b47c;box-shadow:0 0 0 6px rgba(217,180,124,.22),0 0 0 14px rgba(217,180,124,.1),0 4px 10px rgba(0,0,0,.6);animation:pinPulse 2.4s ease-in-out infinite}
+.mapbox .pin::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#3a2a1c}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 0 6px rgba(217,180,124,.22),0 0 0 14px rgba(217,180,124,.1),0 4px 10px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 9px rgba(217,180,124,.16),0 0 0 20px rgba(217,180,124,.06),0 4px 10px rgba(0,0,0,.6)}}
+.mapbox .maplbl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(12,10,8,.72);color:#f0d9b0;font-size:11.5px;padding:4px 11px;border-radius:999px;backdrop-filter:blur(6px);white-space:nowrap;border:1px solid rgba(217,180,124,.25)}
 </style>
 <body data-theme="night">
 <div class="glow"></div><div class="stars" id="stars"></div>
@@ -825,7 +860,7 @@ function initReader(id){
     music:{t:'أغنيتنا', ic:I.music, d:'الأغنية اللي بتاعتنا.'}
   };
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  function ar(n){ return String(n).split('').map(function(c){ return AR[+c] || c; }).join(''); }
+  function ar(n){ return String(n); }
 
   var hp = location.hash || '';
   if (hp.indexOf('#d=') === 0){
@@ -873,6 +908,10 @@ function initReader(id){
 
     reader.innerHTML =
       '<div class="cine" id="cine">' +
+        '<div class="gift" id="gift"><div class="gbox"><div class="gbody"><div class="grib"></div></div><div class="glid"></div></div>' +
+          '<div class="gfor">For <b>' + esc(d.to || '') + '</b></div>' +
+          '<button class="gold-btn" id="giftOpen" type="button">افتح هديتي</button>' +
+          '<button class="ghost-btn" id="giftSkip" type="button">ادخل على الأوضة على طول</button></div>' +
         '<div class="bgwrap" id="bgwrap"><img class="cine-bg" id="cineBg" src="' + sc.img + '" alt=""></div>' +
         '<div id="fx"></div>' +
         '<div id="dust"></div>' +
@@ -978,6 +1017,7 @@ function initReader(id){
     }
     function openScene(){
       if (opened) return; opened = true;
+      if (typeof hideGift === 'function') hideGift(true);
       var bgEl = $('cineBg'); if (bgEl) bgEl.classList.add('zooming');
       setTimeout(function(){ var b = $('cineBg'); if (b){ b.classList.remove('zooming'); b.classList.add('kb'); } }, 1250);
       var sn = $('sceneName'); if (sn) sn.textContent = sc.n;
@@ -994,6 +1034,20 @@ function initReader(id){
     }
     $('enterBtn').addEventListener('click', openScene);
     $('straightBtn').addEventListener('click', openScene);
+    var giftEl = $('gift');
+    function hideGift(fast){
+      if (!giftEl) return;
+      giftEl.classList.add('gone');
+      setTimeout(function(){ giftEl.style.display = 'none'; }, fast ? 400 : 1500);
+    }
+    var giftOpenBtn = $('giftOpen');
+    if (giftOpenBtn) giftOpenBtn.addEventListener('click', function(){
+      giftEl.classList.add('open');
+      setTimeout(function(){ giftEl.classList.add('gone'); }, 620);
+      setTimeout(function(){ giftEl.style.display = 'none'; }, 1500);
+    });
+    var giftSkipBtn = $('giftSkip');
+    if (giftSkipBtn) giftSkipBtn.addEventListener('click', function(){ hideGift(true); openScene(); });
     sndBtn.addEventListener('click', function(){
       if (!song){ sndBtn.classList.add('off'); return; }
       if (song.paused){ play(); } else { song.pause(); sndBtn.classList.add('off'); }
@@ -1018,13 +1072,23 @@ function initReader(id){
       }
     });
 
-    function daysSince(txt){
-      var m = String(txt).match(/(\d{4})|([٠-٩]{4})/);
-      if (!m) return 0;
-      var y = m[1] || m[2].split('').map(function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).join('');
-      var d = new Date(+y, 0, 1), now = new Date();
-      var n = Math.floor((now - d) / 86400000);
+    function daysSince(start, fallbackText){
+      var iso = String(start || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      var d = null;
+      if (iso) d = new Date(+iso[1], +iso[2] - 1, +iso[3]);
+      else {
+        var m = String(fallbackText || '').match(/(\d{4})-?(\d{1,2})?-?(\d{1,2})?/);
+        if (m) d = new Date(+m[1], m[2] ? +m[2] - 1 : 0, m[3] ? +m[3] : 1);
+      }
+      if (!d || isNaN(d)) return 0;
+      var n = Math.floor((Date.now() - d.getTime()) / 86400000);
       return n > 0 ? n : 0;
+    }
+    function tileXY(lat, lng, z){
+      var n = Math.pow(2, z), x = (lng + 180) / 360 * n;
+      var rad = lat * Math.PI / 180;
+      var y = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * n;
+      return [x, y];
     }
     function paras(body){
       return body.split(/\n+/).filter(function(x){ return x.trim(); })
@@ -1040,17 +1104,33 @@ function initReader(id){
           return '<div class="polaroid"><img loading="lazy" src="' + esc(ph.u) + '" alt=""><span>' + esc(ph.d || '') + '</span></div>';
         }).join('') + '</div>';
       } else if (k === 'time'){
-        var dd = daysSince(body);
-        if (dd) html += '<div class="counter"><b>' + ar(dd) + '</b><span>يوم بينا</span></div>';
+        var dd = daysSince(d.start, body);
+        if (dd) html += '<div class="counter"><b id="dayNum">0</b><span>يوم بينا</span></div>';
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
       } else if (k === 'music'){
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
         html += '<div class="onecard"><div class="art"><div class="vinyl"></div></div>' +
           (d.audio ? '<div class="txt" style="padding:0 14px 14px"><audio controls style="width:100%" src="' + esc(d.audio) + '"></audio></div>' : '') + '</div>';
       } else if (k === 'places'){
+        var plat = parseFloat(d.lat), plng = parseFloat(d.lng), pname = String(d.place || '').trim();
+        if (isFinite(plat) && isFinite(plng)){
+          var z = 13, t = tileXY(plat, plng, z), xi = Math.floor(t[0]), yi = Math.floor(t[1]);
+          var fx = t[0] - xi, fy = t[1] - yi, span = Math.pow(2, z), mp = '';
+          for (var dx = -2; dx <= 2; dx++) for (var dy = -2; dy <= 2; dy++){
+            var tx = ((xi + dx) % span + span) % span, ty = yi + dy;
+            if (ty < 0 || ty >= span) continue;
+            mp += '<img alt="" src="https://a.basemaps.cartocdn.com/dark_all/' + z + '/' + tx + '/' + ty + '.png" ' +
+                  'style="left:calc(50% + ' + Math.round((dx - fx) * 256) + 'px);top:calc(50% + ' + Math.round((dy - fy) * 256) + 'px)">';
+          }
+          html += '<div class="mapbox" id="mapBox">' + mp + '<span class="pin"></span>' +
+                  (pname ? '<span class="maplbl">' + esc(pname) + '</span>' : '') + '</div>';
+        }
         if (body) html += '<div class="onecard"><div class="art"><svg viewBox="0 0 24 24"><path d="M12 21s6.8-6.2 6.8-11A6.8 6.8 0 0 0 5.2 10c0 4.8 6.8 11 6.8 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div class="txt">' + body.split(/\n+/).join('<br>') + '</div></div>';
       } else if (k === 'dreams'){
         if (body) html += '<div class="onecard"><div class="art"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c-2.6-2.6-5.4-3-8-2 1.4 3.4 4.4 4.6 8 2z"/><path d="M12 11c2.6-2.6 5.4-3 8-2-1.4 3.4-4.4 4.6-8 2z"/><path d="M12 7c-1.4-1.6-1.4-3.4 0-5 1.4 1.6 1.4 3.4 0 5z"/></svg></div><div class="txt">' + body.split(/\n+/).join('<br>') + '</div></div>';
+        html += '<div class="wish"><button class="gold-solid" id="wishBtn" type="button">امسك واطلب أمنية</button>' +
+                '<div class="meter" style="margin-top:12px"><i id="wishFill"></i></div>' +
+                '<p class="st" id="wishSt">اضغط وامسك لحد ما الشريط يتملي</p></div>';
       } else if (k === 'story'){
         var lines = body.split(/\n+/).filter(function(x){ return x.trim(); });
         if (!lines.length) lines = [''];
@@ -1068,6 +1148,34 @@ function initReader(id){
       var cineEl = $('cine'); if (cineEl) cineEl.classList.add('opening');
       $('secPanel').innerHTML = html;
       $('secSheet').classList.add('on');
+      var dn = $('dayNum');
+      if (dn){
+        var target = daysSince(d.start, body), curN = 0;
+        if (document.body.classList.contains('nomotion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          dn.textContent = String(target);
+        } else {
+          var stepN = Math.max(1, Math.ceil(target / 34)), ivN = setInterval(function(){
+            curN = Math.min(target, curN + stepN);
+            dn.textContent = String(curN);
+            if (curN >= target) clearInterval(ivN);
+          }, 28);
+        }
+      }
+      var wb = $('wishBtn'), wf = $('wishFill'), ws = $('wishSt');
+      if (wb && wf){
+        var wp = 0, wt = null, sent = false;
+        function wTick(){ wp = Math.min(100, wp + 2.4); wf.style.width = wp + '%';
+          if (wp >= 100){ clearInterval(wt); wt = null; sent = true;
+            wb.classList.add('sent'); wb.textContent = 'أمنيتك طلعت للسما ✨';
+            ws.textContent = 'اتمنّيت، ووصلت.'; ws.classList.add('sent'); } }
+        function wStart(e){ if (sent) return; e.preventDefault(); if (wt) return; wt = setInterval(wTick, 32); }
+        function wEnd(){ if (wt){ clearInterval(wt); wt = null; } if (!sent){ wp = 0; wf.style.width = '0%'; ws.textContent = 'لسه! امسك أطول شوية.'; ws.classList.remove('sent'); } }
+        wb.addEventListener('pointerdown', wStart);
+        wb.addEventListener('pointerup', wEnd);
+        wb.addEventListener('pointerleave', wEnd);
+        wb.addEventListener('pointercancel', wEnd);
+        wb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+      }
       if (!seen[k]){ seen[k] = 1; count++; }
       $('count').innerHTML = ar(count) + ' من ' + ar(avail.length);
       var hot = reader.querySelector('.hot[data-k="' + k + '"]');
