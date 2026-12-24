@@ -36,6 +36,7 @@ window.LT_THEMES.classic = {
   .cl-open{width:160px;height:48px;border-radius:999px;border:0;background:#8E2433;color:#FFF9F4;font:600 14px/1 Inter,system-ui,sans-serif}
   body[data-lt="classic"] .cine-top .scene-pill,body[data-lt="classic"] .scene-pill{background:rgba(251,246,236,.9);color:#3B2A23;border-color:rgba(191,165,141,.4)}
   body[data-lt="classic"] .rbtn{background:rgba(251,246,236,.9);border-color:rgba(191,165,141,.4);color:#8E2433}
+  body[data-lt="classic"]:not(.opened) .cbar{display:none}
   body[data-lt="classic"] .cbar{background:rgba(251,246,238,.95);border-color:rgba(191,165,141,.35);color:#33241D}
   body[data-lt="classic"] .cb-pill{color:#33241D!important}
   body[data-lt="classic"] .cb-pill .cnt{color:#7a6a52}
