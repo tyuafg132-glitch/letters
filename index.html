@@ -204,14 +204,14 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!im
 .cover.open .door-l{transform:rotateY(-75deg);filter:brightness(.5)}
 .cover.open .door-r{transform:rotateY(75deg);filter:brightness(.5)}
 .cover.gone{opacity:0;transition:opacity .6s ease}
-.cover .note{position:absolute;left:54%;top:54.2%;width:10%;height:6.6%;margin:-3.3% 0 0 -5%;background:#f4ead6;border-radius:2px;box-shadow:0 2px 7px rgba(0,0,0,.45);display:grid;place-items:center;font-family:var(--display);font-size:9.5px;font-weight:700;color:#3a2a1c;animation:sway 4s ease-in-out infinite;line-height:1;white-space:nowrap;letter-spacing:-.2px}
+.cover .note{position:absolute;left:54.5%;top:54.6%;width:14%;height:8.4%;margin:-4.2% 0 0 -7%;background:#f4ead6;border-radius:2px;box-shadow:0 2px 7px rgba(0,0,0,.45);display:grid;place-items:center;font-family:var(--display);font-size:10px;font-weight:700;color:#3a2a1c;animation:sway 4s ease-in-out infinite;line-height:1;white-space:nowrap;letter-spacing:-.2px}
 @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .cover .blade{position:absolute;left:50%;top:26%;height:40%;width:7px;margin-left:-3.5px;background:linear-gradient(to bottom,rgba(255,220,150,0),rgba(255,230,175,.9),rgba(255,220,150,0));filter:blur(1.6px);animation:blade 2.6s ease-in-out infinite}
 @keyframes blade{0%,100%{opacity:.7;box-shadow:0 0 18px 6px rgba(255,200,120,.32)}50%{opacity:1;box-shadow:0 0 34px 14px rgba(255,205,130,.5)}}
 .cover .fog{position:absolute;left:-25%;right:-25%;bottom:24%;height:13%;background:radial-gradient(58% 100% at 50% 62%,rgba(235,226,215,.26),transparent 72%);filter:blur(7px);animation:fog 12s linear infinite}
 @keyframes fog{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
-.flame.fire{width:34px;height:56px;background:radial-gradient(circle at 50% 74%,#fff8d8,#ffd166 34%,#ff8a2b 62%,rgba(255,90,20,.12) 82%)}
-.flameglow.fire{width:300px;height:300px;margin:-150px 0 0 -150px;background:radial-gradient(circle,rgba(255,150,50,.3),rgba(255,110,30,.06) 55%,transparent 74%)}
+.flame.fire{width:24px;height:40px;background:radial-gradient(circle at 50% 74%,#fff8d8,#ffd166 34%,#ff8a2b 62%,rgba(255,90,20,.12) 82%)}
+.flameglow.fire{width:190px;height:190px;margin:-95px 0 0 -95px;background:radial-gradient(circle,rgba(255,150,50,.3),rgba(255,110,30,.06) 55%,transparent 74%)}
 .entry{z-index:7}
 
 body[data-theme="warm"] .cine-veil,body[data-theme="birthday"] .cine-veil{background:
@@ -723,7 +723,7 @@ function initReader(id){
       sl:'صوت خفيف: نار ورياح برّه.', flames:[[52,60],[30,44],[70,50]],
       spots:{msg:[27,31],love:[65,34],story:[46,49],dreams:[78,57],photos:[25,61],places:[56,66],time:[70,27],music:[38,72]}},
     birthday:{n:'أوضة الكريسماس', img:'m/scene-xmas.jpg', h:'ليلتك<br>مولّعة نور', s:'شجرة منوّرة، ومدفأة بتدفّي، وبرّه تلج بيهدى.\nاتفضل ادخل، الهدوم كلها ليك.',
-      sl:'صوت خفيف: نار ودفا.', flames:[[55,50,1],[55,32],[80,44]],
+      sl:'صوت خفيف: نار ودفا.', flames:[[52,46,1],[43,36],[61,36]],
       spots:{story:[50,63],msg:[55,80],music:[88,73],love:[55,47],dreams:[85,40],places:[8,40],time:[18,75],photos:[22,52]}}
   };
   var ORDER = ['msg','love','story','photos','time','places','dreams','music'];
