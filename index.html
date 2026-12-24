@@ -452,6 +452,39 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .mapbox .pin::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#3a2a1c}
 @keyframes pinPulse{0%,100%{box-shadow:0 0 0 6px rgba(217,180,124,.22),0 0 0 14px rgba(217,180,124,.1),0 4px 10px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 9px rgba(217,180,124,.16),0 0 0 20px rgba(217,180,124,.06),0 4px 10px rgba(0,0,0,.6)}}
 .mapbox .maplbl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(12,10,8,.72);color:#f0d9b0;font-size:11.5px;padding:4px 11px;border-radius:999px;backdrop-filter:blur(6px);white-space:nowrap;border:1px solid rgba(217,180,124,.25)}
+
+/* ===== CLAW MACHINE ===== */
+.claw{background:linear-gradient(180deg,#fffdf7,#f8efdf);border:1px solid #e8d9bf;border-radius:20px;padding:12px;margin-bottom:14px;box-shadow:0 18px 34px -24px rgba(43,29,22,.55)}
+.clawbox{position:relative;height:196px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fdf7ea,#efe0c8 70%,#e7d5b8);border:1px solid #e6d3b4}
+.clawbox .rail{position:absolute;left:14px;right:14px;top:16px;height:2px;border-radius:2px;background:rgba(184,137,47,.35)}
+.clawbox .arm{position:absolute;top:16px;left:50%;width:2px;height:58px;margin-left:-1px;background:linear-gradient(180deg,#b8892f,#e3c184);transition:left .14s linear,height .4s cubic-bezier(.4,0,.2,1)}
+.clawbox .arm::after{content:"";position:absolute;left:50%;bottom:-13px;width:22px;height:15px;margin-left:-11px;border:2px solid #b8892f;border-top:0;border-radius:0 0 12px 12px;background:rgba(217,180,124,.25)}
+.clawbox .prize{position:absolute;left:50%;bottom:16px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fbeecd,#d9b47c 65%,#b8892f);opacity:0;transition:opacity .25s ease,bottom .45s cubic-bezier(.4,0,.2,1),left .14s linear;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.clawbox .prize.on{opacity:1}
+.clawbtns{display:grid;grid-template-columns:54px 1fr 54px;gap:8px;margin-top:10px}
+.clawbtns button{border-radius:14px;border:1px solid #e0cbaa;background:#fffdf7;color:#8a6a2f;font:inherit;font-size:18px;font-weight:700;padding:12px 0;touch-action:none;-webkit-user-select:none;user-select:none}
+.clawbtns .grab{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#3a2a1c;border:0;letter-spacing:1.4px;font-size:13.5px}
+.clawcap{min-height:46px;margin-top:10px;font-family:var(--display);font-size:16.5px;line-height:1.7;color:#3a2a21;text-align:center;opacity:.4;transition:opacity .3s}
+.clawcap.on{opacity:1}
+.clawcount{text-align:center;font-size:12px;color:#7d685d;margin-top:2px;letter-spacing:1px}
+/* ===== VINYL ===== */
+.vinyl.paused{animation:none}
+.musicbtn{width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-size:15px;font-weight:700;color:#3a2a1c;background:linear-gradient(135deg,#f2d79f,#d9b47c)}
+/* ===== CANDLES + CONFETTI ===== */
+.candles{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(120% 80% at 50% 40%,#1b1108,#080605 78%);text-align:center;padding:0 24px}
+.candles.on{display:flex}
+.candles .ct{font-family:var(--display);font-size:25px;color:#f4e6cd}
+.cset{display:flex;align-items:flex-end;gap:14px;height:172px}
+.cnd{position:relative;width:26px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#f7ecd8,#e3cfae);box-shadow:inset -4px 0 8px rgba(0,0,0,.08)}
+.cnd:nth-child(1){height:96px}.cnd:nth-child(2){height:122px}.cnd:nth-child(3){height:144px}.cnd:nth-child(4){height:118px}.cnd:nth-child(5){height:90px}
+.cnd i{position:absolute;left:50%;top:-26px;width:14px;height:26px;margin-left:-7px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ffbe5c 55%,rgba(255,150,50,.2) 80%);box-shadow:0 0 18px 6px rgba(255,180,90,.45);transition:transform .35s ease,opacity .35s ease}
+.cnd.out i{transform:scale(.2) translateY(-14px);opacity:0}
+.cnd.out::after{content:"";position:absolute;left:50%;top:-36px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(210,210,210,.4);animation:smoke 1.7s ease-out forwards}
+@keyframes smoke{to{transform:translateY(-44px) scale(2.4);opacity:0}}
+.candles .gold-btn{max-width:300px;width:100%}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:7px;height:12px;border-radius:2px;opacity:.92;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(106vh) rotate(560deg);opacity:.1}}
 </style>
 <body data-theme="night">
 <div class="glow"></div><div class="stars" id="stars"></div>
@@ -1093,6 +1126,21 @@ function initReader(id){
       var y = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * n;
       return [x, y];
     }
+    function confettiBurst(){
+      var box = document.createElement('div'); box.className = 'confetti';
+      var cols = ['#f2d79f', '#d9b47c', '#b8892f', '#fff3d6', '#e8c07a'];
+      for (var i = 0; i < 54; i++){
+        var s = document.createElement('i');
+        s.style.left = (Math.random() * 100).toFixed(2) + '%';
+        s.style.background = cols[i % cols.length];
+        s.style.animationDuration = (2.2 + Math.random() * 1.9).toFixed(2) + 's';
+        s.style.animationDelay = (Math.random() * 0.8).toFixed(2) + 's';
+        s.style.transform = 'rotate(' + Math.round(Math.random() * 180) + 'deg)';
+        box.appendChild(s);
+      }
+      document.body.appendChild(box);
+      setTimeout(function(){ if (box.parentNode) box.remove(); }, 5200);
+    }
     function paras(body){
       return body.split(/\n+/).filter(function(x){ return x.trim(); })
         .map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('');
@@ -1110,10 +1158,21 @@ function initReader(id){
         var dd = daysSince(d.start, body);
         if (dd) html += '<div class="counter"><b id="dayNum">0</b><span>يوم بينا</span></div>';
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
+      } else if (k === 'love'){
+        var reasons = body.split(/\n+/).filter(function(x){ return x.trim(); }).slice(0,5);
+        if (!reasons.length) reasons = [body || ''];
+        html += '<div class="claw"><div class="clawbox"><div class="rail"></div>' +
+          '<div class="arm" id="clawArm"></div><div class="prize" id="clawPrize"></div></div>' +
+          '<div class="clawbtns"><button type="button" id="clawL" aria-label="شمال">‹</button>' +
+          '<button type="button" class="grab" id="clawGrab">GRAB</button>' +
+          '<button type="button" id="clawR" aria-label="يمين">›</button></div>' +
+          '<div class="clawcap" id="clawCap">حرّك الذراع وامسك سبب</div>' +
+          '<div class="clawcount" id="clawCount">1 من ' + reasons.length + '</div></div>';
       } else if (k === 'music'){
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
-        html += '<div class="onecard"><div class="art"><div class="vinyl"></div></div>' +
-          (d.audio ? '<div class="txt" style="padding:0 14px 14px"><audio controls style="width:100%" src="' + esc(d.audio) + '"></audio></div>' : '') + '</div>';
+        html += '<div class="onecard"><div class="art"><div class="vinyl paused" id="vinyl"></div></div>' +
+          '<div class="txt" style="padding:14px 14px 16px"><button class="musicbtn" id="playBtn" type="button">شغّل الموسيقى</button>' +
+          (d.audio ? '<audio id="trk" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '') + '</div></div>';
       } else if (k === 'places'){
         var plat = parseFloat(d.lat), plng = parseFloat(d.lng), pname = String(d.place || '').trim();
         if (isFinite(plat) && isFinite(plng)){
@@ -1145,12 +1204,43 @@ function initReader(id){
       }
       if (!body && !(k === 'photos' && photos.length)) html += '<div class="paper"><p>لسه فاضي.</p></div>';
       var idx = avail.indexOf(k), nxt = avail[(idx + 1) % avail.length];
+      if (idx + 1 >= avail.length){
+        html += '<button class="gold-solid" id="blowOpen" type="button" style="margin-top:6px">اطفي الشمع 🎂</button>';
+      }
       html += '<div class="sheet-foot"><button class="next" id="nextBtn" type="button" data-k="' + nxt + '">' +
         (idx + 1 < avail.length ? 'التالي: ' + META[nxt].t : 'ارجع للترابيزة') + '</button>' +
         '<button class="back" data-close="1" type="button">ارجع للترابيزة</button></div>';
       var cineEl = $('cine'); if (cineEl) cineEl.classList.add('opening');
       $('secPanel').innerHTML = html;
       $('secSheet').classList.add('on');
+      if (!document.getElementById('candles')){
+        var cvEl = document.createElement('div');
+        cvEl.className = 'candles'; cvEl.id = 'candles';
+        var cdH = ''; for (var ci = 0; ci < 5; ci++) cdH += '<div class="cnd"><i></i></div>';
+        cvEl.innerHTML = '<div class="ct">اطفي الشمع</div><div class="cset">' + cdH + '</div>' +
+          '<button class="gold-solid" id="blowBtn" type="button" style="max-width:280px">اطفي</button>' +
+          '<button id="candleClose" type="button" style="max-width:280px;background:transparent;border:1px solid rgba(244,230,205,.35);color:#f4e6cd;border-radius:999px;padding:13px;font:inherit;font-size:14.5px">ارجع للرسالة</button>';
+        document.body.appendChild(cvEl);
+        cvEl.addEventListener('click', function(e){
+          if (e.target === cvEl || e.target.id === 'candleClose'){
+            cvEl.classList.remove('on');
+            var cf = document.querySelector('.confetti'); if (cf) cf.remove();
+          }
+        });
+        document.getElementById('blowBtn').addEventListener('click', function(){
+          var cnds = cvEl.querySelectorAll('.cnd'), j = 0;
+          (function nextC(){
+            if (j >= cnds.length) return;
+            cnds[j].classList.add('out'); j++;
+            if (j < cnds.length) setTimeout(nextC, 620);
+            else setTimeout(function(){
+              confettiBurst();
+              cvEl.querySelector('.ct').textContent = 'كل سنة وانتي طيبة';
+              document.getElementById('blowBtn').textContent = 'تاني 🎉';
+            }, 520);
+          })();
+        });
+      }
       var dn = $('dayNum');
       if (dn){
         var target = daysSince(d.start, body), curN = 0;
@@ -1199,6 +1289,48 @@ function initReader(id){
           $('pages').innerHTML = '<div class="page">' + esc(pages[pi]) + '</div>';
         });
       }
+      var armEl = $('clawArm'), pzEl = $('clawPrize'), capEl = $('clawCap'), cntEl = $('clawCount');
+      if (armEl && pzEl && capEl){
+        var clReasons = body.split(/\n+/).filter(function(x){ return x.trim(); }).slice(0,5);
+        if (!clReasons.length) clReasons = [body || ''];
+        var clPos = 50, clIdx = 0, clBusy = false, clHold = null;
+        function clSet(p){ clPos = Math.max(10, Math.min(90, p)); armEl.style.left = clPos + '%'; if (!clBusy) pzEl.style.left = clPos + '%'; }
+        function clHoldStart(dir){ if (clHold) return; clSet(clPos + dir * 3); clHold = setInterval(function(){ clSet(clPos + dir * 3); }, 45); }
+        function clHoldEnd(){ if (clHold){ clearInterval(clHold); clHold = null; } }
+        var clL = $('clawL'), clR = $('clawR'), clG = $('clawGrab');
+        if (clL){
+          clL.addEventListener('pointerdown', function(e){ e.preventDefault(); clHoldStart(-1); });
+          clL.addEventListener('pointerup', clHoldEnd); clL.addEventListener('pointerleave', clHoldEnd); clL.addEventListener('pointercancel', clHoldEnd);
+          clR.addEventListener('pointerdown', function(e){ e.preventDefault(); clHoldStart(1); });
+          clR.addEventListener('pointerup', clHoldEnd); clR.addEventListener('pointerleave', clHoldEnd); clR.addEventListener('pointercancel', clHoldEnd);
+        }
+        if (clG) clG.addEventListener('click', function(){
+          if (clBusy || clIdx >= clReasons.length) return;
+          clBusy = true;
+          armEl.style.height = '130px';
+          setTimeout(function(){ pzEl.style.left = clPos + '%'; pzEl.classList.add('on'); }, 380);
+          setTimeout(function(){ armEl.style.height = '58px'; pzEl.style.bottom = '142px'; }, 740);
+          setTimeout(function(){
+            capEl.textContent = clReasons[clIdx]; capEl.classList.add('on');
+            clIdx++;
+            cntEl.textContent = Math.min(clIdx + (clIdx < clReasons.length ? 1 : 0), clReasons.length) + ' من ' + clReasons.length;
+            pzEl.classList.remove('on'); pzEl.style.bottom = '16px';
+            if (clIdx >= clReasons.length){ capEl.textContent = clReasons[clReasons.length - 1] + ' — ودي كل الأسباب.'; clG.textContent = 'خلصنا'; }
+            clBusy = false;
+          }, 1180);
+        });
+      }
+      var pbEl = $('playBtn'), vnEl = $('vinyl'), trkEl = $('trk');
+      if (pbEl && vnEl) pbEl.addEventListener('click', function(){
+        var nowPaused = vnEl.classList.toggle('paused');
+        if (trkEl){ if (nowPaused){ trkEl.pause(); } else { trkEl.volume = 0.42; var pr = trkEl.play(); if (pr && pr.catch) pr.catch(function(){}); } }
+        pbEl.textContent = nowPaused ? 'شغّل الموسيقى' : 'وقّف الموسيقى';
+      });
+      var boEl = $('blowOpen');
+      if (boEl) boEl.addEventListener('click', function(){
+        var cE = document.getElementById('candles');
+        if (cE){ cE.classList.add('on'); }
+      });
       var nb = $('nextBtn');
       if (nb) nb.addEventListener('click', function(){
         var nk = nb.getAttribute('data-k');
