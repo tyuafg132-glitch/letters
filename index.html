@@ -461,6 +461,7 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .clawbox .arm::after{content:"";position:absolute;left:50%;bottom:-13px;width:22px;height:15px;margin-left:-11px;border:2px solid #b8892f;border-top:0;border-radius:0 0 12px 12px;background:rgba(217,180,124,.25)}
 .clawbox .prize{position:absolute;left:50%;bottom:16px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fbeecd,#d9b47c 65%,#b8892f);opacity:0;transition:opacity .25s ease,bottom .45s cubic-bezier(.4,0,.2,1),left .14s linear;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
 .clawbox .prize.on{opacity:1}
+.clawbox .pile{position:absolute;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fdf4e0,#e8d3ab 70%,#d9c095);opacity:.7}
 .clawbtns{display:grid;grid-template-columns:54px 1fr 54px;gap:8px;margin-top:10px}
 .clawbtns button{border-radius:14px;border:1px solid #e0cbaa;background:#fffdf7;color:#8a6a2f;font:inherit;font-size:18px;font-weight:700;padding:12px 0;touch-action:none;-webkit-user-select:none;user-select:none}
 .clawbtns .grab{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#3a2a1c;border:0;letter-spacing:1.4px;font-size:13.5px}
@@ -1162,7 +1163,9 @@ function initReader(id){
         var reasons = body.split(/\n+/).filter(function(x){ return x.trim(); }).slice(0,5);
         if (!reasons.length) reasons = [body || ''];
         html += '<div class="claw"><div class="clawbox"><div class="rail"></div>' +
-          '<div class="arm" id="clawArm"></div><div class="prize" id="clawPrize"></div></div>' +
+          '<div class="arm" id="clawArm"></div><div class="prize" id="clawPrize"></div>' +
+          '<span class="pile" style="left:32%;bottom:14px"></span><span class="pile" style="left:50%;bottom:11px"></span>' +
+          '<span class="pile" style="left:68%;bottom:15px"></span></div>' +
           '<div class="clawbtns"><button type="button" id="clawL" aria-label="شمال">‹</button>' +
           '<button type="button" class="grab" id="clawGrab">GRAB</button>' +
           '<button type="button" id="clawR" aria-label="يمين">›</button></div>' +
@@ -1313,7 +1316,7 @@ function initReader(id){
           setTimeout(function(){
             capEl.textContent = clReasons[clIdx]; capEl.classList.add('on');
             clIdx++;
-            cntEl.textContent = Math.min(clIdx + (clIdx < clReasons.length ? 1 : 0), clReasons.length) + ' من ' + clReasons.length;
+            cntEl.textContent = Math.min(clIdx, clReasons.length) + ' من ' + clReasons.length;
             pzEl.classList.remove('on'); pzEl.style.bottom = '16px';
             if (clIdx >= clReasons.length){ capEl.textContent = clReasons[clReasons.length - 1] + ' — ودي كل الأسباب.'; clG.textContent = 'خلصنا'; }
             clBusy = false;
