@@ -425,6 +425,23 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 .again{display:block;width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:12px;font-family:inherit;cursor:pointer}
 
 /* ===== GIFT SCREEN ===== */
+.envwrap{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 80% at 50% 34%,#22150a,#080605 76%);transition:opacity .7s ease;padding:0 24px}
+.envwrap.gone{opacity:0;pointer-events:none}
+.envfor{font-family:var(--display);font-size:21px;color:#f3e0bd;text-align:center}
+.envfor b{color:#f2d79f}
+.env{position:relative;width:272px;height:182px;perspective:900px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.8))}
+.env .back{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#f6e7c8,#e8d3a9 60%,#d8bf8e)}
+.env .paper{position:absolute;left:14px;right:14px;top:18px;height:150px;border-radius:6px;background:linear-gradient(180deg,#fffdf7,#f7eeda);box-shadow:0 -10px 24px -14px rgba(0,0,0,.6);transform:translateY(22px);transition:transform 1.15s cubic-bezier(.2,.8,.2,1);z-index:2}
+.env.open .paper{transform:translateY(-104px)}
+.env .front{position:absolute;inset:0;border-radius:12px;background:linear-gradient(200deg,#f1dfbd,#e2caa0);clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{position:absolute;left:0;right:0;top:0;height:98px;background:linear-gradient(180deg,#e9d4ac,#d9bd8c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .95s cubic-bezier(.3,.7,.2,1);border-radius:12px 12px 0 0;z-index:4}
+.env.open .flap{transform:rotateX(180deg)}
+.env .seal{position:absolute;left:50%;top:62px;width:54px;height:54px;margin-left:-27px;border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#c73c4d,#8e2433 58%,#5c141e);box-shadow:0 12px 22px -8px rgba(0,0,0,.85),inset 0 -3px 9px rgba(0,0,0,.4);display:grid;place-items:center;color:#f6d9a6;font-size:20px;z-index:5;cursor:pointer;animation:sealPulse 2.4s ease-in-out infinite}
+.env.open .seal{opacity:0;transform:scale(.55);transition:.45s}
+.envhint{font-size:12.5px;color:#b3a189;letter-spacing:.4px}
+@keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.ytbox{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin-bottom:10px}
+.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gift{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 26px;background:radial-gradient(120% 80% at 50% 32%,#1d1207,#0a0705 72%);transition:opacity .7s ease,transform .7s ease}
 .gift.gone{opacity:0;transform:scale(1.06);pointer-events:none}
 .gift .gbox{position:relative;width:132px;height:120px;animation:gfloat 3.8s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.75))}
@@ -953,6 +970,10 @@ function initReader(id){
 
     reader.innerHTML =
       '<div class="cine" id="cine">' +
+        '<div class="envwrap" id="envwrap"><div class="envfor">For <b>' + esc(d.to || '') + '</b></div>' +
+          '<div class="env" id="env"><div class="back"></div><div class="paper"></div><div class="front"></div>' +
+            '<div class="flap"></div><button class="seal" id="sealBtn" type="button" aria-label="افتح الظرف">♥</button></div>' +
+          '<div class="envhint">دوس على الخاتم عشان تفتح</div></div>' +
         '<div class="gift" id="gift"><div class="gbox"><div class="gbody"><div class="grib"></div></div><div class="glid"></div></div>' +
           '<div class="gfor">For <b>' + esc(d.to || '') + '</b></div>' +
           '<button class="gold-btn" id="giftOpen" type="button">افتح هديتي</button>' +
@@ -1116,6 +1137,13 @@ function initReader(id){
       setTimeout(function(){ giftEl.classList.add('gone'); }, 620);
       setTimeout(function(){ giftEl.style.display = 'none'; }, 1500);
     });
+    var sealBtn = $('sealBtn'), envEl = $('env'), envWrap = $('envwrap');
+    if (sealBtn) sealBtn.addEventListener('click', function(){
+      sfxDoor();
+      envEl.classList.add('open');
+      setTimeout(function(){ if (envWrap) envWrap.classList.add('gone'); }, 1500);
+      setTimeout(function(){ if (envWrap) envWrap.style.display = 'none'; }, 2300);
+    });
     var giftSkipBtn = $('giftSkip');
     if (giftSkipBtn) giftSkipBtn.addEventListener('click', function(){ hideGift(true); openScene(); });
     if (!d.audio) sndBtn.style.display = 'none';
@@ -1198,6 +1226,10 @@ function initReader(id){
       document.body.appendChild(box);
       setTimeout(function(){ if (box.parentNode) box.remove(); }, 5200);
     }
+    function ytId(u){
+      var m = String(u || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
     function paras(body){
       return body.split(/\n+/).filter(function(x){ return x.trim(); })
         .map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('');
@@ -1229,9 +1261,13 @@ function initReader(id){
           '<div class="clawcount" id="clawCount">1 من ' + reasons.length + '</div></div>';
       } else if (k === 'music'){
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
+        var songUrl = String(d.song || d.audio || '').trim(), ytCode = ytId(songUrl);
         html += '<div class="onecard"><div class="art" style="height:210px"><div class="vinyl paused" id="vinyl"></div></div>' +
-          '<div class="txt" style="padding:14px 14px 16px"><button class="musicbtn" id="playBtn" type="button">شغّل الموسيقى</button>' +
-          (d.audio ? '<audio id="trk" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '') + '</div></div>';
+          '<div class="txt" style="padding:14px 14px 16px">' +
+          (ytCode
+            ? '<div class="ytbox"><iframe id="ytf" src="https://www.youtube.com/embed/' + ytCode + '?enablejsapi=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" title="أغنيتنا"></iframe></div>'
+            : (songUrl ? '<audio id="trk" preload="auto" controls style="width:100%;margin-bottom:10px" src="' + esc(songUrl) + '"></audio>' : '')) +
+          '<button class="musicbtn" id="playBtn" type="button">' + ((ytCode || songUrl) ? 'شغّل الموسيقى' : 'لسه مفيش أغنية') + '</button></div></div>';
       } else if (k === 'places'){
         var plat = parseFloat(d.lat), plng = parseFloat(d.lng), pname = String(d.place || '').trim();
         if (isFinite(plat) && isFinite(plng)){
@@ -1391,13 +1427,33 @@ function initReader(id){
           }, 1180);
         });
       }
-      var pbEl = $('playBtn'), vnEl = $('vinyl'), trkEl = $('trk');
-      if (pbEl && vnEl) pbEl.addEventListener('click', function(){
-        sfxTap();
-        var nowPaused = vnEl.classList.toggle('paused');
-        if (trkEl){ if (nowPaused){ trkEl.pause(); } else { trkEl.volume = 0.42; var pr = trkEl.play(); if (pr && pr.catch) pr.catch(function(){}); } }
-        pbEl.textContent = nowPaused ? 'شغّل الموسيقى' : 'وقّف الموسيقى';
-      });
+      var pbEl = $('playBtn'), vnEl = $('vinyl'), trkEl = $('trk'), ytEl = $('ytf');
+      if (vnEl && trkEl && pbEl){
+        trkEl.addEventListener('play', function(){ vnEl.classList.remove('paused'); pbEl.textContent = 'وقّف الموسيقى'; });
+        trkEl.addEventListener('pause', function(){ vnEl.classList.add('paused'); pbEl.textContent = 'شغّل الموسيقى'; });
+        trkEl.addEventListener('ended', function(){ vnEl.classList.add('paused'); pbEl.textContent = 'شغّل الموسيقى'; });
+        pbEl.addEventListener('click', function(){
+          sfxTap();
+          if (trkEl.paused){ var pr = trkEl.play(); if (pr && pr.catch) pr.catch(function(){}); }
+          else trkEl.pause();
+        });
+      } else if (vnEl && ytEl && pbEl){
+        var ytOn = false;
+        function ytCmd(fn){ try { ytEl.contentWindow.postMessage(JSON.stringify({event: 'command', func: fn, args: []}), '*'); } catch(e){} }
+        window.addEventListener('message', function(e){
+          if (!e.origin || e.origin.indexOf('youtube') < 0) return;
+          try {
+            var m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+            if (m && m.info && typeof m.info.playerState === 'number'){
+              ytOn = m.info.playerState === 1;
+              vnEl.classList.toggle('paused', !ytOn);
+              pbEl.textContent = ytOn ? 'وقّف الموسيقى' : 'شغّل الموسيقى';
+            }
+          } catch(err){}
+        });
+        try { ytEl.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 1}), '*'); } catch(e){}
+        pbEl.addEventListener('click', function(){ sfxTap(); ytCmd(ytOn ? 'pauseVideo' : 'playVideo'); });
+      }
       var boEl = $('blowOpen');
       if (boEl) boEl.addEventListener('click', function(){
         var cE = document.getElementById('candles');
