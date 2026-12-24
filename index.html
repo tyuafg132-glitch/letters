@@ -1029,7 +1029,7 @@ function initReader(id){
           '<div class="gfor">For <b>' + esc(d.to || '') + '</b></div>' +
           '<button class="gold-btn" id="giftOpen" type="button">افتح هديتي</button>' +
           '<button class="ghost-btn" id="giftSkip" type="button">ادخل على الأوضة على طول</button></div>' +
-        '<div class="bgwrap" id="bgwrap"><img class="cine-bg" id="cineBg" src="' + sc.img + '" alt=""></div>' +
+        '<div class="bgwrap" id="bgwrap">' + (sc.img ? '<img class="cine-bg" id="cineBg" src="' + sc.img + '" alt="">' : '<div class="cine-bg" id="cineBg" style="' + (sc.bgCss || 'background:#efe4d2') + '"></div>') + '</div>' +
         '<div id="fx"></div>' +
         '<div id="dust"></div>' +
         '<canvas id="pcanvas"></canvas>' +
