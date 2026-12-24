@@ -14,6 +14,8 @@ window.LT_THEMES.modern = {
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
   entry: 'modern',
+  /* Modern has no room scene: a long scrolling document plus a 9-dot rail. */
+  docOnly: true,
   css: `
   /* ---- Modern entry: white envelope, pink heart, vertical 9-dot rail ---- */
   body[data-lt="modern"] .clwrap{background:linear-gradient(180deg,#FFFDFB,#FCEFF1 60%,#F7E3E7)}
@@ -30,6 +32,15 @@ window.LT_THEMES.modern = {
   .md-rail{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:3}
   .md-rail i{width:6px;height:6px;border-radius:50%;background:rgba(201,59,88,.28)}
   .md-rail i:first-child{height:14px;border-radius:99px;background:#E8536F}
+  body[data-lt="modern"] .bgwrap,body[data-lt="modern"] .hots,body[data-lt="modern"] .cine-veil{display:none!important}
+  body[data-lt="modern"] .md-doc{display:block!important;position:absolute;inset:0;z-index:4;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:78px 34px 60px 52px;scroll-behavior:smooth}
+  .md-sec{margin:0 0 42px}
+  .md-sec h2{font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4617A;margin:0 0 10px}
+  .md-sec p{margin:0;font:400 16px/1.75 Inter,system-ui,sans-serif;color:#2B2230;white-space:pre-wrap}
+  .md-foot{font-family:"Great Vibes",cursive;font-size:22px;color:#C4617A;text-align:center;margin:12px 0 40px;direction:ltr;unicode-bidi:isolate}
+  body[data-lt="modern"] .md-rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:6}
+  body[data-lt="modern"] .md-rail i{width:6px;height:6px;border-radius:50%;background:rgba(196,97,122,.3)}
+  body[data-lt="modern"] .md-rail i:first-child{height:16px;border-radius:99px;background:#E8536F}
   body[data-lt="modern"] .cine-top .scene-pill,body[data-lt="modern"] .scene-pill{background:rgba(255,255,255,.92);color:#2B2230;border-color:#F0DDE2}
   body[data-lt="modern"] .rbtn{background:rgba(255,255,255,.92);border-color:#F0DDE2;color:#C4617A}
 
