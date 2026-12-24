@@ -1172,6 +1172,7 @@ function initReader(id){
     var qp = new URLSearchParams(location.search), autoK = qp.get('auto');
     if (autoK){
       var gA = $('gift'); if (gA){ gA.classList.add('gone'); gA.style.display = 'none'; }
+      var eA = $('envwrap'); if (eA){ eA.classList.add('gone'); eA.style.display = 'none'; }
       openScene();
       setTimeout(function(){
         openSec(autoK);
