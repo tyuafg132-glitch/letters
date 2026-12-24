@@ -125,7 +125,19 @@ body[data-theme="warm"],body[data-theme="winter"],body[data-theme="birthday"]{
 .hot.seen .dot{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#241708;border-color:#f7e3ba}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,215,159,.45)}70%{box-shadow:0 0 0 15px rgba(242,215,159,0)}100%{box-shadow:0 0 0 0 rgba(242,215,159,0)}}
 @keyframes hotIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.cbar{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(6,5,4,.94),rgba(6,5,4,0));transform:translateY(115%);transition:transform .65s cubic-bezier(.2,.85,.2,1)}
+.rbtn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(217,180,124,.34);background:rgba(18,14,10,.55);backdrop-filter:blur(10px);color:#f6d9a6;display:grid;place-items:center;flex:0 0 auto;font-size:17px;line-height:1}
+.rbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:6px;height:64px;padding:0 8px;border-radius:999px;background:rgba(15,22,18,.86);backdrop-filter:blur(14px);border:1px solid rgba(217,180,124,.18);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,220,.07);transform:translateY(140%);transition:transform .65s cubic-bezier(.2,.85,.2,1)}
+.cbar.on{transform:none}
+.cb-back,.cb-next{width:48px;height:48px;border-radius:999px;border:0;display:grid;place-items:center;flex:0 0 auto;background:transparent;color:#f2d79f;font-size:22px;line-height:1}
+.cb-next{background:linear-gradient(135deg,#f2d79f,#d9b47c);color:#22160a;box-shadow:0 6px 18px rgba(2,8,5,.38)}
+.cb-pill{flex:1 1 auto;min-width:0;height:48px;border:0;border-radius:999px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#f4e9d3;font:inherit}
+.cb-pill b{font-size:16px;font-weight:700;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-pill .dots{display:flex;align-items:center;gap:12px}
+.cb-pill .dots i{display:block;width:7px;height:7px;border-radius:999px;background:rgba(220,188,128,.55);transition:width .3s ease,background .3s ease,box-shadow .3s ease}
+.cb-pill .dots i.on{width:14px;background:#8e2433;box-shadow:0 0 8px rgba(245,227,184,.6)}
+.cb-pill .cnt{font-size:13px;color:#cbb99b;margin-left:2px}
+.cbar-legacy{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(6,5,4,.94),rgba(6,5,4,0));transform:translateY(115%);transition:transform .65s cubic-bezier(.2,.85,.2,1)}
 .cbar.on{transform:none}
 .cbar .count{font-size:13.5px;color:#ecdfc9;font-weight:600}
 .cbar .count i{font-style:normal;color:#9d8a70;font-weight:400}
@@ -981,7 +993,7 @@ function initReader(id){
       hots += '<button class="hot" type="button" data-k="' + kk + '" style="left:' + p[0] + '%;top:' + p[1] +
         '%;animation-delay:' + (1 + j*0.12).toFixed(2) + 's"><span class="dot">' + META[kk].ic +
         '</span><span class="lbl">' + META[kk].t + '</span></button>';
-      dashes += '<i data-d="' + kk + '"></i>';
+      dashes += '<i data-d="' + kk + '" data-k="' + kk + '"></i>';
     }
     var menu = '<div class="grab"></div><div class="kick">لحظات الرسالة</div><h3>' + sc.n + '</h3>' +
       '<p class="lead">' + (avail.length ? 'فيه ' + ar(avail.length) + ' لحظات مستنياك. دوس على أي واحدة تفتحها.' : 'الرسالة لسه فاضية.') + '</p>';
@@ -1018,10 +1030,11 @@ function initReader(id){
         '<div class="cine-top"><div class="scene-pill"><b id="sceneName">' + (opened ? sc.n : 'باب البيت') + '</b>' +
           '</div>' +
           '<div style="display:flex;align-items:center">' +
-          '<button class="pause-btn" id="pauseBtn" type="button" aria-label="وقف الحركة">⏸</button>' +
-          '<button class="snd-btn" id="sndBtn" type="button" aria-label="الصوت">♪</button>' +
-          '<button class="mute-btn" id="muteBtn" type="button" aria-label="كتم الصوت">' +
-          '<svg viewBox="0 0 24 24"><path d="M4 9.4v5.2h3.4l4.6 3.6V5.8L7.4 9.4z"/><path id="muteWave" d="M16.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path id="muteWave2" d="M18.9 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button></div></div>' +
+          '<button class="rbtn" id="muteBtn" type="button" aria-label="كتم الصوت">' +
+          '<svg viewBox="0 0 24 24"><path d="M4 9.4v5.2h3.4l4.6 3.6V5.8L7.4 9.4z" fill="currentColor" stroke="none"/><path id="muteWave" d="M16.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path id="muteWave2" d="M18.9 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button>' +
+          '<button class="rbtn" id="moreBtn" type="button" aria-label="المزيد">⋯</button>' +
+          '<button class="pause-btn" id="pauseBtn" type="button" aria-label="وقف الحركة" style="display:none">⏸</button>' +
+          '<button class="snd-btn" id="sndBtn" type="button" aria-label="الصوت" style="display:none">♪</button></div></div>' +
         '<div class="hots" id="hots">' + hots + '</div>' +
         '<div class="entry" id="entry">' +
           '<img class="brandlogo" src="logo/logo-transparent.png" alt="">' +
@@ -1033,8 +1046,11 @@ function initReader(id){
           '<div class="sndline"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>' +
             'صوت خفيف · بحب، ' + esc(d.from || '') + '</div>' +
         '</div>' +
-        '<div class="cbar" id="cbar"><span class="count" id="count">' + ar(0) + ' من ' + ar(avail.length) +
-          '</span><span class="dashes">' + dashes + '</span><button id="contBtn" type="button">كمّل</button></div>' +
+        '<div class="cbar" id="cbar">' +
+          '<button class="cb-back" id="backBtn" type="button" aria-label="رجوع">‹</button>' +
+          '<button class="cb-pill" id="contBtn" type="button"><b id="secName">' + META[avail[0] || 'msg'].t + '</b>' +
+            '<span class="dots">' + dashes + '<span class="cnt" id="count">' + ar(0) + ' of ' + ar(avail.length) + '</span></span></button>' +
+          '<button class="cb-next" id="nextSec" type="button" aria-label="التالي">›</button></div>' +
       '</div>' +
       '<div class="sheet" id="secSheet"><div class="scrim" data-close="1"></div><div class="panel" id="secPanel"></div></div>' +
       '<div class="sheet dark" id="menuSheet"><div class="scrim" data-close="1"></div><div class="panel">' + menu + '</div></div>' +
@@ -1391,7 +1407,8 @@ function initReader(id){
         boB.addEventListener('click', function(){ var cE = document.getElementById('candles'); if (cE) cE.classList.add('on'); });
         var cineBox = $('cine'); if (cineBox) cineBox.appendChild(boB);
       }
-      $('count').innerHTML = ar(count) + ' من ' + ar(avail.length);
+      $('count').textContent = ar(count) + ' of ' + ar(avail.length);
+      var snEl = $('secName'); if (snEl) snEl.textContent = META[k].t;
       var hot = reader.querySelector('.hot[data-k="' + k + '"]');
       if (hot) hot.classList.add('seen');
       var tick = reader.querySelector('[data-tick="' + k + '"]');
@@ -1489,6 +1506,28 @@ function initReader(id){
       setTimeout(function(){ b.classList.remove('showlbl','tapped'); openSec(kk); }, 380);
     });
     $('contBtn').addEventListener('click', function(){ $('menuSheet').classList.add('on'); });
+    var moreB = $('moreBtn');
+    if (moreB) moreB.addEventListener('click', function(){ $('menuSheet').classList.add('on'); });
+    var backB = $('backBtn');
+    if (backB) backB.addEventListener('click', function(){
+      var cur = $('secName') ? $('secName').textContent : '';
+      var iNow = 0;
+      for (var q2 = 0; q2 < avail.length; q2++) if (META[avail[q2]].t === cur) iNow = q2;
+      if (iNow > 0) openSec(avail[iNow - 1]);
+      else $('menuSheet').classList.add('on');
+    });
+    var nextB = $('nextSec');
+    if (nextB) nextB.addEventListener('click', function(){
+      var cur = $('secName') ? $('secName').textContent : '';
+      var iNow = -1;
+      for (var q3 = 0; q3 < avail.length; q3++) if (META[avail[q3]].t === cur) iNow = q3;
+      openSec(avail[(iNow + 1 + avail.length) % avail.length]);
+    });
+    var dotsBox = document.querySelector('.cb-pill .dots');
+    if (dotsBox) dotsBox.addEventListener('click', function(e){
+      var dEl = e.target.closest('i[data-k]'); if (!dEl) return;
+      openSec(dEl.getAttribute('data-k'));
+    });
     $('menuSheet').addEventListener('click', function(e){
       if (e.target.closest('[data-close]')){ $('menuSheet').classList.remove('on'); return; }
       var b = e.target.closest('.card'); if (b){ $('menuSheet').classList.remove('on'); openSec(b.getAttribute('data-k')); }
