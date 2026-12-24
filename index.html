@@ -120,6 +120,35 @@ body{
 .scroll-hint{position:fixed;right:50%;transform:translateX(50%);bottom:18px;z-index:30;color:var(--dim);font-size:12px;opacity:0;transition:opacity .6s}
 .scroll-hint.on{opacity:.8;animation:pulse 2.2s ease-in-out infinite}
 
+/* ===== cinematic scene + sections ===== */
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;animation:drift 16s ease-in-out infinite}
+.aura i:nth-child(1){width:62vw;height:62vw;left:-14vw;top:-8vh;background:radial-gradient(circle,var(--accent),transparent 68%)}
+.aura i:nth-child(2){width:70vw;height:70vw;right:-20vw;top:18vh;background:radial-gradient(circle,var(--accent2),transparent 70%);animation-delay:-6s}
+.aura i:nth-child(3){width:56vw;height:56vw;left:10vw;bottom:-12vh;background:radial-gradient(circle,var(--accent),transparent 72%);animation-delay:-11s;opacity:.35}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-3vh,0) scale(1.12)}}
+.hero{position:relative;z-index:5;min-height:64vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 26px}
+.hero .kicker{font-size:12px;letter-spacing:3px;color:var(--accent);font-weight:700;opacity:.9}
+.hero h2{font-family:var(--display,"Amiri",serif);font-size:40px;line-height:1.35;margin:12px 0 0;color:var(--ink)}
+.hero .sub{margin-top:14px;font-size:14px;color:var(--dim);line-height:2}
+.hero .scroll{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:12px;opacity:.75;animation:pulse 2.4s ease-in-out infinite}
+.sections{position:relative;z-index:5;max-width:620px;margin:0 auto;padding:0 18px 120px}
+.sec{margin:0 0 22px;padding:24px 20px;border-radius:var(--radius,22px);border:1px solid var(--line);
+  background:linear-gradient(170deg,var(--paper2),var(--paper));box-shadow:var(--shadow);
+  opacity:0;transform:translateY(38px) scale(.985);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+.sec.in{opacity:1;transform:none}
+.sec .num{font-size:11.5px;letter-spacing:2.4px;color:var(--accent);font-weight:700;opacity:.85}
+.sec h3{font-family:var(--display,"Amiri",serif);font-size:26px;line-height:1.4;margin:8px 0 4px;color:var(--ink)}
+.sec .rule{height:1px;width:56px;background:var(--line);margin:12px 0 16px}
+.sec p{font-family:var(--display,"Amiri",serif);font-size:20px;line-height:2.1;margin:0 0 12px;color:var(--ink);overflow-wrap:break-word}
+.sec p:last-child{margin-bottom:0}
+.sec .gallery{margin:18px 0 0}
+.finale{text-align:center;padding:26px 0 10px;opacity:0;transition:opacity 1s ease}
+.finale.in{opacity:1}
+.finale .orn{margin:0 0 10px}
+.finale .from{font-family:var(--display,"Amiri",serif);font-size:22px;color:var(--ink)}
+.finale .from b{color:var(--accent)}
+
 /* ===== builder ===== */
 .top{text-align:center;margin:6px 0 22px}
 .top h1{font-family:var(--display,"Amiri",serif);font-size:34px;line-height:1.4;margin:0 0 8px;color:var(--ink);font-weight:700}
@@ -145,6 +174,11 @@ body{
 .song{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--ink);background:rgba(0,0,0,.16);border-radius:12px;padding:10px 12px}
 .song span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .song button{border:0;background:transparent;color:var(--accent);font-size:16px;cursor:pointer}
+.secs{display:flex;flex-direction:column;gap:12px}
+.secf label{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.secf textarea{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.14);color:var(--ink);border-radius:12px;
+  padding:11px 13px;font-family:inherit;font-size:15px;line-height:1.85;outline:none;resize:vertical;transition:border-color .3s}
+.secf textarea:focus{border-color:var(--accent)}
 .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
 .sw button{height:58px;border-radius:14px;border:2px solid transparent;cursor:pointer;position:relative;transition:transform .18s,border-color .18s,box-shadow .18s;
   display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;overflow:hidden}
@@ -184,9 +218,18 @@ body{
   <div class="f"><label>اسم اللي هتبعتهوله</label><input id="fTo" type="text" placeholder="مثال: سارة" maxlength="40"></div>
 
   <div class="f">
-    <label>رسالتك</label>
-    <textarea id="fMsg" placeholder="اكتب اللي في قلبك…" maxlength="2000"></textarea>
-    <div class="count"><span id="cMsg">0</span> / 2000</div>
+    <label>أقسام الرسالة</label>
+    <div class="hint" style="margin:0 0 12px">املأ اللي تحبه وسيب الباقي فاضي — القسم الفاضي مش هيظهر في الرسالة.</div>
+    <div class="secs">
+      <div class="secf"><label>رسالتي</label><textarea data-k="msg" rows="3" maxlength="700" placeholder="اكتب اللي في قلبك…"></textarea></div>
+      <div class="secf"><label>اللي بحبه فيك</label><textarea data-k="love" rows="2" maxlength="500" placeholder="اختار كلمة أو اتنين…"></textarea></div>
+      <div class="secf"><label>حكايتنا</label><textarea data-k="story" rows="2" maxlength="500" placeholder="إزاي بدأت الحكاية…"></textarea></div>
+      <div class="secf"><label>أحلامنا</label><textarea data-k="dreams" rows="2" maxlength="500" placeholder="اللي نفسنا فيه…"></textarea></div>
+      <div class="secf"><label>صورنا</label><textarea data-k="photos" rows="2" maxlength="400" placeholder="سطر عن الصور اللي تحت…"></textarea></div>
+      <div class="secf"><label>أماكننا</label><textarea data-k="places" rows="2" maxlength="500" placeholder="مكان غالي عليكم…"></textarea></div>
+      <div class="secf"><label>وقتنا</label><textarea data-k="time" rows="2" maxlength="500" placeholder="لحظة مش بتتنسي…"></textarea></div>
+      <div class="secf"><label>موسيقانا</label><textarea data-k="music" rows="2" maxlength="400" placeholder="سطر عن الأغنية…"></textarea></div>
+    </div>
   </div>
 
   <div class="f">
@@ -221,7 +264,7 @@ body{
         <div class="pv-to">رسالة ليك يا</div>
         <div class="pv-name" id="pvName">سارة</div>
         <div class="pv-orn"></div>
-        <div class="pv-msg">كل سنة وانت طيب… وعقبال سنين كتير مع بعض.</div>
+        <div class="pv-msg" id="pvMsg">كل سنة وانت طيب… وعقبال سنين كتير مع بعض.</div>
         <div class="pv-sign">من <b id="pvFrom">أنطون</b></div>
       </div>
     </div>
@@ -391,17 +434,34 @@ function syncPreview(){
   var n = ($('fTo').value || '').trim(), f = ($('fFrom').value || '').trim();
   if ($('pvName')) $('pvName').textContent = n || 'سارة';
   if ($('pvFrom')) $('pvFrom').textContent = f || 'أنطون';
+  var first = document.querySelector('.secf textarea[data-k="msg"]');
+  var v = first && first.value.trim();
+  var pv = document.getElementById('pvMsg');
+  if (pv) pv.textContent = v ? v.split(/\n+/)[0].slice(0, 90) : 'كل سنة وانت طيب… وعقبال سنين كتير مع بعض.';
+}
+
+function readSections(){
+  var out = {};
+  var boxes = document.querySelectorAll('.secf textarea[data-k]');
+  for (var i=0;i<boxes.length;i++){
+    var k = boxes[i].getAttribute('data-k');
+    var v = (boxes[i].value || '').trim();
+    if (v) out[k] = v;
+  }
+  return out;
 }
 
 function submit(){
-  var from = $('fFrom').value.trim(), to = $('fTo').value.trim(), msg = $('fMsg').value.trim();
+  var from = $('fFrom').value.trim(), to = $('fTo').value.trim();
+  var sections = readSections();
+  var any = false; for (var k in sections) any = true;
   if (!from){ setStatus('اكتب اسمك الأول.'); $('fFrom').focus(); return; }
   if (!to){ setStatus('اكتب اسم اللي هتبعتهوله.'); $('fTo').focus(); return; }
-  if (!msg){ setStatus('اكتب رسالتك.'); $('fMsg').focus(); return; }
-  if (!state.photos.length){ setStatus('ضيف صورة واحدة على الأقل.'); return; }
+  if (!any && !state.photos.length){ setStatus('اكتب قسم واحد على الأقل أو ضيف صور.'); return; }
   var go = $('go'); go.disabled = true; go.textContent = 'بجهز الرسالة…';
   var id = newId();
-  var payload = { id: id, from: from, to: to, msg: msg, theme: state.theme, photos: state.photos, audio: state.audio };
+  var payload = { id: id, from: from, to: to, msg: sections.msg || '', sections: sections,
+                  theme: state.theme, photos: state.photos, audio: state.audio };
   if (window.google && google.script && google.script.run){
     setStatus('بنرفع الصور والأغنية…');
     google.script.run
@@ -471,7 +531,6 @@ function copyLink(){
 function initBuilder(){
   stars();
   window.addEventListener('message', onPosted);
-  $('fMsg').addEventListener('input', function(){ $('cMsg').textContent = this.value.length; });
   $('fPhotos').addEventListener('change', onPhotos);
   $('fAudio').addEventListener('change', onAudio);
   $('swatches').addEventListener('click', onTheme);
@@ -480,6 +539,8 @@ function initBuilder(){
   $('againBtn').addEventListener('click', function(){ location.href = (CFG.share || pageUrl); });
   $('songDel').addEventListener('click', clearAudio);
   $('fTo').addEventListener('input', syncPreview);
+  var sb = document.querySelectorAll('.secf textarea[data-k]');
+  for (var si=0; si<sb.length; si++) sb[si].addEventListener('input', syncPreview);
   $('fFrom').addEventListener('input', syncPreview);
   syncPreview();
 }
@@ -501,7 +562,7 @@ function fetchLetter(id, ok, err){
       return r.json();
     }).then(function(d){
       if (!d) throw new Error('empty');
-      ok({ ok: true, from: d.from, to: d.to, msg: d.msg, theme: d.theme,
+      ok({ ok: true, from: d.from, to: d.to, msg: d.msg, sections: d.sections || (d.msg ? { msg: d.msg } : {}), theme: d.theme,
            photos: (d.photos || []).map(function(x){ return { u: x, d: x }; }), audio: d.audio || '' });
     }).catch(next);
   }
@@ -534,25 +595,57 @@ function initReader(id){
     }).join('');
     var music = d.audio ? '<audio id="song" loop preload="auto" src="' + esc(d.audio) + '"></audio>' +
       '<button class="music" id="music" type="button"><span class="eq"><i></i><i></i><i></i><i></i></span><span>الأغنية</span></button>' : '';
+    var SECTIONS = [
+      {k:'msg', t:'رسالتي'},
+      {k:'love', t:'اللي بحبه فيك'},
+      {k:'story', t:'حكايتنا'},
+      {k:'dreams', t:'أحلامنا'},
+      {k:'photos', t:'صورنا'},
+      {k:'places', t:'أماكننا'},
+      {k:'time', t:'وقتنا'},
+      {k:'music', t:'موسيقانا'}
+    ];
+    var S = d.sections || {};
+    if (!d.sections && d.msg) S = { msg: d.msg };
+    var hasPhotos = photos.length > 0;
+    var secHtml = '', n = 0;
+    for (var si=0; si<SECTIONS.length; si++){
+      var sc = SECTIONS[si], body = String(S[sc.k] || '').trim();
+      var isPhotoSec = sc.k === 'photos';
+      if (!body && !(isPhotoSec && hasPhotos)) continue;
+      n++;
+      var paras = body ? body.split(/\n+/).filter(function(x){ return x.trim().length; })
+        .map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') : '';
+      secHtml += '<section class="sec" data-sec="' + sc.k + '">' +
+          '<div class="num">' + (n < 10 ? '0' + n : n) + '</div>' +
+          '<h3>' + sc.t + '</h3>' +
+          '<div class="rule"></div>' + paras +
+          (isPhotoSec && hasPhotos ? '<div class="gallery">' + photos + '</div>' : '') +
+        '</section>';
+    }
+    var finale = '<div class="finale" id="finale"><div class="orn">✦</div><div class="from">من <b>' +
+      esc(d.from || '') + '</b></div></div>';
+
     reader.innerHTML =
+      '<div class="aura"><i></i><i></i><i></i></div>' +
       '<div class="scene" id="scene">' +
         '<div class="env" id="env">' +
           '<div class="env-body"></div>' +
           '<div class="env-paper"></div>' +
           '<div class="env-front"></div>' +
           '<div class="env-flap"></div>' +
+          '<div class="env-shine"></div>' +
           '<div class="env-seal">لـ ' + esc(d.to || '') + '</div>' +
         '</div>' +
         '<p class="env-hint">دوس على الظرف تفتح الرسالة</p>' +
       '</div>' +
-      '<article class="card" style="margin-top:24px">' +
-        '<div class="to-line">رسالة ليك يا</div>' +
-        '<div class="to-name">' + esc(d.to || '') + '</div>' +
-        '<div class="orn">✦</div>' +
-        '<div class="msg" id="msg"></div>' +
-        '<div class="gallery" id="gallery">' + photos + '</div>' +
-        '<div class="sign" id="sign">من <b>' + esc(d.from || '') + '</b></div>' +
-      '</article>' + music;
+      '<header class="hero" id="hero">' +
+        '<div class="kicker">رسالة ليك يا</div>' +
+        '<h2>' + esc(d.to || '') + '</h2>' +
+        (d.from ? '<div class="sub">من ' + esc(d.from) + '</div>' : '') +
+        '<div class="scroll">انزل تحت ↓</div>' +
+      '</header>' +
+      '<main class="sections" id="sections">' + secHtml + finale + '</main>' + music;
 
     var imgs = reader.querySelectorAll('.shot img');
     for (var i=0;i<imgs.length;i++){
@@ -583,22 +676,25 @@ function initReader(id){
     scene.addEventListener('touchend', function(e){ e.preventDefault(); open(); });
 
     function reveal(){
-      var lines = String(d.msg || '').split(/\n+/).filter(function(s){ return s.trim().length; });
-      $('msg').innerHTML = lines.map(function(l, i){
-        return '<p class="in" style="animation-delay:' + (i * 0.22).toFixed(2) + 's">' + esc(l) + '</p>';
-      }).join('');
-      var shots = reader.querySelectorAll('.shot');
+      var secs = reader.querySelectorAll('.sec');
+      var fin = $('finale');
+      function show(el){ el.classList.add('in'); }
       if ('IntersectionObserver' in window){
         var io = new IntersectionObserver(function(entries){
           entries.forEach(function(en){
-            if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+            if (en.isIntersecting){ show(en.target); io.unobserve(en.target); }
           });
-        }, { threshold: 0.18 });
-        for (var i=0;i<shots.length;i++) io.observe(shots[i]);
+        }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+        for (var i=0;i<secs.length;i++) io.observe(secs[i]);
+        if (fin) io.observe(fin);
       } else {
-        for (var j=0;j<shots.length;j++) shots[j].classList.add('in');
+        for (var j=0;j<secs.length;j++) show(secs[j]);
+        if (fin) show(fin);
       }
-      setTimeout(function(){ $('sign').classList.add('in'); }, 500 + lines.length * 220);
+      setTimeout(function(){
+        var first = secs[0];
+        if (first) first.classList.add('in');
+      }, 260);
     }
 
     if (musicBtn){
