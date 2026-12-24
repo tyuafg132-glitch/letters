@@ -6,7 +6,7 @@ window.LT_THEMES.halloween = {
   palette: { gold: '#ffb347', ink: '#f0e6d2', paper: '#151016', wine: '#7a2d8a' },
   scene: {
     n: 'ليل الهالوين',
-    img: 'm/scene-reception.jpg',
+    img: 'm/room-door.jpg',
     h: 'الليل<br>حكايتنا',
     s: 'قمر، قرع، وظل طويل.\nدوس على أي علامة تفتح لحظة.',
     sl: 'صوت خفيف.',
