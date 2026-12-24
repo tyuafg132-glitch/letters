@@ -85,6 +85,7 @@ textarea{min-height:86px;resize:vertical;line-height:1.8}
     <label class="f" style="margin-bottom:0"><span>شكل الرسالة</span>
       <select id="themeSel">
         <option value="christmas">Christmas — أوضة دهبي</option>
+        <option value="modern">Modern — صورة وكروت</option>
       </select>
     </label>
   </div>
@@ -93,6 +94,7 @@ textarea{min-height:86px;resize:vertical;line-height:1.8}
     <h2>إعدادات الأقسام</h2>
     <label class="f"><span>تاريخ البداية (لعداد الأيام)</span><input id="start" type="date"></label>
     <label class="f"><span>اسم المكان (لخريطة «أماكننا»)</span><input id="place" type="text" maxlength="40" placeholder="مثال: القاهرة"></label>
+    <label class="f"><span>لينك صورة الخلفية (لثيم Modern)</span><input id="bg" type="text" maxlength="400" inputmode="url" placeholder="https://..." autocomplete="off"></label>
     <label class="f"><span>لينك الأغنية (يوتيوب أو ملف صوت mp3)</span><input id="song" type="text" maxlength="300" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off"></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <label class="f" style="margin-bottom:0"><span>خط العرض</span><input id="lat" type="number" step="any" inputmode="decimal" placeholder="30.0444"></label>
@@ -2441,7 +2443,7 @@ var SECS = [
   {k:'dreams', t:'أحلامنا', ic:'🌙', ph:'اللي نفسك تعمله سوا…'},
   {k:'music', t:'أغنيتنا', ic:'🎵', ph:'الأغنية اللي بتفكرك بيه، والسطر اللي بتحبه فيها…'}
 ];
-var state = {from:'', to:'', theme:'warm', sections:{}, start:'', place:'', lat:'', lng:'', song:''};
+var state = {from:'', to:'', theme:'warm', sections:{}, start:'', place:'', lat:'', lng:'', song:'', bg:''};
 var $ = function(id){ return document.getElementById(id); };
 
 var html = '';
@@ -2474,6 +2476,7 @@ if (prefill){
   $('lat').value = saved.lat || '';
   $('lng').value = saved.lng || '';
   $('song').value = saved.song || '';
+  $('bg').value = saved.bg || '';
   var tas = document.querySelectorAll('textarea[data-k]');
   for (var t=0;t<tas.length;t++){
     var k = tas[t].getAttribute('data-k');
@@ -2490,6 +2493,7 @@ function save(){
   state.lat = $('lat').value.trim();
   state.lng = $('lng').value.trim();
   state.song = $('song').value.trim();
+  state.bg = $('bg').value.trim();
   var secs = {}, tas = document.querySelectorAll('textarea[data-k]');
   for (var t=0;t<tas.length;t++){
     var k = tas[t].getAttribute('data-k'), v = tas[t].value.trim();
@@ -2523,6 +2527,7 @@ $('place').addEventListener('input', save);
 $('lat').addEventListener('input', save);
 $('lng').addEventListener('input', save);
 $('song').addEventListener('input', save);
+$('bg').addEventListener('input', save);
 var tsEl = $('themeSel');
 if (tsEl){ tsEl.addEventListener('change', function(){ state.theme = tsEl.value; save(); }); }
 $('from').addEventListener('input', save);
@@ -2536,7 +2541,7 @@ function encode(obj){
 }
 function buildLink(){
   save();
-  var payload = {from:state.from, to:state.to, theme:(state.theme || 'christmas'), sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng, song:state.song};
+  var payload = {from:state.from, to:state.to, theme:(state.theme || 'christmas'), sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng, song:state.song, bg:state.bg};
   var base = location.origin + location.pathname.replace(/[^/]*$/, '');
   return base + 'index.html#d=' + encode(payload);
 }
