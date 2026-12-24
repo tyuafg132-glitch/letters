@@ -345,6 +345,23 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="birthday"] .lt-cover.lt-gift .lc-eyebrow{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:3px;color:#D1264F}
   body[data-lt="birthday"] .lt-cover.lt-gift .lc-name{font:600 30px/1.2 Inter,system-ui,sans-serif;color:#2B2230;margin:6px 0 10px}
   body[data-lt="birthday"] .lt-cover.lt-gift .lc-hint{margin:10px 0 18px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#9A6B78}
+
+  /* ---- Birthday party: soft #FCEFE5 stage, no photo, no dark veil ---- */
+  body[data-lt="birthdayparty"] .cine{background:#FCEFE5}
+  body[data-lt="birthdayparty"] .bgwrap,body[data-lt="birthdayparty"] .cine-veil,body[data-lt="birthdayparty"] .vig,body[data-lt="birthdayparty"] .grain{display:none!important}
+  body[data-lt="birthdayparty"] .cover .doors,body[data-lt="birthdayparty"] .cover .blade,body[data-lt="birthdayparty"] .cover .fog,body[data-lt="birthdayparty"] .cover .flame,body[data-lt="birthdayparty"] .cover .flameglow,body[data-lt="birthdayparty"] .cover .note,body[data-lt="birthdayparty"] .cover .tag{display:none!important}
+  body[data-lt="birthdayparty"] .cover{background:linear-gradient(180deg,#FFF8F2,#FCEFE5 55%,#FAE6DC);pointer-events:auto}
+  body[data-lt="birthdayparty"] .cover .party-cake{display:none!important}
+  body[data-lt="birthdayparty"] .party-cake .plate{display:none!important}
+  .spin-badge{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#D1264F;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:1.6px;box-shadow:0 8px 16px -10px rgba(58,35,64,.5);z-index:6}
+  body[data-lt="birthdayparty"] .entry{position:relative;z-index:8}
+  body[data-lt="birthdayparty"] .entry .bp-cake-slot{position:relative;width:min(44vw,158px);height:min(22vh,150px);margin:6px auto 10px}
+  body[data-lt="birthdayparty"] .entry .bp-cake-slot .party-cake{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+  body[data-lt="birthdayparty"] .entry h1{color:#3A2340!important;text-shadow:none!important}
+  body[data-lt="birthdayparty"] .entry p{color:#7A5A66!important;text-shadow:none!important}
+  body[data-lt="birthdayparty"] .entry .eyebrow{color:#D1264F!important;background:rgba(255,255,255,.7)!important;text-shadow:none!important}
+  body[data-lt="birthdayparty"] .entry .ghost-btn,body[data-lt="birthdayparty"] .entry .sndline{color:#7A5A66!important}
 </style>
 </head>
 <style>
@@ -1112,6 +1129,22 @@ function initReader(id){
       (d.audio ? '<audio id="song" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '');
     reader.classList.add('on');
 
+    if (def && def.id === 'birthdayparty'){
+      var eb = $('enterBtn');
+      if (eb && eb.parentNode && !eb.parentNode.querySelector('.bp-cake-slot')){
+        var slot = document.createElement('div');
+        slot.className = 'bp-cake-slot';
+        slot.innerHTML = '<div class="party-cake"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="cd"></i><i class="fl"></i></div>';
+        eb.parentNode.insertBefore(slot, eb);
+        var sb = document.createElement('div');
+        sb.className = 'spin-badge';
+        sb.textContent = 'DRAG TO SPIN';
+        sb.setAttribute('style','position:static;transform:none;margin:0 auto 14px;display:table');
+        eb.parentNode.insertBefore(sb, eb);
+        eb.textContent = 'Open my gift';
+      }
+    }
+
     function mountModernDoc(){
       if (!def || def.id !== 'modern') return;
       try{
@@ -1260,6 +1293,7 @@ function initReader(id){
       $('entry').classList.add('gone');
       $('hots').classList.add('on');
       $('cbar').classList.add('on');
+
       if (typeof mountModernDoc === 'function') mountModernDoc();
       setTimeout(function(){ var e = $('entry'); if (e) e.style.display = 'none'; }, 800);
     }
