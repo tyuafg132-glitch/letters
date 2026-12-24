@@ -812,7 +812,8 @@ function initReader(id){
     $('secSheet').addEventListener('click', function(e){
       if (e.target.closest('[data-close]')) $('secSheet').classList.remove('on');
     });
-    setTimeout(openScene, 5200);
+    if (new URLSearchParams(location.search).get('enter') === '1'){ openScene(); }
+    else setTimeout(openScene, 5200);
   }
 }
 
