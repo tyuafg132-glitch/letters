@@ -1049,6 +1049,8 @@ function initReader(id){
         '<div id="dust"></div>' +
         '<canvas id="pcanvas"></canvas>' +
         '<div class="cine-veil"></div>' +
+        '<div class="scene-cake" id="sceneCake" style="display:none"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="plate"></i><i class="cd"></i><i class="fl"></i></div>' +
+        '<div class="confetti" id="confetti"></div>' +
         '<div class="vig"></div><div class="grain"></div>' +
         '<div class="cover" id="cover"><div class="doors"><div class="door-l"></div><div class="door-r"></div></div>' +
           '<div class="party-cake" style="display:none"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="plate"></i><i class="cd"></i><i class="fl"></i></div>' +
@@ -1198,6 +1200,17 @@ function initReader(id){
     $('enterBtn').addEventListener('click', openScene);
     $('straightBtn').addEventListener('click', openScene);
     var clWrap = $('clwrap');
+    if (def && def.id === 'birthdayparty'){
+      var cf = $('confetti');
+      if (cf){
+        var cols = ['#D6335A','#F29292','#C3A2BD','#F6A1A5','#FFE9A8'], ch = '';
+        for (var ci2 = 0; ci2 < 20; ci2++){
+          ch += '<i style="left:' + (Math.random()*100).toFixed(1) + '%;background:' + cols[ci2 % cols.length] +
+            ';animation-duration:' + (5 + Math.random()*5).toFixed(1) + 's;animation-delay:-' + (Math.random()*6).toFixed(1) + 's"></i>';
+        }
+        cf.innerHTML = ch;
+      }
+    }
     var ltCover = $('ltCover');
     if (ltCover){
       ltCover.addEventListener('click', function(){
