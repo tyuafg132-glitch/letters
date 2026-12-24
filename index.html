@@ -204,7 +204,7 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!im
 .cover.open .door-l{transform:rotateY(-75deg);filter:brightness(.5)}
 .cover.open .door-r{transform:rotateY(75deg);filter:brightness(.5)}
 .cover.gone{opacity:0;transition:opacity .6s ease}
-.cover .note{position:absolute;left:54%;top:54.2%;width:10%;height:6.6%;margin:-3.3% 0 0 -5%;background:#f4ead6;border-radius:2px;box-shadow:0 2px 7px rgba(0,0,0,.45);display:grid;place-items:center;font-family:var(--display);font-size:11px;font-weight:700;color:#3a2a1c;animation:sway 4s ease-in-out infinite;line-height:1}
+.cover .note{position:absolute;left:54%;top:54.2%;width:10%;height:6.6%;margin:-3.3% 0 0 -5%;background:#f4ead6;border-radius:2px;box-shadow:0 2px 7px rgba(0,0,0,.45);display:grid;place-items:center;font-family:var(--display);font-size:9.5px;font-weight:700;color:#3a2a1c;animation:sway 4s ease-in-out infinite;line-height:1;white-space:nowrap;letter-spacing:-.2px}
 @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .cover .blade{position:absolute;left:50%;top:26%;height:40%;width:7px;margin-left:-3.5px;background:linear-gradient(to bottom,rgba(255,220,150,0),rgba(255,230,175,.9),rgba(255,220,150,0));filter:blur(1.6px);animation:blade 2.6s ease-in-out infinite}
 @keyframes blade{0%,100%{opacity:.7;box-shadow:0 0 18px 6px rgba(255,200,120,.32)}50%{opacity:1;box-shadow:0 0 34px 14px rgba(255,205,130,.5)}}
@@ -214,6 +214,10 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!im
 .flameglow.fire{width:300px;height:300px;margin:-150px 0 0 -150px;background:radial-gradient(circle,rgba(255,150,50,.3),rgba(255,110,30,.06) 55%,transparent 74%)}
 .entry{z-index:7}
 
+body[data-theme="warm"] .cine-veil,body[data-theme="birthday"] .cine-veil{background:
+ radial-gradient(120% 66% at 50% 10%,rgba(0,0,0,0),rgba(0,0,0,.22) 62%,rgba(0,0,0,.72) 100%),
+ linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0) 22%,rgba(0,0,0,.04) 52%,rgba(0,0,0,.86))}
+body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:brightness(1.12) contrast(1.04) saturate(1.05)}
 </style>
 </head>
 <style>
@@ -714,7 +718,7 @@ function initReader(id){
   var SCENES = {
     warm:{n:'أوضة الاستقبال', img:'m/scene-reception.jpg', h:'كل حاجة هنا<br>مستنياك', s:'الأوضة مولّعة شمع، وعلى المكتب ثمان حاجات.\nكل حاجة فيهم بتفتح لحظة من حكايتنا.',
       sl:'صوت خفيف: شمع بيقدح وموسيقى هادية.', flames:[[29,53],[71,52],[34,42]],
-      spots:{msg:[48,56],photos:[33,57],story:[51,37],time:[68,43],dreams:[52,59],music:[63,56],love:[12,64],places:[5,40]}},
+      spots:{msg:[46,55],photos:[33,57],story:[51,37],time:[68,43],dreams:[53,62],music:[65,57],love:[12,64],places:[5,40]}},
     winter:{n:'بيت الشتا', img:'m/scene-winter.jpg', h:'الشتا برّه<br>والدفا جوّه', s:'نار في المدفأة وبرّه ثلج بيقع بهدوء.\nاتفضل ادخل، الدفا كله ليك.',
       sl:'صوت خفيف: نار ورياح برّه.', flames:[[52,60],[30,44],[70,50]],
       spots:{msg:[27,31],love:[65,34],story:[46,49],dreams:[78,57],photos:[25,61],places:[56,66],time:[70,27],music:[38,72]}},
@@ -801,7 +805,7 @@ function initReader(id){
           '<div class="flameglow" style="left:4.6%;top:33%"></div><div class="flame" style="left:4.6%;top:32.2%"></div>' +
           '<div class="flameglow" style="left:94.6%;top:33%"></div><div class="flame" style="left:94.6%;top:32.2%"></div>' +
         '</div>' +
-        '<div class="cine-top"><div class="scene-pill"><b id="sceneName">' + sc.n + '</b>' +
+        '<div class="cine-top"><div class="scene-pill"><b id="sceneName">' + (opened ? sc.n : 'باب البيت') + '</b>' +
           '<button id="chgBtn" type="button">تبديل</button></div>' +
           '<div style="display:flex;align-items:center">' +
           '<button class="pause-btn" id="pauseBtn" type="button" aria-label="وقف الحركة">⏸</button>' +
@@ -860,6 +864,7 @@ function initReader(id){
     function openScene(){
       if (opened) return; opened = true;
       var bgEl = $('cineBg'); if (bgEl) bgEl.classList.add('zooming');
+      var sn = $('sceneName'); if (sn) sn.textContent = sc.n;
       var cov = $('cover');
       if (cov){
         cov.classList.add('open');
