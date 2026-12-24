@@ -13,7 +13,26 @@ window.LT_THEMES.modern = {
     flames: [],
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
+  entry: 'modern',
   css: `
+  /* ---- Modern entry: white envelope, pink heart, vertical 9-dot rail ---- */
+  body[data-lt="modern"] .clwrap{background:linear-gradient(180deg,#FFFDFB,#FCEFF1 60%,#F7E3E7)}
+  body[data-lt="modern"] .cl-eyebrow{color:#C4617A}
+  body[data-lt="modern"] .cl-name{color:#2B2230;font-style:normal;font-weight:600}
+  body[data-lt="modern"] .cl-with{color:#C4617A;font-family:Inter,system-ui,sans-serif;font-size:15px;direction:ltr;unicode-bidi:isolate}
+  body[data-lt="modern"] .cl-env{width:min(86vw,335px);aspect-ratio:335/252;margin:30px 0 24px}
+  body[data-lt="modern"] .cl-env .cl-back{background:#FFFFFF;border:1px solid #F0DDE2;border-radius:10px}
+  body[data-lt="modern"] .cl-env .cl-front{background:linear-gradient(200deg,#FFFFFF,#FBEDF0);clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);border:1px solid #F0DDE2;border-radius:10px}
+  body[data-lt="modern"] .cl-env .cl-flap{background:linear-gradient(180deg,#FFFFFF,#F7E4E8)}
+  body[data-lt="modern"] .cl-env .cl-seal{background:radial-gradient(circle at 34% 28%,#FF8FA6,#E8536F 62%,#C93B58);color:#fff;font-size:20px;box-shadow:0 6px 10px rgba(201,59,88,.28)}
+  body[data-lt="modern"] .cl-open{background:#E8536F;color:#fff;width:auto;padding:0 26px;height:46px;border-radius:999px}
+  body[data-lt="modern"] .cbar{display:none!important}
+  .md-rail{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:3}
+  .md-rail i{width:6px;height:6px;border-radius:50%;background:rgba(201,59,88,.28)}
+  .md-rail i:first-child{height:14px;border-radius:99px;background:#E8536F}
+  body[data-lt="modern"] .cine-top .scene-pill,body[data-lt="modern"] .scene-pill{background:rgba(255,255,255,.92);color:#2B2230;border-color:#F0DDE2}
+  body[data-lt="modern"] .rbtn{background:rgba(255,255,255,.92);border-color:#F0DDE2;color:#C4617A}
+
   body[data-lt="modern"] .cine-veil{background:linear-gradient(180deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,.72) 45%,rgba(10,8,6,.90) 100%)}
   body[data-lt="modern"] .cine-bg{filter:saturate(.82) contrast(1.02) blur(1.5px);transform:scale(1.06)}
   body[data-lt="modern"] .sheet .panel{background:#12100e;color:#f6efe3;box-shadow:0 -30px 60px rgba(0,0,0,.65)}
