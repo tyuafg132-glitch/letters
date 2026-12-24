@@ -1051,6 +1051,7 @@ function initReader(id){
         '<div class="cine-veil"></div>' +
         '<div class="scene-cake" id="sceneCake" style="display:none"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="plate"></i><i class="cd"></i><i class="fl"></i></div>' +
         '<div class="confetti" id="confetti"></div>' +
+        '<div class="md-doc" id="mdDoc" style="display:none"></div>' +
         '<div class="vig"></div><div class="grain"></div>' +
         '<div class="cover" id="cover"><div class="doors"><div class="door-l"></div><div class="door-r"></div></div>' +
           '<div class="party-cake" style="display:none"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="plate"></i><i class="cd"></i><i class="fl"></i></div>' +
@@ -1209,6 +1210,20 @@ function initReader(id){
             ';animation-duration:' + (5 + Math.random()*5).toFixed(1) + 's;animation-delay:-' + (Math.random()*6).toFixed(1) + 's"></i>';
         }
         cf.innerHTML = ch;
+      }
+    }
+    if (def && def.id === 'modern'){
+      var md = $('mdDoc');
+      if (md){
+        var dk = def.sections || ORDER, dh = '';
+        for (var mi = 0; mi < dk.length; mi++){
+          var mk2 = dk[mi], mv = (mk2 === 'photos') ? (photos.length ? photos.length + ' photos' : '') : (S[mk2] || '');
+          if (!mv) continue;
+          dh += '<section class="md-sec"><h2>' + META[mk2].t + '</h2><p>' + esc(String(mv)).replace(/\n/g, '<br>') + '</p></section>';
+        }
+        dh += '<div class="md-foot">with love, ' + esc(d.from || '') + '</div>';
+        md.innerHTML = dh;
+        md.style.display = 'block';
       }
     }
     var ltCover = $('ltCover');
