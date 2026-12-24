@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اكتب رسالتك</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4ECE0;--paper:#FBF6EC;--ink:#2B1D16;--mut:#7D685D;--gold:#D9B47C;--wine:#8E2433;--line:#BFA58D66;--display:'Amiri',serif;--ui:'Cairo',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.7;padding-bottom:118px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 8px}
+header.top{text-align:center;padding:14px 0 18px}
+.eyebrow{font-size:11px;letter-spacing:2.4px;color:var(--gold);font-weight:700;text-transform:uppercase}
+h1{font-family:var(--display);font-size:34px;line-height:1.1;margin:10px 0 8px;font-weight:700}
+header.top p{color:var(--mut);font-size:13.5px;line-height:1.8;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
+.card h2{font-family:var(--display);font-size:21px;margin:0 0 12px;font-weight:700}
+label.f{display:block;margin-bottom:14px}
+label.f span{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,124,.22)}
+textarea{min-height:86px;resize:vertical;line-height:1.8}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.scenes button{height:98px;border-radius:16px;background-size:cover;background-position:center;border:2px solid transparent;overflow:hidden;padding:0;display:flex;align-items:flex-end;position:relative}
+.scenes button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,124,.28)}
+.scenes button small{width:100%;background:linear-gradient(to top,rgba(0,0,0,.86),transparent);color:#fff;font-size:11px;padding:18px 3px 6px;text-align:center;font-weight:600;font-family:var(--ui)}
+.ready{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.ready b{font-size:13px;color:var(--wine)}
+.ready i{font-style:normal;font-size:12px;color:var(--mut)}
+.sec{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.sec .hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sec .hd .ic{width:30px;height:30px;border-radius:9px;background:#f3e8d8;display:grid;place-items:center;font-size:15px}
+.sec .hd b{font-size:14.5px}
+.sec .hd .st{margin-right:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.sec.on .hd .st{color:#fff;background:var(--wine);border-color:var(--wine)}
+.sec textarea{border:0;padding:0;min-height:64px;background:transparent;font-size:15px}
+.sec textarea:focus{box-shadow:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--cream) 62%,rgba(244,236,224,0));border-top:1px solid var(--line)}
+.dock button{flex:1;border-radius:999px;padding:15px 10px;font:inherit;font-size:15.5px;font-weight:600;border:0}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)!important}
+.primary{background:var(--wine);color:#fff;box-shadow:0 18px 40px -22px rgba(142,36,51,.9)}
+.result{position:fixed;inset:0;z-index:40;display:none;background:rgba(43,29,22,.55);backdrop-filter:blur(4px);padding:0}
+.result.on{display:flex;align-items:flex-end}
+.result .panel{width:100%;max-height:92svh;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;animation:up .4s cubic-bezier(.2,.85,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:44px;height:4px;border-radius:999px;background:#d9c9b4;margin:6px auto 16px}
+.result h3{font-family:var(--display);font-size:26px;margin:0 0 6px}
+.result p{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.8}
+.linkbox{display:flex;gap:8px;margin-bottom:12px}
+.linkbox input{font-size:12.5px;direction:ltr;text-align:left;padding:12px}
+.linkbox button{border:0;border-radius:14px;background:var(--wine);color:#fff;font:inherit;font-size:13px;font-weight:600;padding:0 16px;flex:0 0 auto}
+.qr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 auto 14px;width:max-content}
+.qr img{display:block;width:200px;height:200px}
+.qr small{display:block;font-size:11px;color:var(--mut);margin-top:6px}
+.actions{display:grid;gap:9px}
+.actions a,.actions button{display:block;border-radius:999px;padding:14px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;border:0}
+.actions .open{background:var(--wine);color:#fff}
+.actions .again{background:#fff;color:var(--ink);border:1px solid var(--line)!important}
+.note{font-size:12px;color:var(--mut);line-height:1.8;margin:14px 0 0}
+@media(min-width:600px){h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">رسالة رقمية · مجانية بالكامل</div>
+    <h1>اكتب رسالتك<br>وابعتها في دقيقة</h1>
+    <p>مفيش حساب ولا تسجيل. كل حاجة بتتكتب هنا وبتتحول للينك على طول.</p>
+  </header>
+
+  <div class="card">
+    <h2>الأسماء</h2>
+    <label class="f"><span>اسمك</span><input id="from" type="text" maxlength="40" placeholder="مثال: أنطون" autocomplete="name"></label>
+    <label class="f" style="margin-bottom:0"><span>اسم اللي هتبعتهوله</span><input id="to" type="text" maxlength="40" placeholder="مثال: سارة"></label>
+  </div>
+
+  <div class="card">
+    <h2>المشهد</h2>
+    <div class="scenes" id="scenes">
+      <button type="button" data-t="warm" aria-pressed="true" style="background-image:url('m/scene-warm.jpg')"><small>أوضة دافية</small></button>
+      <button type="button" data-t="winter" aria-pressed="false" style="background-image:url('m/scene-winter.jpg')"><small>بيت الشتا</small></button>
+      <button type="button" data-t="birthday" aria-pressed="false" style="background-image:url('m/scene-birthday.jpg')"><small>عيد ميلاد</small></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ready"><b id="readyTxt">٠ من ٨ جاهزة</b><i>سيب اللي مش عايزه فاضي وهيفضل مخفي</i></div>
+    <div id="secs"></div>
+  </div>
+
+  <p class="note">الرسالة بتتخزن في اللينك نفسه، مش على أي سيرفر — يعني مفيش حد يقدر يشوفها غير اللي معاه اللينك.</p>
+</div>
+
+<div class="dock">
+  <button class="ghost" id="previewBtn" type="button">معاينة</button>
+  <button class="primary" id="doneBtn" type="button">خلصت</button>
+</div>
+
+<div class="result" id="result">
+  <div class="panel">
+    <div class="grab"></div>
+    <h3>رسالتك جاهزة</h3>
+    <p>انسخ اللينك وابعته لـ<span id="rTo"></span>. اللي يفتحه هيلاقي المشهد والظرف.</p>
+    <div class="linkbox"><input id="linkOut" type="text" readonly><button id="copyBtn" type="button">نسخ</button></div>
+    <div class="qr" id="qrBox"><img id="qrImg" alt="QR"><small>امسح الكود بالكاميرا</small></div>
+    <div class="actions">
+      <a class="open" id="openBtn" href="#" target="_blank" rel="noopener">افتح الرسالة</a>
+      <button class="again" id="againBtn" type="button">اعمل رسالة تانية</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var SECS = [
+  {k:'msg', t:'الخطاب', ic:'✉️', ph:'اكتب اللي في قلبك… الكلام اللي نفسك تقوله من زمان.'},
+  {k:'love', t:'اللي بحبه فيك', ic:'❤️', ph:'سبب في كل سطر — عينيك، ضحكتك، طريقتك…'},
+  {k:'story', t:'حكايتنا', ic:'📖', ph:'إزاي بدأت الحكاية، وأول مرة اتكلمنا…'},
+  {k:'photos', t:'صورنا', ic:'🖼️', ph:'سطر عن الصور واللحظات اللي بينكم…'},
+  {k:'time', t:'تاريخنا', ic:'📅', ph:'التواريخ اللي بتعدّها — أول يوم، أول خروجة…'},
+  {k:'places', t:'أماكننا', ic:'📍', ph:'الأماكن اللي بقت ليها معنى ليكم…'},
+  {k:'dreams', t:'أحلامنا', ic:'🌙', ph:'اللي نفسك تعمله سوا…'},
+  {k:'music', t:'أغنيتنا', ic:'🎵', ph:'الأغنية اللي بتفكرك بيه، والسطر اللي بتحبه فيها…'}
+];
+var state = {from:'', to:'', theme:'warm', sections:{}};
+var $ = function(id){ return document.getElementById(id); };
+
+var html = '';
+for (var i=0;i<SECS.length;i++){
+  var s = SECS[i];
+  html += '<div class="sec" data-k="'+s.k+'"><div class="hd"><span class="ic">'+s.ic+'</span><b>'+s.t+
+    '</b><span class="st">فاضي</span></div><textarea data-k="'+s.k+'" rows="2" maxlength="700" placeholder="'+s.ph+'"></textarea></div>';
+}
+$('secs').innerHTML = html;
+
+var saved = null;
+try { saved = JSON.parse(localStorage.getItem('letter_draft') || 'null'); } catch(e){}
+if (saved){
+  state = saved;
+  $('from').value = saved.from || '';
+  $('to').value = saved.to || '';
+  var tas = document.querySelectorAll('textarea[data-k]');
+  for (var t=0;t<tas.length;t++){
+    var k = tas[t].getAttribute('data-k');
+    tas[t].value = (saved.sections && saved.sections[k]) || '';
+  }
+  setScene(saved.theme || 'warm');
+}
+
+function save(){
+  state.from = $('from').value.trim();
+  state.to = $('to').value.trim();
+  var secs = {}, tas = document.querySelectorAll('textarea[data-k]');
+  for (var t=0;t<tas.length;t++){
+    var k = tas[t].getAttribute('data-k'), v = tas[t].value.trim();
+    if (v) secs[k] = v;
+  }
+  state.sections = secs;
+  try { localStorage.setItem('letter_draft', JSON.stringify(state)); } catch(e){}
+  var n = 0; for (var kk in secs) n++;
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  $('readyTxt').textContent = String(n).split('').map(function(c){ return AR[+c]; }).join('') + ' من ٨ جاهزة';
+  var boxes = document.querySelectorAll('.sec');
+  for (var b=0;b<boxes.length;b++){
+    var on = !!secs[boxes[b].getAttribute('data-k')];
+    boxes[b].classList.toggle('on', on);
+    boxes[b].querySelector('.st').textContent = on ? 'جاهز' : 'فاضي';
+  }
+}
+
+function setScene(k){
+  state.theme = k;
+  var bs = document.querySelectorAll('#scenes button');
+  for (var i2=0;i2<bs.length;i2++) bs[i2].setAttribute('aria-pressed', bs[i2].getAttribute('data-t') === k ? 'true' : 'false');
+  save();
+}
+
+$('scenes').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (b) setScene(b.getAttribute('data-t'));
+});
+$('from').addEventListener('input', save);
+$('to').addEventListener('input', save);
+$('secs').addEventListener('input', save);
+
+function encode(obj){
+  var json = JSON.stringify(obj);
+  var b64 = btoa(unescape(encodeURIComponent(json)));
+  return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function buildLink(){
+  save();
+  var payload = {from:state.from, to:state.to, theme:state.theme, sections:state.sections};
+  return location.href.split('#')[0].replace(/editor\.html$/,'') + 'index.html#d=' + encode(payload);
+}
+
+$('previewBtn').addEventListener('click', function(){
+  if (!check()) return;
+  window.open(buildLink(), '_blank');
+});
+
+function check(){
+  if (!$('from').value.trim()){ alert('اكتب اسمك الأول.'); $('from').focus(); return false; }
+  if (!$('to').value.trim()){ alert('اكتب اسم اللي هتبعتهوله.'); $('to').focus(); return false; }
+  var n = 0; for (var k in state.sections) n++;
+  if (!n){ alert('اكتب قسم واحد على الأقل.'); return false; }
+  return true;
+}
+
+$('doneBtn').addEventListener('click', function(){
+  if (!check()) return;
+  var link = buildLink();
+  $('linkOut').value = link;
+  $('rTo').textContent = state.to || '';
+  var qr = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&ecc=L&data=' + encodeURIComponent(link);
+  $('qrImg').src = qr;
+  $('qrBox').style.display = link.length > 1400 ? 'none' : 'block';
+  $('openBtn').href = link;
+  $('result').classList.add('on');
+});
+
+$('copyBtn').addEventListener('click', function(){
+  var inp = $('linkOut');
+  inp.select(); inp.setSelectionRange(0, 99999);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){}
+  if (!ok && navigator.clipboard){ navigator.clipboard.writeText(inp.value); ok = true; }
+  this.textContent = ok ? 'اتنسخ ✓' : 'اختار اللينك وانسخه';
+  var b = this;
+  setTimeout(function(){ b.textContent = 'نسخ'; }, 1800);
+});
+
+$('againBtn').addEventListener('click', function(){
+  $('result').classList.remove('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+save();
+})();
+</script>
+</body>
+</html>
