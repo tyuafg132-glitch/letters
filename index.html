@@ -1212,20 +1212,6 @@ function initReader(id){
         cf.innerHTML = ch;
       }
     }
-    if (def && def.id === 'modern'){
-      var md = $('mdDoc');
-      if (md){
-        var dk = def.sections || ORDER, dh = '';
-        for (var mi = 0; mi < dk.length; mi++){
-          var mk2 = dk[mi], mv = (mk2 === 'photos') ? (photos.length ? photos.length + ' photos' : '') : (S[mk2] || '');
-          if (!mv) continue;
-          dh += '<section class="md-sec"><h2>' + META[mk2].t + '</h2><p>' + esc(String(mv)).replace(/\n/g, '<br>') + '</p></section>';
-        }
-        dh += '<div class="md-foot">with love, ' + esc(d.from || '') + '</div>';
-        md.innerHTML = dh;
-        md.style.display = 'block';
-      }
-    }
     var ltCover = $('ltCover');
     if (ltCover){
       ltCover.addEventListener('click', function(){
