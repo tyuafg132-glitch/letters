@@ -2557,11 +2557,36 @@ function encode(obj){
   var b64 = btoa(unescape(encodeURIComponent(json)));
   return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
+function lzwEncode(str){
+  var bytes = new TextEncoder().encode(str), dict = new Map(), next = 256, out = [], cur = '', i;
+  var CLEAR = 8191, LIMIT = 8191;
+  for (i=0;i<256;i++) dict.set(String.fromCharCode(i), i);
+  for (i=0;i<bytes.length;i++){
+    var c = String.fromCharCode(bytes[i]), wc = cur + c;
+    if (dict.has(wc)) cur = wc;
+    else {
+      out.push(dict.get(cur));
+      if (next < LIMIT){ dict.set(wc, next++); }
+      else { out.push(CLEAR); dict = new Map(); next = 256; for (var j=0;j<256;j++) dict.set(String.fromCharCode(j), j); }
+      cur = c;
+    }
+  }
+  if (cur !== '') out.push(dict.get(cur));
+  var bits = 0, acc = 0, chunk = '';
+  for (i=0;i<out.length;i++){
+    acc |= (out[i] & 8191) << bits; bits += 13;
+    while (bits >= 8){ chunk += String.fromCharCode(acc & 255); acc >>= 8; bits -= 8; }
+  }
+  if (bits > 0) chunk += String.fromCharCode(acc & 255);
+  return btoa(chunk).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
 function buildLink(){
   save();
   var payload = {from:state.from, to:state.to, theme:(state.theme || 'christmas'), sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng, song:state.song, bg:state.bg};
   var base = location.origin + location.pathname.replace(/[^/]*$/, '');
-  return base + 'index.html#d=' + encode(payload);
+  var link = base + 'index.html#d=' + encode(payload);
+  if (link.length > 1800){ link = base + 'index.html#d=z.' + lzwEncode(JSON.stringify(payload)); }
+  return link;
 }
 
 $('previewBtn').addEventListener('click', function(){
