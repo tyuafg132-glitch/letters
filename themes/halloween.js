@@ -29,7 +29,7 @@ window.LT_THEMES.halloween = {
   .lt-cover.op .lc-left{transform:rotateY(-75deg)}
   .lt-cover.op .lc-right{transform:rotateY(75deg)}
   .lt-cover.op .lc-tag{opacity:0}
-  css: `
+
   body[data-lt="halloween"] .bgwrap{background:
      radial-gradient(38% 26% at 76% 14%,rgba(255,200,140,.28),transparent 72%),
      radial-gradient(55% 45% at 20% 80%,rgba(122,45,138,.32),transparent 74%),
