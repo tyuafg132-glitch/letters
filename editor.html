@@ -2541,6 +2541,7 @@ function check(){
   return true;
 }
 
+if (new URLSearchParams(location.search).get('result') === '1'){ setTimeout(function(){ var d0 = $('doneBtn'); if (d0) d0.click(); }, 400); }
 $('doneBtn').addEventListener('click', function(){
   if (!check()) return;
   var link = buildLink();
