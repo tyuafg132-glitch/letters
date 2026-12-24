@@ -1094,6 +1094,11 @@ function initReader(id){
       else if (S[k] && String(S[k]).trim()) avail.push(k);
     }
     if (def && def.sections && def.sections.length) avail = def.sections.slice();
+    for (var q=0;q<ORDER.length;q++){ var qk=ORDER[q];
+      if (avail.indexOf(qk) >= 0) continue;
+      if (qk === 'photos'){ if (photos.length) avail.push(qk); }
+      else if (S[qk] && String(S[qk]).trim()) avail.push(qk);
+    }
     var spots = sc.spots, hots = '', dashes = '';
     for (var j=0;j<avail.length;j++){
       var kk = avail[j], p = spots[kk] || [50,50];
