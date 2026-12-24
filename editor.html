@@ -89,7 +89,17 @@ textarea{min-height:86px;resize:vertical;line-height:1.8}
   </div>
 
   <div class="card">
-    <div class="ready"><b id="readyTxt">٠ من ٨ جاهزة</b><i>سيب اللي مش عايزه فاضي وهيفضل مخفي</i></div>
+    <h2>إعدادات الأقسام</h2>
+    <label class="f"><span>تاريخ البداية (لعداد الأيام)</span><input id="start" type="date"></label>
+    <label class="f"><span>اسم المكان (لخريطة «أماكننا»)</span><input id="place" type="text" maxlength="40" placeholder="مثال: القاهرة"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <label class="f" style="margin-bottom:0"><span>خط العرض</span><input id="lat" type="number" step="any" inputmode="decimal" placeholder="30.0444"></label>
+      <label class="f" style="margin-bottom:0"><span>خط الطول</span><input id="lng" type="number" step="any" inputmode="decimal" placeholder="31.2357"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ready"><b id="readyTxt">0 من 8 جاهزة</b><i>سيب اللي مش عايزه فاضي وهيفضل مخفي</i></div>
     <div id="secs"></div>
   </div>
 
@@ -128,7 +138,7 @@ var SECS = [
   {k:'dreams', t:'أحلامنا', ic:'🌙', ph:'اللي نفسك تعمله سوا…'},
   {k:'music', t:'أغنيتنا', ic:'🎵', ph:'الأغنية اللي بتفكرك بيه، والسطر اللي بتحبه فيها…'}
 ];
-var state = {from:'', to:'', theme:'warm', sections:{}};
+var state = {from:'', to:'', theme:'warm', sections:{}, start:'', place:'', lat:'', lng:''};
 var $ = function(id){ return document.getElementById(id); };
 
 var html = '';
@@ -145,6 +155,10 @@ if (saved){
   state = saved;
   $('from').value = saved.from || '';
   $('to').value = saved.to || '';
+  $('start').value = saved.start || '';
+  $('place').value = saved.place || '';
+  $('lat').value = saved.lat || '';
+  $('lng').value = saved.lng || '';
   var tas = document.querySelectorAll('textarea[data-k]');
   for (var t=0;t<tas.length;t++){
     var k = tas[t].getAttribute('data-k');
@@ -156,6 +170,10 @@ if (saved){
 function save(){
   state.from = $('from').value.trim();
   state.to = $('to').value.trim();
+  state.start = $('start').value || '';
+  state.place = $('place').value.trim();
+  state.lat = $('lat').value.trim();
+  state.lng = $('lng').value.trim();
   var secs = {}, tas = document.querySelectorAll('textarea[data-k]');
   for (var t=0;t<tas.length;t++){
     var k = tas[t].getAttribute('data-k'), v = tas[t].value.trim();
@@ -164,8 +182,7 @@ function save(){
   state.sections = secs;
   try { localStorage.setItem('letter_draft', JSON.stringify(state)); } catch(e){}
   var n = 0; for (var kk in secs) n++;
-  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  $('readyTxt').textContent = String(n).split('').map(function(c){ return AR[+c]; }).join('') + ' من ٨ جاهزة';
+  $('readyTxt').textContent = n + ' من 8 جاهزة';
   var boxes = document.querySelectorAll('.sec');
   for (var b=0;b<boxes.length;b++){
     var on = !!secs[boxes[b].getAttribute('data-k')];
@@ -184,6 +201,10 @@ function setScene(k){
 $('scenes').addEventListener('click', function(e){
   var b = e.target.closest('button'); if (b) setScene(b.getAttribute('data-t'));
 });
+$('start').addEventListener('input', save);
+$('place').addEventListener('input', save);
+$('lat').addEventListener('input', save);
+$('lng').addEventListener('input', save);
 $('from').addEventListener('input', save);
 $('to').addEventListener('input', save);
 $('secs').addEventListener('input', save);
@@ -195,7 +216,7 @@ function encode(obj){
 }
 function buildLink(){
   save();
-  var payload = {from:state.from, to:state.to, theme:state.theme, sections:state.sections};
+  var payload = {from:state.from, to:state.to, theme:state.theme, sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng};
   return location.href.split('#')[0].replace(/editor\.html$/,'') + 'index.html#d=' + encode(payload);
 }
 
