@@ -6,7 +6,7 @@ window.LT_THEMES.birthday = {
   palette: { gold: '#ffcf6b', ink: '#4a1330', paper: '#fff5f8', wine: '#d81b60' },
   scene: {
     n: 'عيد الميلاد',
-    img: 'm/scene-reception.jpg',
+    img: 'm/scene-reception.webp',
     h: 'كل سنة<br>وانتي هنا',
     s: 'بالونات، شمع، وكونفيتي.\nدوس على أي حاجة تفتح لحظة.',
     sl: 'صوت خفيف.',
