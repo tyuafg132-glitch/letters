@@ -692,6 +692,7 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 
 <div class="reader" id="reader"></div>
 <iframe name="sink" id="sink" style="display:none" title="sink"></iframe>
+<script src="letter-default.js"></script>
 <script src="themes/christmas.js"></script>
 <script src="themes/modern.js"></script>
 <script src="themes/classic.js"></script>
@@ -705,7 +706,7 @@ var CFG = {id:'', base:'https://script.google.com/macros/s/AKfycbw4jemzmK0ny4XCv
 var LETTER_DATA = null;
 var pageUrl = CFG.base || location.href.split('?')[0].split('#')[0];
 var MID = CFG.id || new URLSearchParams(location.search).get('m') || '';
-var MODE = (MID || /^#d=/.test(location.hash)) ? 'read' : 'build';
+var MODE = (MID || /^#d=/.test(location.hash) || window.LT_DEFAULT) ? 'read' : 'build';
 function $(id){ return document.getElementById(id); }
 var state = { photos: [], audio: null, theme: 'warm' };
 var pending = null;
@@ -1046,6 +1047,9 @@ function initReader(id){
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n); }
 
+  if (!hashData && window.LT_DEFAULT){
+    try { hashData = JSON.parse(JSON.stringify(window.LT_DEFAULT)); hashData.ok = true; } catch(eD){}
+  }
   if (hashData){
     try { render(hashData); } catch(e1){ showError('مشكلة في العرض: ' + (e1 && e1.stack ? e1.stack.slice(0,260) : e1)); }
     return;
@@ -1205,13 +1209,13 @@ function initReader(id){
         doc.setAttribute('style', 'position:fixed;inset:0;z-index:7;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:92px 30px 80px 54px;direction:rtl;text-align:right;font-family:Inter,system-ui,sans-serif');
         var dh = '';
         for (var mi=0; mi<MDK.length; mi++){
-          var mk = MDK[mi], mv = (mk==='photos') ? (photos.length ? photos.length + ' صور' : '') : (d[mk]||'');
+          var mk = MDK[mi], mv = (mk==='photos') ? (photos.length ? photos.length + ' صور' : '') : (S[mk]||'');
           if (!mv) continue;
           dh += '<section style="margin:0 0 40px">' +
                 '<h2 style="margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:#C4617A">' + esc(META[mk].t) + '</h2>' +
                 '<p style="margin:0;font-size:16px;line-height:1.85;font-weight:400;color:#2B2230;white-space:pre-wrap">' + esc(String(mv)).replace(/\n/g,'<br>') + '</p></section>';
         }
-        dh += '<div style="margin:26px 0 30px;text-align:center;font-family:\'Great Vibes\',cursive;font-size:24px;color:#C4617A;direction:ltr;unicode-bidi:isolate">with love, ' + esc(d.from||'') + '</div>';
+        if (String(d.from||'').trim()){ dh += '<div style="margin:26px 0 30px;text-align:center;font-family:\'Great Vibes\',cursive;font-size:24px;color:#C4617A;direction:ltr;unicode-bidi:isolate">with love, ' + esc(d.from) + '</div>'; }
         doc.innerHTML = dh;
         (document.getElementById('cine') || document.body).appendChild(doc);
         document.body.classList.add('md-entered');
@@ -1543,7 +1547,7 @@ function initReader(id){
       } else {
         if (body) html += '<div class="paper">' + paras(body) + '</div>';
       }
-      if (!body && !(k === 'photos' && photos.length)) html += '<div class="paper"><p>لسه فاضي.</p></div>';
+      if (!body && !(k === 'photos' && photos.length)) html += '<div class="paper"><p>ضيف كلامك من الإعداد.</p></div>';
       var idx = avail.indexOf(k), nxt = avail[(idx + 1) % avail.length];
       html += '<div class="sheet-foot">' +
         (idx + 1 < avail.length
