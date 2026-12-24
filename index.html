@@ -938,7 +938,10 @@ function initReader(id){
   }
   function render(d){
     var qth = new URLSearchParams(location.search).get('t');
-    var key = SCENES[qth] ? qth : (SCENES[d.theme] ? d.theme : 'warm');
+    var THEMES = { christmas:'warm', modern:'warm', classic:'warm', birthday:'birthday', halloween:'winter' };
+    var wantTheme = String(d.theme || '').trim();
+    var key = SCENES[qth] ? qth : (SCENES[wantTheme] ? wantTheme : (THEMES[wantTheme] || 'warm'));
+    if (!SCENES[key]) key = 'warm';
     var sc = SCENES[key];
     document.body.setAttribute('data-theme', key);
     document.title = 'رسالة لـ ' + (d.to || '');
@@ -991,7 +994,7 @@ function initReader(id){
           '<div class="flameglow" style="left:94.6%;top:33%"></div><div class="flame" style="left:94.6%;top:32.2%"></div>' +
         '</div>' +
         '<div class="cine-top"><div class="scene-pill"><b id="sceneName">' + (opened ? sc.n : 'باب البيت') + '</b>' +
-          '<button id="chgBtn" type="button">تبديل</button></div>' +
+          '</div>' +
           '<div style="display:flex;align-items:center">' +
           '<button class="pause-btn" id="pauseBtn" type="button" aria-label="وقف الحركة">⏸</button>' +
           '<button class="snd-btn" id="sndBtn" type="button" aria-label="الصوت">♪</button>' +
@@ -1180,18 +1183,6 @@ function initReader(id){
         }, 900);
       }, 400);
     }
-    var sceneKeys = ['warm','winter','birthday'], sk = 0;
-    $('chgBtn').addEventListener('click', function(){
-      sk = (sceneKeys.indexOf(key) + 1) % sceneKeys.length; key = sceneKeys[sk];
-      var n = SCENES[key];
-      $('cineBg').src = n.img; $('sceneName').textContent = n.n;
-      document.body.setAttribute('data-theme', key);
-      var hs = reader.querySelectorAll('.hot');
-      for (var i2=0;i2<hs.length;i2++){
-        var q = n.spots[hs[i2].getAttribute('data-k')] || [50,50];
-        hs[i2].style.left = q[0] + '%'; hs[i2].style.top = q[1] + '%';
-      }
-    });
 
     function daysSince(start, fallbackText){
       var iso = String(start || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
