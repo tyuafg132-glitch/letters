@@ -53,6 +53,9 @@ window.LT_THEMES.classic = {
      linear-gradient(170deg,#fdf6e7,#f4e7cf 60%,#eadcc0)}
   body[data-lt="classic"] .cine-veil{background:linear-gradient(180deg,rgba(28,20,14,.10) 0%,rgba(28,20,14,.18) 45%,rgba(28,20,14,.55) 100%)}
   body[data-lt="classic"] .cine-bg{filter:saturate(1.02) brightness(1.02)}
+  body[data-lt="classic"] .cine.opening .bgwrap{filter:none!important;transform:none!important}
+  body[data-lt="classic"] .cine .bgwrap{filter:none!important;transform:none!important}
+  body[data-lt="classic"] #hots,body[data-lt="classic"] .hots{filter:none!important;opacity:1!important}
   body[data-lt="classic"] .entry h1,body[data-lt="classic"] .sheet h3{color:#3b2a1c}
   body[data-lt="classic"] .entry p,body[data-lt="classic"] .sheet .lead{color:#7a6a52}
   body[data-lt="classic"] .hot .dot{background:rgba(255,250,240,.92);border:1px solid rgba(184,137,47,.55);color:#8a6a2f}
