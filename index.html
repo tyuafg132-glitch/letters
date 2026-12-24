@@ -1115,7 +1115,7 @@ function initReader(id){
         var MDK = ['msg','love','story','photos','moments','time','places','dreams','music'];
         var doc = document.createElement('div');
         doc.id = 'mdDocLive';
-        doc.setAttribute('style', 'position:fixed;inset:0;z-index:25;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:92px 30px 80px 54px;direction:rtl;text-align:right;font-family:Inter,system-ui,sans-serif');
+        doc.setAttribute('style', 'position:absolute;inset:0;z-index:7;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:92px 30px 80px 54px;direction:rtl;text-align:right;font-family:Inter,system-ui,sans-serif');
         var dh = '';
         for (var mi=0; mi<MDK.length; mi++){
           var mk = MDK[mi], mv = (mk==='photos') ? (photos.length ? photos.length + ' صور' : '') : (d[mk]||'');
@@ -1126,7 +1126,10 @@ function initReader(id){
         }
         dh += '<div style="margin:26px 0 30px;text-align:center;font-family:\'Great Vibes\',cursive;font-size:24px;color:#C4617A;direction:ltr;unicode-bidi:isolate">with love, ' + esc(d.from||'') + '</div>';
         doc.innerHTML = dh;
-        document.body.appendChild(doc);
+        (document.getElementById('cine') || document.body).appendChild(doc);
+        var cw = $('clwrap'); if (cw) cw.style.display = 'none';
+        var cv0 = document.querySelector('.cover'); if (cv0) cv0.style.display = 'none';
+        var en0 = $('envwrap'); if (en0) en0.style.display = 'none';
         var ct = document.querySelector('.cine-top');
         if (ct) ct.style.zIndex = '46';
         var rails = document.querySelectorAll('.md-rail');
@@ -1138,7 +1141,7 @@ function initReader(id){
           rh += '<i style="display:block;width:6px;height:' + (ri===0 ? 16 : 6) + 'px;border-radius:99px;background:' + (ri===0 ? '#E8536F' : 'rgba(196,97,122,.34)') + '"></i>';
         }
         rl.innerHTML = rh;
-        document.body.appendChild(rl);
+        (document.getElementById('cine') || document.body).appendChild(rl);
       } catch(eM){}
     }
     if (new URLSearchParams(location.search).get('enter')) mountModernDoc();
