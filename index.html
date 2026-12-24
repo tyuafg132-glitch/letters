@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0b1026">
 <title>رسالة</title>
+  <link rel="icon" type="image/png" href="logo/logo-mark.png">
+  <link rel="apple-touch-icon" href="logo/logo-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0705">
+  <meta property="og:image" content="logo/logo-full.png">
+  <meta property="og:title" content="رسالة حب رقمية">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -197,6 +203,7 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!im
 .mute-btn svg path:first-child{fill:currentColor;stroke:none}
 .mute-btn.off{color:#8d7a62;border-color:rgba(217,180,124,.16)}
 .mute-btn.off #muteWave,.mute-btn.off #muteWave2{opacity:.15}
+.brandlogo{width:72px;height:auto;display:block;margin:0 auto 14px;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
 .pause-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,180,124,.34);background:rgba(18,14,10,.55);backdrop-filter:blur(10px);color:#f6d9a6;font-size:13px;display:grid;place-items:center;flex:0 0 auto;margin-right:8px}
 @media (prefers-reduced-motion: reduce){
   .cine-bg,.cine-bg.zooming,.flame,.flameglow,.hot,.hot .dot,.hot .dot::after,.entry h1,.entry p,.entry .gold-btn,.entry .ghost-btn,.entry .sndline{animation:none!important}
@@ -1013,6 +1020,7 @@ function initReader(id){
           '<svg viewBox="0 0 24 24"><path d="M4 9.4v5.2h3.4l4.6 3.6V5.8L7.4 9.4z"/><path id="muteWave" d="M16.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path id="muteWave2" d="M18.9 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button></div></div>' +
         '<div class="hots" id="hots">' + hots + '</div>' +
         '<div class="entry" id="entry">' +
+          '<img class="brandlogo" src="logo/logo-transparent.png" alt="">' +
           '<div class="eyebrow">رسالة لـ ' + esc(d.to || '') + '</div>' +
           '<h1>' + sc.h + '</h1>' +
           '<p>' + sc.s.split('\n')[0] + '</p>' +
