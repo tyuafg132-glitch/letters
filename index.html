@@ -977,9 +977,8 @@ function initReader(id){
       stEl.id = 'themeCss'; stEl.textContent = def.css;
       document.head.appendChild(stEl);
     }
-    if (def && def.scene) sc = def.scene;
+    var sc = (def && def.scene) ? def.scene : SCENES[key];
     if (def && def.id === 'modern' && d.bg && String(d.bg).trim()) sc.img = String(d.bg).trim();
-    var sc = SCENES[key];
     document.body.setAttribute('data-theme', key);
     document.title = 'رسالة لـ ' + (d.to || '');
     var S = d.sections || (d.msg ? {msg:d.msg} : {});
