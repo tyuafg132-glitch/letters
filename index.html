@@ -1147,7 +1147,7 @@ function initReader(id){
         setTimeout(function(){
           if (qp.get('grab')){ var bgA = $('clawGrab'); if (bgA) bgA.click(); }
           if (qp.get('play')){ var pbA = $('playBtn'); if (pbA) pbA.click(); }
-          if (qp.get('blow')){ var boA = $('blowOpen'); if (boA){ boA.click(); setTimeout(function(){ var bbA = $('blowBtn'); if (bbA) bbA.click(); }, 300); } }
+          if (qp.get('blow')){ var cA = document.getElementById('candles'); if (cA){ cA.classList.add('on'); setTimeout(function(){ var bbA = $('blowBtn'); if (bbA) bbA.click(); }, 300); } }
           if (qp.get('conf')) confettiBurst();
         }, 900);
       }, 400);
