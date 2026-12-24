@@ -1050,6 +1050,7 @@ function initReader(id){
     if (!SCENES[key]) key = 'warm';
     var def = TH[wantTheme] || TH.christmas || null;
     document.body.setAttribute('data-lt', (def && def.id) || 'christmas');
+    if (new URLSearchParams(location.search).get('static') === '1'){ document.body.classList.add('nomotion'); }
     if (def && def.css && !document.getElementById('themeCss')){
       var stEl = document.createElement('style');
       stEl.id = 'themeCss'; stEl.textContent = def.css;
