@@ -81,6 +81,15 @@ textarea{min-height:86px;resize:vertical;line-height:1.8}
   </div>
 
   <div class="card">
+    <h2>الثيم</h2>
+    <label class="f" style="margin-bottom:0"><span>شكل الرسالة</span>
+      <select id="themeSel">
+        <option value="christmas">Christmas — أوضة دهبي</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="card">
     <h2>إعدادات الأقسام</h2>
     <label class="f"><span>تاريخ البداية (لعداد الأيام)</span><input id="start" type="date"></label>
     <label class="f"><span>اسم المكان (لخريطة «أماكننا»)</span><input id="place" type="text" maxlength="40" placeholder="مثال: القاهرة"></label>
@@ -2456,7 +2465,7 @@ try {
 var prefill = hashData || saved;
 if (prefill){
   state = prefill;
-  state.theme = 'warm';
+  state.theme = prefill.theme || 'christmas';
   saved = prefill;
   $('from').value = saved.from || '';
   $('to').value = saved.to || '';
@@ -2470,7 +2479,7 @@ if (prefill){
     var k = tas[t].getAttribute('data-k');
     tas[t].value = (saved.sections && saved.sections[k]) || '';
   }
-  setScene(saved.theme || 'warm');
+  var sel0 = $('themeSel'); if (sel0) sel0.value = saved.theme || 'christmas';
 }
 
 function save(){
@@ -2514,6 +2523,8 @@ $('place').addEventListener('input', save);
 $('lat').addEventListener('input', save);
 $('lng').addEventListener('input', save);
 $('song').addEventListener('input', save);
+var tsEl = $('themeSel');
+if (tsEl){ tsEl.addEventListener('change', function(){ state.theme = tsEl.value; save(); }); }
 $('from').addEventListener('input', save);
 $('to').addEventListener('input', save);
 $('secs').addEventListener('input', save);
@@ -2525,7 +2536,7 @@ function encode(obj){
 }
 function buildLink(){
   save();
-  var payload = {from:state.from, to:state.to, theme:'warm', sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng, song:state.song};
+  var payload = {from:state.from, to:state.to, theme:(state.theme || 'christmas'), sections:state.sections, start:state.start, place:state.place, lat:state.lat, lng:state.lng, song:state.song};
   var base = location.origin + location.pathname.replace(/[^/]*$/, '');
   return base + 'index.html#d=' + encode(payload);
 }
