@@ -6,7 +6,7 @@ window.LT_THEMES.modern = {
   palette: { gold: '#e8c88f', ink: '#f6efe3', paper: '#12100e', wine: '#b3273c' },
   scene: {
     n: 'رسالتك',
-    img: 'm/scene-reception.jpg',
+    img: 'm/scene-reception.webp',
     h: 'كل حاجة هنا<br>عنيك',
     s: 'الصورة دي هي الحكاية، والباقي كروت فوقها.',
     sl: 'صوت خفيف.',
