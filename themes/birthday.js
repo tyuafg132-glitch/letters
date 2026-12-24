@@ -13,6 +13,27 @@ window.LT_THEMES.birthday = {
     flames: [],
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
+  entry: 'gift',
+  sections: ['msg','love','story','photos','time','places','dreams','music'],
+  css: `
+  body[data-lt="birthday"] .envwrap{display:none!important}
+  body[data-lt="birthday"] .gift{display:none!important}
+  body[data-lt="birthday"] .cbar{display:none!important}
+  .lt-cover{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .45s ease;cursor:pointer}
+  .lt-cover.done{opacity:0;pointer-events:none}
+  .lt-birthday{background:radial-gradient(70% 46% at 50% 12%,#FFF6EE,#FCEFE5 58%,#F6DCCB)}
+  .lc-eyebrow{font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:2.4px;color:#D1264F;text-transform:uppercase}
+  .lc-name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,7vmin,60px);line-height:1.06;color:#3A2340;margin:10px 0 0;text-align:center}
+  .lc-box{position:relative;width:min(58vw,220px);aspect-ratio:1/1;margin:34px 0 18px;transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+  .lc-body{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:10px;background:linear-gradient(180deg,#FFB2BE,#F29292);box-shadow:0 18px 28px -14px rgba(58,35,64,.45)}
+  .lc-lid{position:absolute;left:-6%;right:-6%;top:24%;height:24%;border-radius:8px;background:linear-gradient(180deg,#FFC3CC,#F6A1A5);box-shadow:0 8px 14px -8px rgba(58,35,64,.4);transition:transform .36s ease}
+  .lc-ribv{position:absolute;left:50%;top:24%;bottom:0;width:16%;transform:translateX(-50%);background:linear-gradient(180deg,#F6A1A5,#D6335A)}
+  .lc-ribh{position:absolute;left:0;right:0;top:34%;height:14%;background:#D6335A;opacity:.9}
+  .lc-bow{position:absolute;left:50%;top:6%;transform:translateX(-50%);font-size:26px}
+  .lc-hint{font:600 13px/1 Inter,system-ui,sans-serif;color:#8a6b78}
+  .lt-cover.op .lc-lid{transform:translateY(-70px) rotate(-6deg)}
+  .lt-cover.op .lc-box{transform:scale(.94)}
+  .lt-cover.op .lc-ribh,.lt-cover.op .lc-ribv,.lt-cover.op .lc-bow{opacity:0;transition:opacity .2s}
   css: `
   body[data-lt="birthday"] .bgwrap{background:
      radial-gradient(45% 32% at 78% 16%,rgba(255,214,102,.34),transparent 70%),
