@@ -13,6 +13,7 @@ window.LT_THEMES.classic = {
     flames: [],
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
+  sections: ['msg','love','story','photos','time','places','dreams','music'],
   entry: 'classic',
   css: `
   /* ---- Classic entry: paper envelope on a rose table (measured 390x844) ---- */
