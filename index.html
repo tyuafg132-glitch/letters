@@ -615,6 +615,7 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
 <script src="themes/classic.js"></script>
 <script src="themes/birthday.js"></script>
 <script src="themes/halloween.js"></script>
+<script src="themes/birthdayparty.js"></script>
 <script>
 (function(){
 'use strict';
@@ -937,7 +938,7 @@ function initReader(id){
       sl:'صوت خفيف: نار ودفا.', flames:[[52,46,1],[43,36],[61,36]],
       spots:{story:[50,63],msg:[55,80],music:[88,73],love:[55,47],dreams:[85,40],places:[8,40],time:[18,75],photos:[22,52]}}
   };
-  var ORDER = ['msg','love','story','photos','time','places','dreams','music'];
+  var ORDER = ['msg','love','story','photos','moments','time','places','dreams','music','details'];
   var I = {
     msg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg>',
     love:'<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.3-4.6-7.3-9.4A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.3 2.7c0 4.8-7.3 9.4-7.3 9.4z"/></svg>',
@@ -956,7 +957,9 @@ function initReader(id){
     time:{t:'تاريخنا', ic:I.time, d:'تواريخ وأيام بينا.'},
     places:{t:'أماكننا', ic:I.places, d:'أماكن بقت ليها معنى.'},
     dreams:{t:'أحلامنا', ic:I.dreams, d:'اللي نفسنا نعمله سوا.'},
-    music:{t:'أغنيتنا', ic:I.music, d:'الأغنية اللي بتاعتنا.'}
+    music:{t:'أغنيتنا', ic:I.music, d:'الأغنية اللي بتاعتنا.'},
+    moments:{t:'لحظات', ic:I.story, d:'لحظات صغيرة بينا.'},
+    details:{t:'تفاصيل', ic:I.time, d:'تفاصيل اليوم.'}
   };
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n); }
@@ -967,7 +970,7 @@ function initReader(id){
   }
   function render(d){
     var qth = new URLSearchParams(location.search).get('t');
-    var THEMES = { christmas:'warm', modern:'warm', classic:'warm', birthday:'warm', halloween:'warm' };
+    var THEMES = { christmas:'warm', modern:'warm', classic:'warm', birthday:'warm', halloween:'warm', birthdayparty:'warm' };
     var wantTheme = String(d.theme || '').trim();
     var key = SCENES[qth] ? qth : (SCENES[wantTheme] ? wantTheme : (THEMES[wantTheme] || 'warm'));
     if (!SCENES[key]) key = 'warm';
@@ -1048,6 +1051,7 @@ function initReader(id){
         '<div class="cine-veil"></div>' +
         '<div class="vig"></div><div class="grain"></div>' +
         '<div class="cover" id="cover"><div class="doors"><div class="door-l"></div><div class="door-r"></div></div>' +
+          '<div class="party-cake" style="display:none"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="plate"></i><i class="cd"></i><i class="fl"></i></div>' +
           '<div class="note"></div><div class="tag">محجوز لك</div>' +
           '<div class="blade"></div><div class="fog"></div>' +
           '<div class="flameglow" style="left:4.6%;top:33%"></div><div class="flame" style="left:4.6%;top:32.2%"></div>' +
