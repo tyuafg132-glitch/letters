@@ -1135,6 +1135,20 @@ function initReader(id){
       pauseBtn.textContent = on ? '▶' : '⏸';
       try { localStorage.setItem('nomotion', on ? '1' : '0'); } catch(e){}
     });
+    var qp = new URLSearchParams(location.search), autoK = qp.get('auto');
+    if (autoK){
+      var gA = $('gift'); if (gA){ gA.classList.add('gone'); gA.style.display = 'none'; }
+      openScene();
+      setTimeout(function(){
+        openSec(autoK);
+        setTimeout(function(){
+          if (qp.get('grab')){ var bgA = $('clawGrab'); if (bgA) bgA.click(); }
+          if (qp.get('play')){ var pbA = $('playBtn'); if (pbA) pbA.click(); }
+          if (qp.get('blow')){ var boA = $('blowOpen'); if (boA){ boA.click(); setTimeout(function(){ var bbA = $('blowBtn'); if (bbA) bbA.click(); }, 300); } }
+          if (qp.get('conf')) confettiBurst();
+        }, 900);
+      }, 400);
+    }
     var sceneKeys = ['warm','winter','birthday'], sk = 0;
     $('chgBtn').addEventListener('click', function(){
       sk = (sceneKeys.indexOf(key) + 1) % sceneKeys.length; key = sceneKeys[sk];
