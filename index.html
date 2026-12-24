@@ -382,6 +382,7 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   body[data-lt="christmas"] .entry .brandlogo{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);margin:0;width:64px}
   body[data-lt="christmas"] .entry h1{font-size:34px!important;line-height:1.3!important;margin:0 0 18px!important;padding:0 6px}
   body[data-lt="christmas"] .entry p{margin:0 0 26px!important;font-size:14px!important;line-height:1.7!important}
+  .md-rail{display:none!important}
 </style>
 </head>
 <style>
@@ -1149,7 +1150,8 @@ function initReader(id){
       (d.audio ? '<audio id="song" loop preload="auto" src="' + esc(d.audio) + '"></audio>' : '');
     reader.classList.add('on');
 
-    if (def && def.id === 'christmas'){ var sn0 = $('sceneName'); if (sn0) sn0.textContent = 'كريسماس'; }
+    var PILL = {christmas:'كريسماس', halloween:'هالوين', birthdayparty:'عيد ميلاد'};
+    if (def && PILL[def.id]){ var sn0 = $('sceneName'); if (sn0) sn0.textContent = PILL[def.id]; }
     if (def && def.id === 'birthdayparty'){
       var eb = $('enterBtn');
       if (eb && eb.parentNode && !eb.parentNode.querySelector('.bp-cake-slot')){
