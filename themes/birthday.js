@@ -14,6 +14,7 @@ window.LT_THEMES.birthday = {
     spots: { msg: [46, 55], photos: [33, 57], story: [51, 37], moments: [24, 33], time: [68, 43], dreams: [53, 62], music: [65, 57], love: [12, 64], places: [5, 40] }
   },
   sections: ['msg','love','story','photos','moments','time','places','dreams','music'],
+  entry: 'gift',
   css: `
   body[data-lt="birthday"] .cover{background:radial-gradient(70% 46% at 50% 14%,#FFF6EE,#FCEFE5 60%,#F6DCCB)}
   body[data-lt="birthday"] .cover .doors{opacity:.18;filter:saturate(.4) brightness(1.5)}
@@ -28,7 +29,7 @@ window.LT_THEMES.birthday = {
   .lt-birthday{background:radial-gradient(70% 46% at 50% 12%,#FFF6EE,#FCEFE5 58%,#F6DCCB)}
   .lc-eyebrow{font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:2.4px;color:#D1264F;text-transform:uppercase}
   .lc-name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,7vmin,60px);line-height:1.06;color:#3A2340;margin:10px 0 0;text-align:center}
-  .lc-box{position:relative;width:min(58vw,220px);aspect-ratio:1/1;margin:34px 0 18px;transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+  .lc-box{position:relative;width:min(86vw,335px);aspect-ratio:335/268;margin:34px 0 18px;transition:transform .36s cubic-bezier(.2,.8,.2,1)}
   .lc-body{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:10px;background:linear-gradient(180deg,#FFB2BE,#F29292);box-shadow:0 18px 28px -14px rgba(58,35,64,.45)}
   .lc-lid{position:absolute;left:-6%;right:-6%;top:24%;height:24%;border-radius:8px;background:linear-gradient(180deg,#FFC3CC,#F6A1A5);box-shadow:0 8px 14px -8px rgba(58,35,64,.4);transition:transform .36s ease}
   .lc-ribv{position:absolute;left:50%;top:24%;bottom:0;width:16%;transform:translateX(-50%);background:linear-gradient(180deg,#F6A1A5,#D6335A)}
