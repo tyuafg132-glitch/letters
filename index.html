@@ -386,6 +386,17 @@ body[data-theme="warm"] .cine-bg,body[data-theme="birthday"] .cine-bg{filter:bri
   .sheet.dark .paper{background:#171310!important;border:1px solid rgba(217,180,124,.18)!important;color:#f2e6d2!important}
   .sheet.dark .paper p,.sheet.dark .paper .body{color:#f2e6d2!important}
   .sheet.dark .sheet-foot .back{background:#1b1613!important;color:#f2e6d2!important;border-color:rgba(217,180,124,.25)!important}
+  body[data-lt="halloween"] .entry{padding-top:86px;justify-content:center!important}
+  body[data-lt="halloween"] .entry .brandlogo{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);margin:0;width:64px}
+  body[data-lt="halloween"] .entry h1{font-size:34px!important;line-height:1.3!important;margin:0 0 18px!important;padding:0 6px}
+  body[data-lt="halloween"] .entry p{margin:0 0 26px!important;font-size:14px!important;line-height:1.7!important}
+  body[data-lt="halloween"] .entry .gold-btn{background:transparent!important;border:1px solid rgba(240,209,158,.72)!important;color:#F0D19E!important;box-shadow:none!important}
+  .sheet .panel{max-height:82svh!important;display:flex;flex-direction:column;overflow:hidden!important;padding:10px 20px 0!important}
+  .sheet .sheet-scroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  .sheet .sheet-foot{flex:0 0 auto;margin:0 -20px!important;padding:10px 20px calc(16px + env(safe-area-inset-bottom))!important;background:var(--paper);border-top:1px solid rgba(0,0,0,.07);box-shadow:0 -10px 24px -18px rgba(0,0,0,.5)}
+  .sheet.dark .sheet-foot{background:#0d0b09;border-top-color:rgba(217,180,124,.2)}
+  .sheet.dark .paper{background:#FFF6E6!important;border:1px solid rgba(217,180,124,.32)!important;color:#2b2318!important}
+  .sheet.dark .paper p,.sheet.dark .paper .body{color:#2b2318!important}
 </style>
 </head>
 <style>
@@ -1531,6 +1542,8 @@ function initReader(id){
             '<button class="back" data-close="1" type="button">اقفل</button>'
           : '<button class="back" data-close="1" type="button">ارجع للترابيزة</button>') + '</div>';
       var cineEl = $('cine'); if (cineEl) cineEl.classList.add('opening');
+      var fIdx = html.indexOf('<div class="sheet-foot">');
+      if (fIdx > -1){ html = '<div class="sheet-scroll">' + html.slice(0, fIdx) + '</div>' + html.slice(fIdx); }
       $('secPanel').innerHTML = html;
       $('secSheet').classList.add('on');
       sfxDone();
