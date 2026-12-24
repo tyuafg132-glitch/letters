@@ -1193,6 +1193,7 @@ function initReader(id){
       };
       var seal2 = $('clSeal'); if (seal2) seal2.addEventListener('click', doOpen);
       var openBtn2 = $('clOpen'); if (openBtn2) openBtn2.addEventListener('click', doOpen);
+      if (new URLSearchParams(location.search).get('open') === '1') setTimeout(doOpen, 250);
     }
     var giftEl = $('gift');
     function hideGift(fast){
