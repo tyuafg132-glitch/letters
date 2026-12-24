@@ -1117,7 +1117,7 @@ function initReader(id){
         var MDK = ['msg','love','story','photos','moments','time','places','dreams','music'];
         var doc = document.createElement('div');
         doc.id = 'mdDocLive';
-        doc.setAttribute('style', 'position:absolute;inset:0;z-index:7;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:92px 30px 80px 54px;direction:rtl;text-align:right;font-family:Inter,system-ui,sans-serif');
+        doc.setAttribute('style', 'position:fixed;inset:0;z-index:7;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#FFFDFB,#FDF3F5 70%,#F8E7EB);padding:92px 30px 80px 54px;direction:rtl;text-align:right;font-family:Inter,system-ui,sans-serif');
         var dh = '';
         for (var mi=0; mi<MDK.length; mi++){
           var mk = MDK[mi], mv = (mk==='photos') ? (photos.length ? photos.length + ' صور' : '') : (d[mk]||'');
